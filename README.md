@@ -52,6 +52,8 @@ Run one of these at a time after sourcing the workspace.
 
 The GUI needs WSLg and OpenGL. On a system with rendering problems try `export LIBGL_ALWAYS_SOFTWARE=1`. In RViz, use the map frame for navigation and base_link for standalone model display. Enable TF in Displays to inspect the frames. The standalone launch has no map server.
 
+The mission launch opens Gazebo Sim and RViz. ROS 2 runs in the terminal and as background nodes. The launch uses Fast DDS over UDPv4 to avoid stale shared-memory locks after interrupted WSL sessions. If only one window is visible, check Alt+Tab first. Stop the existing launch with Ctrl+C before restarting it. If the ROS command line stalls in a separate terminal, run `export FASTDDS_BUILTIN_TRANSPORTS=UDPv4` in that terminal before checking `ros2 node list --no-daemon --spin-time 4`.
+
 ## Mapping with SLAM Toolbox
 
 The supplied map matches the indoor SDF. The automatic demonstration uses AMCL on that map. To build a new map, start these commands in separate sourced shells, with no mission running.

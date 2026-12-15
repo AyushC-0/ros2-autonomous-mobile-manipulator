@@ -1,6 +1,8 @@
 %YAML 1.2
 ---
 launch:
+  # Keep WSL sessions independent of stale Fast DDS shared-memory locks.
+  - set_env: {name: FASTDDS_BUILTIN_TRANSPORTS, value: UDPv4}
   - arg: {name: gui, default: 'true'}
   - arg: {name: rviz, default: 'true'}
   - arg: {name: run_mission, default: 'true'}
