@@ -40,9 +40,8 @@ launch:
         - name: config_file
           value: "$(find-pkg-share mobile_manipulator)/config/bridge.yaml"
   - node:
-      pkg: controller_manager
-      exec: spawner
-      args: "joint_state_broadcaster arm_controller gripper_controller --controller-manager-timeout 120 --switch-timeout 45 --service-call-timeout 60"
+      pkg: mobile_manipulator
+      exec: start_controllers
       output: screen
   - node:
       pkg: rviz2

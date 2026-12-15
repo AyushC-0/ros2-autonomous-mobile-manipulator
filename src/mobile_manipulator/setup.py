@@ -24,6 +24,7 @@ setup(
     license='All rights reserved',
     entry_points={
         'console_scripts': [
+            'start_controllers = mobile_manipulator.start_controllers:main',
             'object_detector = mobile_manipulator.object_detector:main',
             'scan_filter = mobile_manipulator.scan_filter:main',
             'mission_controller = mobile_manipulator.mission_controller:main',

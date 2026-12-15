@@ -79,6 +79,15 @@ class Detector(Node):
 
     def obstacles(self, image, depth, header):
         """Map nearby obstacles above the modeled tables, excluding the red payload."""
+        # MoveIt needs both complete finger chains to mask the robot itself.
+        stamp = rclpy.time.Time.from_msg(header.stamp)
+        for link in ('left_finger', 'right_finger'):
+            try:
+                tf = self.tf.lookup_transform('base_link', link, rclpy.time.Time())
+            except TransformException:
+                return
+            if abs((stamp-rclpy.time.Time.from_msg(tf.header.stamp)).nanoseconds) > 500000000:
+                return
         z = np.nan_to_num(depth[::4, ::4], nan=0., posinf=0., neginf=0.)
         v, u = np.indices(z.shape)
         x = (4*u-self.k[2])*z/self.k[0]

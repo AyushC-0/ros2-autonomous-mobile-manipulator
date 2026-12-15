@@ -242,14 +242,26 @@ class Mission(Node):
             self.wait(1.0)
         else:
             raise RuntimeError('Nav2 inactive')
-        for controller in ['arm', 'gripper']:
-            name = f'/{controller}_controller/follow_joint_trajectory'
-            end = time.monotonic()+120
-            while not any(n == name + '/_action/status' for n, _ in
-                          self.get_topic_names_and_types()):
-                if time.monotonic() > end:
-                    raise RuntimeError(f'{controller} controller unavailable')
-                self.wait(0.5)
+        from controller_manager_msgs.srv import ListControllers
+        from .start_controllers import CONTROLLERS
+        manager = self.create_client(ListControllers, '/controller_manager/list_controllers')
+        end = time.monotonic()+200
+        while time.monotonic() < end:
+            if not manager.wait_for_service(timeout_sec=2):
+                continue
+            future = manager.call_async(ListControllers.Request())
+            rclpy.spin_until_future_complete(self, future, timeout_sec=5)
+            if not future.done():
+                future.cancel()
+                continue
+            active = {c.name for c in future.result().controller if c.state == 'active'}
+            if active.issuperset(CONTROLLERS) and all(
+                    self.tf.can_transform('base_link', link, rclpy.time.Time())
+                    for link in ('left_finger', 'right_finger')):
+                break
+            self.wait(0.5)
+        else:
+            raise RuntimeError('Controllers or gripper transforms unavailable')
         home = self.pose()
         start_heading = self.heading
         if start_heading is None:
