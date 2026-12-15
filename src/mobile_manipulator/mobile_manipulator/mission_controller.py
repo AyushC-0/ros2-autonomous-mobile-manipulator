@@ -18,6 +18,7 @@ from sensor_msgs.msg import Imu
 from shape_msgs.msg import SolidPrimitive
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformListener, TransformException
+from .turn_control import TurnGuard, angle_error
 
 
 ARM = ['base_rotation_joint', 'shoulder_joint', 'elbow_joint', 'wrist_joint']
@@ -58,6 +59,7 @@ class Mission(Node):
         self.scene = self.create_client(ApplyPlanningScene, 'apply_planning_scene')
         self.status = self.create_publisher(String, '/mission_status', 10)
         self.stop = self.create_publisher(Twist, '/cmd_vel', 1)
+        self.turn = self.create_publisher(Twist, '/cmd_vel_nav', 1)
         self.create_subscription(PoseStamped, '/detected_object_pose', self.detect, 5)
         self.target = None
         self.heading = None
@@ -66,25 +68,34 @@ class Mission(Node):
     def imu(self, msg):
         q = msg.orientation
         self.heading = atan2(2*(q.w*q.z + q.x*q.y), 1-2*(q.y*q.y + q.z*q.z))
-        self.imu_time = time.monotonic()
+        self.imu_time = self.sim_time()
 
-    def align_home(self, start):
-        """Correct skid-steer heading drift after the final Nav2 action."""
-        end = time.monotonic()+25
+    def align(self, target):
+        """Face the target by the shortest arc after Nav2 has released the base."""
+        end = self.sim_time()+15
+        guard = TurnGuard(self.heading)
+        tolerance = 0.035
+        self.stage(f'Align heading to {target:.3f} rad')
         try:
-            while time.monotonic() < end:
+            while self.sim_time() < end:
                 self.wait(0.06)
-                if time.monotonic()-self.imu_time > 1.0:
+                if self.sim_time()-self.imu_time > 1.0:
                     raise RuntimeError('Stale IMU')
-                error = atan2(sin(start-self.heading), cos(start-self.heading))
-                if abs(error) < 0.035:
-                    return
+                guard.update(self.heading)
+                error = angle_error(target, self.heading)
+                if abs(error) < tolerance:
+                    self.turn.publish(Twist())
+                    self.wait(0.35)
+                    if abs(angle_error(target, self.heading)) < 0.055:
+                        self.stage(f'Heading settled at {self.heading:.3f} rad')
+                        return
+                    continue
                 cmd = Twist()
-                cmd.angular.z = max(-0.25, min(0.25, 2*error))
-                self.stop.publish(cmd)
-            raise RuntimeError('Home alignment timed out')
+                cmd.angular.z = max(-0.48, min(0.48, 1.6*error))
+                self.turn.publish(cmd)
+            raise RuntimeError('Heading alignment timed out')
         finally:
-            self.stop.publish(Twist())
+            self.turn.publish(Twist())
             self.wait(0.5)
 
     def detect(self, msg):
@@ -92,20 +103,20 @@ class Mission(Node):
         age = (self.get_clock().now() - rclpy.time.Time.from_msg(msg.header.stamp)).nanoseconds
         if abs(p.z - 0.54) < 0.04 and -100000000 < age < 500000000:
             self.target = p
-            self.last_seen = time.monotonic()
+            self.last_seen = self.sim_time()
 
     def stage(self, text):
         self.get_logger().info(text)
         self.status.publish(String(data=text))
 
     def wait(self, seconds):
-        end = time.monotonic()+seconds
-        while time.monotonic() < end:
+        end = self.sim_time()+seconds
+        while rclpy.ok() and self.sim_time() < end:
             rclpy.spin_once(self, timeout_sec=0.05)
 
     def pose(self):
-        end = time.monotonic()+120
-        while time.monotonic() < end:
+        end = self.sim_time()+120
+        while rclpy.ok() and self.sim_time() < end:
             self.wait(0.1)
             try:
                 t = self.tf.lookup_transform('map', 'base_link', rclpy.time.Time()).transform
@@ -114,8 +125,16 @@ class Mission(Node):
                 continue
         raise RuntimeError('Localization unavailable')
 
-    def result(self, future, timeout):
-        rclpy.spin_until_future_complete(self, future, timeout_sec=timeout)
+    def result(self, future, timeout, guard=None):
+        end = self.sim_time()+timeout
+        while rclpy.ok() and not future.done() and self.sim_time() < end:
+            rclpy.spin_until_future_complete(self, future, timeout_sec=0.25)
+            if guard is not None and not future.done():
+                try:
+                    pos = self.tf.lookup_transform('odom', 'base_link', rclpy.time.Time())
+                    guard.update(self.heading, pos.transform.translation)
+                except TransformException:
+                    guard.update(self.heading)
         if not future.done():
             raise RuntimeError('Request timed out')
         return future.result()
@@ -127,7 +146,8 @@ class Mission(Node):
         if not handle.accepted:
             raise RuntimeError('Action rejected')
         try:
-            reply = self.result(handle.get_result_async(), 180)
+            guard = TurnGuard(self.heading) if client is self.navigation else None
+            reply = self.result(handle.get_result_async(), 180, guard)
         except BaseException:
             if rclpy.ok():
                 self.result(handle.cancel_goal_async(), 10)
@@ -215,10 +235,10 @@ class Mission(Node):
         p = self.locate()
         if not 0.52 < p.x < 0.95 or abs(p.y) > 0.16:
             raise RuntimeError('Unexpected target outside docking area')
-        end = time.monotonic()+18
+        end = self.sim_time()+18
         try:
             while abs(p.x-0.635) > 0.022 or abs(p.y) > 0.022:
-                if time.monotonic() > end or time.monotonic()-self.last_seen > 0.8:
+                if self.sim_time() > end or self.sim_time()-self.last_seen > 0.8:
                     raise RuntimeError('Visual alignment timeout')
                 cmd = Twist()
                 cmd.angular.z = max(-0.18, min(0.18, 1.8*atan2(p.y, p.x)))
@@ -236,8 +256,14 @@ class Mission(Node):
         state = self.create_client(GetState, '/bt_navigator/get_state')
         if not state.wait_for_service(timeout_sec=120):
             raise RuntimeError('Nav2 unavailable')
-        for _ in range(120):
-            if self.result(state.call_async(GetState.Request()), 10).current_state.label == 'active':
+        end = self.sim_time()+120
+        while rclpy.ok() and self.sim_time() < end:
+            check = state.call_async(GetState.Request())
+            rclpy.spin_until_future_complete(self, check, timeout_sec=5)
+            if not check.done():
+                check.cancel()
+                continue
+            if check.result().current_state.label == 'active':
                 break
             self.wait(1.0)
         else:
@@ -294,8 +320,13 @@ class Mission(Node):
         self.table()
         self.stage('Transport')
         self.leave_platform()
-        self.navigate(1.1, 1.5, 0.)
+        # Finish the northbound leg before turning east. Do not ask the local
+        # planner to turn through 90 degrees while chasing the aisle waypoint.
+        x, y, _ = self.pose()
+        self.navigate(1.1, 1.5, atan2(1.5-y, 1.1-x))
+        self.align(start_heading+self.delivery[2])
         self.navigate(*self.delivery)
+        self.align(start_heading+self.delivery[2])
         if cube_position()[2] < 0.62:
             raise RuntimeError('Object lost during transport')
         self.stage('Release')
@@ -314,12 +345,16 @@ class Mission(Node):
         self.leave_platform()
         self.navigate(0.35, 1.5, -2.0)
         self.navigate(*home)
-        self.align_home(start_heading)
+        self.align(start_heading)
         x, y, _ = self.pose()
         self.stage(f'Home verification {x:.3f}, {y:.3f}, IMU yaw {self.heading:.3f}')
         if hypot(x-home[0], y-home[1]) > 0.20 or cos(self.heading-start_heading) < cos(0.17453):
             raise RuntimeError('Home tolerance exceeded')
         self.stage('Complete')
+
+    def sim_time(self):
+        """Let Gazebo's /clock stop mission deadlines while physics is paused."""
+        return self.get_clock().now().nanoseconds * 1e-9
 
 
 def main():
@@ -328,6 +363,8 @@ def main():
     try:
         node.run()
     except Exception as exc:
+        if not rclpy.ok():
+            return
         node.stop.publish(Twist())
         node.stage(f'Failed: {exc}')
         raise

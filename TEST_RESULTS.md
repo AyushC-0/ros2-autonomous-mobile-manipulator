@@ -2,7 +2,21 @@
 
 The test platform was WSL2 with ROS 2 Jazzy, Gazebo Sim 8.15.0 (Harmonic) and Python 3.12.3. Each mission started from a fresh indoor world. Separate Gazebo model queries measured the final poses. The robot used RGB-D measurements for the pickup target.
 
-## Autonomous trials
+## Delivery turn and Gazebo pause checks
+
+**Final headless run passed.** The [five-pause test](evidence/final-pause.txt) confirmed pause and resume during navigation, pickup, the aisle turn, transport and release. The [turn trace](evidence/final-turn.txt) shows 1.93° at the destination with zero velocity commands before release. Gazebo measured the cube at (3.903, 1.569, 0.540) m and the robot within 9.5 cm and 1.7° of home. Run `bash verify.sh 1 --pause` to repeat the mission and final pose checks.
+
+The revised route ends the first leg facing along the aisle, turns using IMU feedback, and checks the heading again at the destination. The [initial pause trial](evidence/paused-mission.txt) completed after five pauses. In the [turn samples](evidence/turn-samples.txt), the heading held at 66.66° during the pause, then approached 1.61° and the commanded turn rate reached zero. At the platform the heading was 0.59°. The robot placed the cube and returned within 9.7 cm of home.
+
+The final build uses odometry to measure translation independently of map corrections. Hitting the rotation limit cancels the goal and prevents an automatic retry. [All 16 tests passed](evidence/turn-tests.txt), including wraparound at ±180°, a normal U-turn, oscillation, cancellation and simulated deadlines.
+
+The [uninterrupted mission](evidence/uninterrupted-mission.txt) on this build placed the cube at (3.910, 1.545, 0.540) m and returned within 10.6 cm and 1.6° of home.
+
+One additional trial [reached release](evidence/turn-recheck.txt) before the test script stopped it. Gazebo resumed, but the service reply timed out. The script now checks the world's reported pause state after each request and retries if necessary. The mission also avoids publishing to a closed ROS context on shutdown.
+
+The heading traces use degrees for `yaw`, simulation seconds for `sec`, m/s for `speed` and rad/s for `turn`. The commands come from `/cmd_vel` and the measured orientation comes from `/imu`. Repeated timestamps indicate a pause. The launch messages report heading in radians.
+
+## Earlier autonomous trials
 
 | Trial | Cube height after lift (m) | Released cube x, y, z (m) | Home distance (cm) | Home heading error (degrees) |
 |---|---:|---|---:|---:|

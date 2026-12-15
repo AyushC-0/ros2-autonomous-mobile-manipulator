@@ -1,0 +1,8 @@
+# Gazebo pauses node heartbeats while the bond watchdog uses wall time.
+# This is for the simulator only. Collision monitoring remains active.
+lifecycle_manager_navigation:
+  ros__parameters:
+    bond_timeout: 0.0
+lifecycle_manager_localization:
+  ros__parameters:
+    bond_timeout: 0.0

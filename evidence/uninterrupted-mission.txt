@@ -1,0 +1,25 @@
+[mission_controller-23] [INFO] [1797355058.787520866] [mission_controller]: Initialize
+[mission_controller-23] [INFO] [1797355069.844003410] [mission_controller]: Navigate to 0.880, 0.000, 0.000
+[mission_controller-23] [INFO] [1797355075.173915488] [mission_controller]: Detect and approach
+[mission_controller-23] [INFO] [1797355076.305773040] [mission_controller]: Navigate to 1.426, -0.011, -0.005
+[mission_controller-23] [INFO] [1797355084.593230534] [mission_controller]: Pickup at 0.655, 0.013
+[mission_controller-23] [INFO] [1797355095.785333846] [mission_controller]: Lift verification (1.99893, -0.000454, 0.692799)
+[mission_controller-23] [INFO] [1797355099.382979993] [mission_controller]: Transport
+[mission_controller-23] [INFO] [1797355099.419302433] [mission_controller]: Clear the platform before turning
+[mission_controller-23] [INFO] [1797355103.660759776] [mission_controller]: Navigate to 1.100, 1.500, 1.514
+[mission_controller-23] [INFO] [1797355117.128349683] [mission_controller]: Align heading to -0.000 rad
+[mission_controller-23] [INFO] [1797355123.448301509] [mission_controller]: Heading settled at 0.029 rad
+[mission_controller-23] [INFO] [1797355124.019407239] [mission_controller]: Navigate to 3.360, 1.500, 0.000
+[mission_controller-23] [INFO] [1797355136.201088917] [mission_controller]: Align heading to -0.000 rad
+[mission_controller-23] [INFO] [1797355136.902899025] [mission_controller]: Heading settled at 0.033 rad
+[mission_controller-23] [INFO] [1797355139.400305219] [mission_controller]: Release
+[mission_controller-23] [INFO] [1797355154.557928737] [mission_controller]: Delivery verification 3.90996, 1.54531, 0.54
+[mission_controller-23] [INFO] [1797355154.588024592] [mission_controller]: Return home
+[mission_controller-23] [INFO] [1797355154.621306144] [mission_controller]: Clear the platform before turning
+[mission_controller-23] [INFO] [1797355158.268648870] [mission_controller]: Navigate to 0.350, 1.500, -2.000
+[mission_controller-23] [INFO] [1797355179.146540513] [mission_controller]: Navigate to 0.000, -0.000, -0.000
+[mission_controller-23] [INFO] [1797355190.509022467] [mission_controller]: Align heading to -0.000 rad
+[mission_controller-23] [INFO] [1797355192.449759860] [mission_controller]: Heading settled at -0.028 rad
+[mission_controller-23] [INFO] [1797355193.091119736] [mission_controller]: Home verification -0.042, 0.092, IMU yaw -0.028
+[mission_controller-23] [INFO] [1797355193.122699636] [mission_controller]: Complete
+Home [-0.093655, 0.049357, -0.0] yaw -0.028336 cube [3.90996, 1.54531, 0.54]

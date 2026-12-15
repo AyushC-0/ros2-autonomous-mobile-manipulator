@@ -1,0 +1,127 @@
+Pause navigation
+data: true
+
+sim_time {
+  sec: 8
+  nsec: 784000000
+}
+real_time {
+  sec: 16
+  nsec: 234415909
+}
+paused: true
+iterations: 4392
+step_size {
+}
+
+data: true
+
+Resumed navigation
+Pause grasp
+data: true
+
+sim_time {
+  sec: 21
+  nsec: 694000000
+}
+real_time {
+  sec: 30
+  nsec: 312727346
+}
+paused: true
+iterations: 10847
+step_size {
+}
+
+sim_time {
+  sec: 21
+data: true
+
+Resumed grasp
+Pause aisle_turn
+data: true
+
+sim_time {
+  sec: 47
+  nsec: 716000000
+}
+real_time {
+  sec: 62
+  nsec: 820618288
+}
+paused: true
+iterations: 23858
+step_size {
+}
+
+data: true
+
+Resumed aisle_turn
+Pause transport
+data: true
+
+sim_time {
+  sec: 53
+  nsec: 878000000
+}
+real_time {
+  sec: 70
+  nsec: 293026298
+}
+paused: true
+iterations: 26939
+step_size {
+}
+
+data: true
+
+Resumed transport
+Pause delivery
+data: true
+
+sim_time {
+  sec: 65
+  nsec: 424000000
+}
+real_time {
+  sec: 83
+  nsec: 974413269
+}
+paused: true
+iterations: 32712
+step_size {
+}
+
+data: true
+
+Resumed delivery
+[mission_controller-23] [INFO] [1797354812.839564878] [mission_controller]: Initialize
+[mission_controller-23] [INFO] [1797354824.586310876] [mission_controller]: Navigate to 0.880, 0.000, 0.000
+[mission_controller-23] [INFO] [1797354841.906256993] [mission_controller]: Detect and approach
+[mission_controller-23] [INFO] [1797354843.087412059] [mission_controller]: Navigate to 1.427, -0.003, -0.003
+[mission_controller-23] [INFO] [1797354850.752480924] [mission_controller]: Pickup at 0.654, 0.000
+[mission_controller-23] [INFO] [1797354874.262570461] [mission_controller]: Lift verification (1.99883, 0.000209, 0.69269)
+[mission_controller-23] [INFO] [1797354877.856551778] [mission_controller]: Transport
+[mission_controller-23] [INFO] [1797354877.885211604] [mission_controller]: Clear the platform before turning
+[mission_controller-23] [INFO] [1797354882.436621761] [mission_controller]: Navigate to 1.100, 1.500, 1.522
+[mission_controller-23] [INFO] [1797354895.737956275] [mission_controller]: Align heading to 0.000 rad
+[mission_controller-23] [INFO] [1797354914.178095787] [mission_controller]: Heading settled at 0.028 rad
+[mission_controller-23] [INFO] [1797354914.762934512] [mission_controller]: Navigate to 3.360, 1.500, 0.000
+[mission_controller-23] [INFO] [1797354937.257065225] [mission_controller]: Align heading to 0.000 rad
+[mission_controller-23] [INFO] [1797354937.703925811] [mission_controller]: Heading settled at 0.010 rad
+[mission_controller-23] [INFO] [1797354940.071623952] [mission_controller]: Release
+[mission_controller-23] [INFO] [1797354965.242500761] [mission_controller]: Delivery verification 3.89332, 1.53561, 0.54
+[mission_controller-23] [INFO] [1797354965.273262164] [mission_controller]: Return home
+[mission_controller-23] [INFO] [1797354965.301520510] [mission_controller]: Clear the platform before turning
+[mission_controller-23] [INFO] [1797354969.137190235] [mission_controller]: Navigate to 0.350, 1.500, -2.000
+[mission_controller-23] [INFO] [1797354991.095319624] [mission_controller]: Navigate to 0.000, -0.000, -0.000
+[mission_controller-23] [INFO] [1797355004.172455927] [mission_controller]: Align heading to 0.000 rad
+[mission_controller-23] [INFO] [1797355006.428385909] [mission_controller]: Heading settled at -0.030 rad
+[mission_controller-23] [INFO] [1797355007.136084725] [mission_controller]: Home verification -0.036, 0.079, IMU yaw -0.030
+[mission_controller-23] [INFO] [1797355007.171062170] [mission_controller]: Complete
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [-0.083149 0.049649 -0.000000]
+    [0.000000 0.000000 -0.030134]
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [3.893320 1.535610 0.540000]
+    [-0.000001 -0.000000 0.043457]

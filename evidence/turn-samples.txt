@@ -1,0 +1,48 @@
+Align heading to 0.000 rad
+yaw=87.013 sec=46.840 speed=0.000 turn=-0.480
+yaw=76.109 sec=47.280 speed=0.000 turn=-0.480
+yaw=67.520 sec=47.660 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=66.660 sec=47.700 speed=0.000 turn=-0.480
+yaw=59.650 sec=48.040 speed=0.000 turn=-0.480
+yaw=51.330 sec=48.480 speed=0.000 turn=-0.480
+yaw=44.104 sec=48.900 speed=0.000 turn=-0.480
+yaw=36.715 sec=49.320 speed=0.000 turn=-0.480
+yaw=28.604 sec=49.740 speed=0.000 turn=-0.480
+yaw=19.696 sec=50.160 speed=0.000 turn=-0.480
+yaw=11.035 sec=50.560 speed=0.000 turn=-0.318
+yaw=5.150 sec=51.000 speed=0.000 turn=-0.167
+yaw=2.465 sec=51.420 speed=0.000 turn=-0.080
+yaw=1.609 sec=51.840 speed=0.000 turn=0.000
+Heading settled at 0.028 rad
+Align heading to 0.000 rad
+yaw=0.591 sec=62.720 speed=0.000 turn=0.000
+Heading settled at 0.010 rad
+Align heading to 0.000 rad
+yaw=-17.270 sec=111.080 speed=0.000 turn=0.480
+yaw=-8.354 sec=111.540 speed=0.000 turn=0.249
+yaw=-3.540 sec=112.020 speed=0.000 turn=0.119
+yaw=-1.727 sec=112.440 speed=0.000 turn=0.000
+Heading settled at -0.030 rad

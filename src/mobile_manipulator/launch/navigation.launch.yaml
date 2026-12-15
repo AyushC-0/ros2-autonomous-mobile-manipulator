@@ -3,6 +3,9 @@
 launch:
   - arg: {name: slam, default: 'False'}
   - arg: {name: map, default: '$(find-pkg-share mobile_manipulator)/maps/indoor.yaml'}
+  # Nav2's lifecycle managers do not load the normal navigation parameter file.
+  - set_parameters_from_file:
+      filename: "$(find-pkg-share mobile_manipulator)/config/simulation_lifecycle.yaml"
   - include:
       file: "$(find-pkg-share nav2_bringup)/launch/bringup_launch.py"
       arg:

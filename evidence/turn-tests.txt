@@ -1,0 +1,10 @@
+Starting >>> mobile_manipulator_moveit_config
+Finished <<< mobile_manipulator_moveit_config [0.45s]
+Starting >>> mobile_manipulator
+Finished <<< mobile_manipulator [5.85s]
+
+Summary: 2 packages finished [6.76s]
+Valid.
+build/mobile_manipulator/pytest.xml: 16 tests, 0 errors, 0 failures, 0 skipped
+
+Summary: 16 tests, 0 errors, 0 failures, 0 skipped

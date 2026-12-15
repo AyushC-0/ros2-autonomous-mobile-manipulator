@@ -18,6 +18,16 @@ ros2 launch mobile_manipulator mission.launch.yaml
 
 The simulation starts automatically. Look for `Complete` in the launch output. Stop with Ctrl+C before starting another demonstration. Each fresh launch resets the scene. To rebuild this installation, run `bash build.sh` from the project root before sourcing the workspace.
 
+### Pause, resume or start over
+
+Once the mission is running, use **Pause** and then **Play** in Gazebo. Keep the launch terminal open. Mission deadlines follow the simulated clock. In simulation the Nav2 lifecycle managers disable the heartbeat timeout so a long pause does not shut down navigation. This also disables automatic shutdown on a missed heartbeat from a failed node. Collision monitoring stays active.
+
+After pickup the robot backs away and drives up the aisle. It stops, turns toward the green platform and reports `Heading settled` before driving forward. It checks alignment again before `Release`. A U-turn after release is part of the return trip. If the robot accumulates more than 210° of rotation without moving 12 cm during a navigation goal or alignment, the mission stops and reports a turn limit.
+
+To start over, press **Ctrl+C**, wait for shutdown and run the launch command again. Gazebo's **Reset** rewinds the world while the mission retains its current step. **Play** cannot restart an exited mission.
+
+To test this headlessly from the project root, run `bash verify.sh 1 --pause`. The check pauses five times, including during the aisle turn, then measures the final robot and cube poses. The launch log goes to `evidence/pause-1.log`.
+
 ## Build from a new clone
 
 Start with Ubuntu 24.04, ROS 2 Jazzy Desktop, Gazebo Harmonic, Git and rosdep. Use a GitHub account with repository access. This example uses a separate workspace to avoid conflicting with the original build.

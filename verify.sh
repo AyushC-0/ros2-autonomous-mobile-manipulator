@@ -5,6 +5,42 @@ source "${WS:-$HOME/ros2_ws}/install/setup.bash"
 cd "$(dirname "$0")"
 mkdir -p evidence
 export ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-81}
+set_paused() {
+    local value=$1 attempt stats
+    # Gazebo can apply a request even when its reply times out.
+    for attempt in 1 2 3; do
+        gz service -s /world/indoor/control --reqtype gz.msgs.WorldControl \
+            --reptype gz.msgs.Boolean --timeout 6000 --req "pause: $value" || true
+        sleep 1
+        stats=$(timeout 6 gz topic -t /stats -e -n 1) || continue
+        [[ $stats == *sim_time* ]] || continue
+        if [[ $stats == *'paused: true'* ]]; then
+            if [[ $value == true ]]; then return 0; fi
+        elif [[ $value == false ]]; then
+            return 0
+        fi
+    done
+    echo "Unable to confirm pause: $value" >&2
+    return 1
+}
+
+pause_at() {
+    local stage=$1 n
+    for ((n=0; n<600; n++)); do
+        if grep -Fq "mission_controller]: $stage" "$log"; then break; fi
+        if grep -Eq 'mission_controller\]: Failed|process has died' "$log"; then return 1; fi
+        kill -0 "$pid" || return 1
+        sleep 0.35
+    done
+    if ((n == 600)); then echo "Timed out waiting for $stage"; return 1; fi
+    sleep 0.8
+    set_paused true
+    echo "Paused during $stage"
+    sleep 10
+    set_paused false
+    echo "Resumed during $stage"
+}
+
 stop_world() {
     kill -INT -- "-$pid" 2>/dev/null || true
     for signal in TERM KILL; do
@@ -21,9 +57,17 @@ for ((i=1; i<=${1:-3}; i++)); do
     export GZ_PARTITION="endterm_${BASHPID}_$i"
     log=$(mktemp)
     dest="evidence/run-$i.log"
+    if [[ ${2:-} == --pause ]]; then dest="evidence/pause-$i.log"; fi
     setsid ros2 launch mobile_manipulator mission.launch.yaml gui:=false rviz:=false >"$log" 2>&1 &
     pid=$!
     trap 'stop_world; cp "$log" "$dest"' EXIT
+    if [[ ${2:-} == --pause ]]; then
+        pause_at 'Navigate to 0.880'
+        pause_at 'Pickup at'
+        pause_at 'Align heading'
+        pause_at 'Navigate to 3.360'
+        pause_at 'Release'
+    fi
     for ((s=0; s<360; s++)); do
         if grep -Eq 'mission_controller\]: (Complete|Failed)|process has died' "$log"; then break; fi
         kill -0 "$pid" || break
