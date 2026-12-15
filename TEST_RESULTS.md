@@ -2,10 +2,6 @@
 
 The test platform was WSL2 with ROS 2 Jazzy, Gazebo Sim 8.15.0 (Harmonic) and Python 3.12.3. Each mission started from a fresh indoor world. Separate Gazebo model queries measured the final poses. The robot used RGB-D measurements for the pickup target.
 
-## Pause and resume regression
-
-A separate [headless Gazebo trial](evidence/pause-resume.txt) paused physics through the world control service during navigation, arm motion and transport. Each pause lasted more than eight seconds. Gazebo confirmed the paused state at each step. The mission resumed after each Play request, placed the cube at (3.928, 1.549, 0.540) m and returned within 10 cm and 1.8 degrees of home. The updated colcon suite passed 11 tests. This check covers Pause and Play, not a world reset.
-
 ## Autonomous trials
 
 | Trial | Cube height after lift (m) | Released cube x, y, z (m) | Home distance (cm) | Home heading error (degrees) |

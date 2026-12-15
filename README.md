@@ -18,12 +18,6 @@ ros2 launch mobile_manipulator mission.launch.yaml
 
 The simulation starts automatically. Look for `Complete` in the launch output. Stop with Ctrl+C before starting another demonstration. Each fresh launch resets the scene. To rebuild this installation, run `bash build.sh` from the project root before sourcing the workspace.
 
-### Pause, resume or start over
-
-Once the mission is running, use **Pause** and then **Play** in Gazebo to continue from the same stage. Keep the launch terminal open. Mission deadlines and sensor freshness checks follow the simulated clock. For this simulated robot, the Nav2 lifecycle heartbeat timeout is disabled so a paused clock does not trigger a stack shutdown. Collision monitoring remains enabled.
-
-To start from the beginning, stop the launch with **Ctrl+C**, wait for the processes to exit, and run `ros2 launch mobile_manipulator mission.launch.yaml` again. Gazebo's **Reset** rewinds the world without restarting the ROS mission. Pressing Play after Complete or Failed cannot restart an exited mission node.
-
 ## Build from a new clone
 
 Start with Ubuntu 24.04, ROS 2 Jazzy Desktop, Gazebo Harmonic, Git and rosdep. Use a GitHub account with repository access. This example uses a separate workspace to avoid conflicting with the original build.
