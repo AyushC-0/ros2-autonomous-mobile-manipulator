@@ -46,6 +46,8 @@ class Detector(Node):
         self.listener = TransformListener(self.tf, self)
         self.publisher = self.create_publisher(PoseStamped, '/detected_object_pose', 5)
         self.cloud = self.create_publisher(PointCloud2, '/camera/obstacles', 2)
+        self.pending_cloud = None
+        self.create_timer(0.025, self.publish_cloud)
         self.k = None
         self.create_subscription(CameraInfo, '/camera/camera_info', self.calibration,
                                  qos_profile_sensor_data)
@@ -79,15 +81,6 @@ class Detector(Node):
 
     def obstacles(self, image, depth, header):
         """Map nearby obstacles above the modeled tables, excluding the red payload."""
-        # MoveIt needs both complete finger chains to mask the robot itself.
-        stamp = rclpy.time.Time.from_msg(header.stamp)
-        for link in ('left_finger', 'right_finger'):
-            try:
-                tf = self.tf.lookup_transform('base_link', link, rclpy.time.Time())
-            except TransformException:
-                return
-            if abs((stamp-rclpy.time.Time.from_msg(tf.header.stamp)).nanoseconds) > 500000000:
-                return
         z = np.nan_to_num(depth[::4, ::4], nan=0., posinf=0., neginf=0.)
         v, u = np.indices(z.shape)
         x = (4*u-self.k[2])*z/self.k[0]
@@ -98,7 +91,26 @@ class Detector(Node):
         valid = (z > 0.05) & (z < 1.2) & (height > 0.52) & (r <= 2.5*np.maximum(g, b))
         points = np.column_stack((x[valid], y[valid], z[valid])).astype(np.float32)
         if points.size:
-            self.cloud.publish(create_cloud_xyz32(header, points))
+            self.publish_cloud()
+            if self.pending_cloud is None:
+                self.pending_cloud = create_cloud_xyz32(header, points)
+
+    def publish_cloud(self):
+        """Wait for TF at image time, including both chains used by MoveIt's mask."""
+        cloud = self.pending_cloud
+        if cloud is None:
+            return
+        stamp = rclpy.time.Time.from_msg(cloud.header.stamp)
+        age = (self.get_clock().now()-stamp).nanoseconds
+        if age > 500000000 or age < -100000000:
+            self.pending_cloud = None
+            return
+        # Allow the same joint update to reach MoveIt's independent TF buffer.
+        if age >= 75000000 and all(
+                self.tf.can_transform('base_link', link, stamp)
+                for link in ('left_finger', 'right_finger')):
+            self.cloud.publish(cloud)
+            self.pending_cloud = None
 
 
 def main():

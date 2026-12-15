@@ -81,7 +81,7 @@ To localize on the saved map, stop the mapping launch first. Restart Gazebo at t
 
 ## Inspect and test
 
-The startup node checks the controller manager after each transition. If a load reply is lost, it can continue from the actual state of the controller. The mission waits for three active controllers and both finger transforms. The camera publishes obstacle points only when the two finger transforms are available near the image timestamp.
+The startup node checks the controller manager after each transition. If a load reply is lost, it can continue from the actual state of the controller. The mission waits for three active controllers and both finger transforms. The detector holds the obstacle cloud until both finger transforms are available at the image timestamp. It drops frames older than half a second.
 
 If an older launch reports persistent missing transforms, check `ros2 control list_controllers`. With Gazebo running, `ros2 run mobile_manipulator start_controllers` resumes any incomplete transitions. If the mission process has already exited, stop that launch with Ctrl+C and relaunch the complete mission to reset the world.
 

@@ -5,7 +5,7 @@ The December 2026 examination assigns 40 marks to the CO4 project. The single sp
 | ID | Requirement | Implementation |
 |---|---|---|
 | R01 | Navigate autonomously indoors | [mission_controller.py L138-152](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L138-L152), [nav2_params.yaml L65-130](src/mobile_manipulator/config/nav2_params.yaml#L65-L130), [indoor.sdf L14-101](src/mobile_manipulator/worlds/indoor.sdf#L14-L101) |
-| R02 | Detect the object with RGB-D | [object_detector.py L17-39](src/mobile_manipulator/mobile_manipulator/object_detector.py#L17-L39), [object_detector.py L60-78](src/mobile_manipulator/mobile_manipulator/object_detector.py#L60-L78) |
+| R02 | Detect the object with RGB-D | [object_detector.py L17-39](src/mobile_manipulator/mobile_manipulator/object_detector.py#L17-L39), [object_detector.py L62-80](src/mobile_manipulator/mobile_manipulator/object_detector.py#L62-L80) |
 | R03 | Approach the measured target | [mission_controller.py L213-232](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L213-L232), [mission_controller.py L270-277](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L270-L277) |
 | R04 | Pick up with the gripper | [mission_controller.py L278-293](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L278-L293), [indoor.sdf L113-124](src/mobile_manipulator/worlds/indoor.sdf#L113-L124) |
 | R05 | Carry to a designated location | [mission_controller.py L293-300](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L293-L300), [mission.yaml L4-6](src/mobile_manipulator/config/mission.yaml#L4-L6) |
