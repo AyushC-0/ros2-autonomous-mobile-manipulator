@@ -24,7 +24,7 @@ set_paused() {
     return 1
 }
 
-pause_at() {
+wait_stage() {
     local stage=$1 n
     for ((n=0; n<600; n++)); do
         if grep -Fq "mission_controller]: $stage" "$log"; then break; fi
@@ -33,12 +33,37 @@ pause_at() {
         sleep 0.35
     done
     if ((n == 600)); then echo "Timed out waiting for $stage"; return 1; fi
+}
+
+pause_at() {
+    local stage=$1
+    wait_stage "$stage"
     sleep 0.8
     set_paused true
     echo "Paused during $stage"
     sleep 10
     set_paused false
     echo "Resumed during $stage"
+}
+
+reset_world() {
+    wait_stage 'Navigate to 0.880'
+    set_paused true
+    gz service -s /world/indoor/control --reqtype gz.msgs.WorldControl \
+        --reptype gz.msgs.Boolean --timeout 6000 --req 'reset: {all: true}' || true
+    # Wait for a new controller. The old ROS processes can exit with errors
+    # because the reset removed the robot while navigation was active.
+    for ((n=0; n<180; n++)); do
+        if grep -q 'Gazebo reset detected' "$log" &&
+            [[ $(grep -c 'mission_controller]: Initialize' "$log") == 2 ]]; then
+            echo 'Fresh mission started after paused reset'
+            return 0
+        fi
+        kill -0 "$pid" || return 1
+        sleep 1
+    done
+    echo 'No fresh mission after reset' >&2
+    return 1
 }
 
 stop_world() {
@@ -58,9 +83,15 @@ for ((i=1; i<=${1:-3}; i++)); do
     log=$(mktemp)
     dest="evidence/run-$i.log"
     if [[ ${2:-} == --pause ]]; then dest="evidence/pause-$i.log"; fi
+    if [[ ${2:-} == --reset ]]; then dest="evidence/reset-$i.log"; fi
     setsid ros2 launch mobile_manipulator mission.launch.yaml gui:=false rviz:=false >"$log" 2>&1 &
     pid=$!
     trap 'stop_world; cp "$log" "$dest"' EXIT
+    first=1
+    if [[ ${2:-} == --reset ]]; then
+        reset_world
+        first=$(grep -n 'mission_controller]: Initialize' "$log" | tail -1 | cut -d: -f1)
+    fi
     if [[ ${2:-} == --pause ]]; then
         pause_at 'Navigate to 0.880'
         pause_at 'Pickup at'
@@ -69,12 +100,12 @@ for ((i=1; i<=${1:-3}; i++)); do
         pause_at 'Release'
     fi
     for ((s=0; s<360; s++)); do
-        if grep -Eq 'mission_controller\]: (Complete|Failed)|process has died' "$log"; then break; fi
+        if tail -n +"$first" "$log" | grep -E 'mission_controller\]: (Complete|Failed)|process has died' >/dev/null; then break; fi
         kill -0 "$pid" || break
         sleep 1
     done
     grep 'mission_controller.*INFO' "$log" || true
-    grep -q 'mission_controller\]: Complete' "$log"
+    tail -n +"$first" "$log" | grep 'mission_controller\]: Complete' >/dev/null
     cp "$log" "$dest"
     trap stop_world EXIT
     gz model -m mobile_manipulator -p >>"$dest" 2>&1

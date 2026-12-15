@@ -1,0 +1,33 @@
+data: true
+
+data: true
+
+Fresh mission started after paused reset
+[python3-1] [mission_controller-23] [INFO] [1797357092.257820997] [mission_controller]: Initialize
+[python3-1] [mission_controller-23] [INFO] [1797357107.651889388] [mission_controller]: Navigate to 0.880, 0.000, 0.000
+[python3-1] [mission_controller-23] [INFO] [1797357112.223046209] [mission_controller]: Retrying navigation after Request timed out
+[python3-1] [mission_controller-23] [INFO] [1797357133.471080940] [mission_controller]: Initialize
+[python3-1] [mission_controller-23] [INFO] [1797357144.804770528] [mission_controller]: Navigate to 0.880, 0.000, 0.000
+[python3-1] [mission_controller-23] [INFO] [1797357151.172842515] [mission_controller]: Detect and approach
+[python3-1] [mission_controller-23] [INFO] [1797357152.525733041] [mission_controller]: Navigate to 1.426, -0.011, 0.006
+[python3-1] [mission_controller-23] [INFO] [1797357160.233371186] [mission_controller]: Pickup at 0.652, 0.001
+[python3-1] [mission_controller-23] [INFO] [1797357172.167667628] [mission_controller]: Lift verification (1.99886, 0.000478, 0.692714)
+[python3-1] [mission_controller-23] [INFO] [1797357175.817098835] [mission_controller]: Transport
+[python3-1] [mission_controller-23] [INFO] [1797357175.847424926] [mission_controller]: Clear the platform before turning
+[python3-1] [mission_controller-23] [INFO] [1797357180.159580401] [mission_controller]: Navigate to 1.100, 1.500, 1.510
+[python3-1] [mission_controller-23] [INFO] [1797357193.734635249] [mission_controller]: Align heading to -0.000 rad
+[python3-1] [mission_controller-23] [INFO] [1797357200.473015412] [mission_controller]: Heading settled at 0.032 rad
+[python3-1] [mission_controller-23] [INFO] [1797357201.019379857] [mission_controller]: Navigate to 3.360, 1.500, 0.000
+[python3-1] [mission_controller-23] [INFO] [1797357213.094051206] [mission_controller]: Align heading to -0.000 rad
+[python3-1] [mission_controller-23] [INFO] [1797357213.565354696] [mission_controller]: Heading settled at -0.024 rad
+[python3-1] [mission_controller-23] [INFO] [1797357215.793201878] [mission_controller]: Release
+[python3-1] [mission_controller-23] [INFO] [1797357230.336966186] [mission_controller]: Delivery verification 3.94372, 1.52875, 0.54
+[python3-1] [mission_controller-23] [INFO] [1797357230.366219099] [mission_controller]: Return home
+[python3-1] [mission_controller-23] [INFO] [1797357230.395204299] [mission_controller]: Clear the platform before turning
+[python3-1] [mission_controller-23] [INFO] [1797357233.862189620] [mission_controller]: Navigate to 0.350, 1.500, -2.000
+[python3-1] [mission_controller-23] [INFO] [1797357255.345886739] [mission_controller]: Navigate to 0.000, -0.000, -0.000
+[python3-1] [mission_controller-23] [INFO] [1797357271.821779641] [mission_controller]: Align heading to -0.000 rad
+[python3-1] [mission_controller-23] [INFO] [1797357273.169623541] [mission_controller]: Heading settled at -0.030 rad
+[python3-1] [mission_controller-23] [INFO] [1797357273.863174586] [mission_controller]: Home verification -0.059, 0.053, IMU yaw -0.030
+[python3-1] [mission_controller-23] [INFO] [1797357273.899040118] [mission_controller]: Complete
+Home [-0.073853, 0.021105, -0.0] yaw -0.030258 cube [3.94372, 1.52875, 0.54]

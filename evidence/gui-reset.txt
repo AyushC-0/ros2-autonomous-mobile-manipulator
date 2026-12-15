@@ -1,0 +1,45 @@
+[python3-1] [INFO] [gz-2]: process started with pid [3189]
+[python3-1] [INFO] [rviz2-6]: process started with pid [3193]
+[python3-1] [mission_controller-24] [INFO] [1797356722.991179127] [mission_controller]: Initialize
+[python3-1] [mission_controller-24] [INFO] [1797356742.902031619] [mission_controller]: Navigate to 0.880, 0.000, 0.000
+[python3-1] Gazebo reset detected. Restarting the world and mission.
+[python3-1] [INFO] [gz-2]: process started with pid [3971]
+[python3-1] [INFO] [rviz2-6]: process started with pid [3975]
+[python3-1] [mission_controller-24] [INFO] [1797356776.753633967] [mission_controller]: Initialize
+[python3-1] [mission_controller-24] [INFO] [1797356795.751027156] [mission_controller]: Navigate to 0.880, 0.000, 0.000
+[python3-1] [mission_controller-24] [INFO] [1797356805.747865685] [mission_controller]: Detect and approach
+[python3-1] [mission_controller-24] [INFO] [1797356807.958577493] [mission_controller]: Navigate to 1.424, -0.004, -0.013
+[python3-1] [mission_controller-24] [INFO] [1797356820.715219630] [mission_controller]: Pickup at 0.657, -0.007
+[python3-1] Gazebo reset detected. Restarting the world and mission.
+[python3-1] [INFO] [gz-2]: process started with pid [4802]
+[python3-1] [INFO] [rviz2-6]: process started with pid [4806]
+[python3-1] [mission_controller-24] [INFO] [1797356853.035618425] [mission_controller]: Initialize
+[python3-1] [mission_controller-24] [INFO] [1797356872.433598947] [mission_controller]: Navigate to 0.880, 0.000, 0.000
+[python3-1] [mission_controller-24] [INFO] [1797356881.959681489] [mission_controller]: Detect and approach
+[python3-1] [mission_controller-24] [INFO] [1797356884.071951022] [mission_controller]: Navigate to 1.442, -0.012, -0.002
+[python3-1] [mission_controller-24] [INFO] [1797356899.569109349] [mission_controller]: Pickup at 0.652, 0.010
+[python3-1] [mission_controller-24] [INFO] [1797356921.272224132] [mission_controller]: Lift verification (1.99879, -0.000419, 0.692626)
+[python3-1] [mission_controller-24] [INFO] [1797356927.771294990] [mission_controller]: Transport
+[python3-1] [mission_controller-24] [INFO] [1797356927.803891646] [mission_controller]: Clear the platform before turning
+[python3-1] [mission_controller-24] [INFO] [1797356937.059179416] [mission_controller]: Navigate to 1.100, 1.500, 1.533
+[python3-1] [mission_controller-24] [INFO] [1797356966.192058781] [mission_controller]: Align heading to -0.000 rad
+[python3-1] [mission_controller-24] [INFO] [1797356978.337687625] [mission_controller]: Heading settled at 0.030 rad
+[python3-1] [mission_controller-24] [INFO] [1797356979.507035909] [mission_controller]: Navigate to 3.360, 1.500, 0.000
+[python3-1] [mission_controller-24] [INFO] [1797357006.152957788] [mission_controller]: Align heading to -0.000 rad
+[python3-1] [mission_controller-24] [INFO] [1797357007.081680755] [mission_controller]: Heading settled at 0.028 rad
+[python3-1] [mission_controller-24] [INFO] [1797357011.968898749] [mission_controller]: Release
+[python3-1] [mission_controller-24] [INFO] [1797357038.625566669] [mission_controller]: Delivery verification 3.92139, 1.51683, 0.54
+[python3-1] [mission_controller-24] [INFO] [1797357038.661893928] [mission_controller]: Return home
+[python3-1] [mission_controller-24] [INFO] [1797357038.701525659] [mission_controller]: Clear the platform before turning
+[python3-1] [mission_controller-24] [INFO] [1797357043.386893889] [mission_controller]: Navigate to 0.350, 1.500, -2.000
+[python3-1] [mission_controller-24] [INFO] [1797357071.033882510] [mission_controller]: Navigate to 0.000, 0.000, -0.000
+[python3-1] [mission_controller-24] [INFO] [1797357087.269881924] [mission_controller]: Align heading to -0.000 rad
+[python3-1] [mission_controller-24] [INFO] [1797357092.050682498] [mission_controller]: Heading settled at -0.025 rad
+[python3-1] [mission_controller-24] [INFO] [1797357092.900211329] [mission_controller]: Home verification -0.055, 0.088, IMU yaw -0.025
+[python3-1] [mission_controller-24] [INFO] [1797357092.941478501] [mission_controller]: Complete
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [-0.102851 0.047735 -0.000000]
+    [0.000000 0.000000 -0.025442]
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [3.921390 1.516830 0.540000]
+    [0.000001 -0.000000 0.016202]

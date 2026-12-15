@@ -16,7 +16,7 @@ source ~/ros2_ws/install/setup.bash
 ros2 launch mobile_manipulator mission.launch.yaml
 ```
 
-The simulation starts automatically. Look for `Complete` in the launch output. Stop with Ctrl+C before starting another demonstration. Each fresh launch resets the scene. To rebuild this installation, run `bash build.sh` from the project root before sourcing the workspace.
+The simulation starts automatically. Look for `Complete` in the launch output. To rebuild this installation, run `bash build.sh` from the project root before sourcing the workspace.
 
 ### Pause, resume or start over
 
@@ -24,9 +24,11 @@ Once the mission is running, use **Pause** and then **Play** in Gazebo. Keep the
 
 After pickup the robot backs away and drives up the aisle. It stops, turns toward the green platform and reports `Heading settled` before driving forward. It checks alignment again before `Release`. A U-turn after release is part of the return trip. If the robot accumulates more than 210° of rotation without moving 12 cm during a navigation goal or alignment, the mission stops and reports a turn limit.
 
-To start over, press **Ctrl+C**, wait for shutdown and run the launch command again. Gazebo's **Reset** rewinds the world while the mission retains its current step. **Play** cannot restart an exited mission.
+To start over, click the circular **Reset** button in Gazebo once, even if paused. Keep the launch terminal open. The robot is spawned after the world loads, so a full world reset removes it. The launcher detects the rewind and restarts Gazebo, RViz and the ROS nodes automatically. The windows close and reopen. Allow about a minute for navigation to begin. Old nodes may report shutdown errors as their robot disappears. Look for `Gazebo reset detected`, a new `Initialize` and then `Navigate to 0.880`.
 
-To test this headlessly from the project root, run `bash verify.sh 1 --pause`. The check pauses five times, including during the aisle turn, then measures the final robot and cube poses. The launch log goes to `evidence/pause-1.log`.
+Use **Ctrl+C** to stop. If you launched an older version before updating, stop that launch and run the command above once. Use `mission.launch.yaml` for automatic restart. The internal `session.launch.yaml` and the separate SLAM and bringup launches do not supervise resets.
+
+To test this headlessly from the project root, run `bash verify.sh 1 --pause` for five pauses or `bash verify.sh 1 --reset` to pause and reset during navigation. Both checks measure final robot and cube poses. The logs go to `evidence/pause-1.log` and `evidence/reset-1.log` respectively.
 
 ## Build from a new clone
 

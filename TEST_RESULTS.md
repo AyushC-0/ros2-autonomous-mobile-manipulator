@@ -2,6 +2,14 @@
 
 The test platform was WSL2 with ROS 2 Jazzy, Gazebo Sim 8.15.0 (Harmonic) and Python 3.12.3. Each mission started from a fresh indoor world. Separate Gazebo model queries measured the final poses. The robot used RGB-D measurements for the pickup target.
 
+## Restart after Gazebo Reset
+
+The [GUI trial](evidence/gui-reset.txt) ran Gazebo and RViz on a virtual display. Gazebo's world control service received a pause and full reset during navigation, then a second pause, reset and immediate play during pickup. Each reset started a new pair of windows. The camera produced a 320 × 240 RGB frame after restart. The third session completed and returned within 11.3 cm and 1.5° of the starting pose. The cube finished at (3.921, 1.517, 0.540) m.
+
+The linked GUI log contains selected startup, reset, mission and final pose lines. During teardown of the old world, Gazebo removed the dynamically spawned robot. The old collision monitor exited with a segmentation fault, and ROS launch escalated shutdown for some old processes after 10 seconds. The launcher waits for that session to exit before creating new controllers. The virtual renderer also reported the RViz indexed-map shader warning described below.
+
+The reset monitor watches Gazebo's simulation time and iteration count. Test coverage includes a stationary clock, a paused reset and immediate play after a reset. [All 19 tests passed](evidence/reset-tests.txt). The independent [headless reset test](evidence/restarted-mission.txt) completed after a paused reset during navigation, with the robot 7.7 cm from home. Repeat with `bash verify.sh 1 --reset`.
+
 ## Delivery turn and Gazebo pause checks
 
 **Final headless run passed.** The [five-pause test](evidence/final-pause.txt) confirmed pause and resume during navigation, pickup, the aisle turn, transport and release. The [turn trace](evidence/final-turn.txt) shows 1.93° at the destination with zero velocity commands before release. Gazebo measured the cube at (3.903, 1.569, 0.540) m and the robot within 9.5 cm and 1.7° of home. Run `bash verify.sh 1 --pause` to repeat the mission and final pose checks.

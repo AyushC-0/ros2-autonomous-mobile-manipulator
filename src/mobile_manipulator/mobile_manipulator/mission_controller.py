@@ -362,6 +362,8 @@ def main():
     node = Mission()
     try:
         node.run()
+    except KeyboardInterrupt:
+        pass
     except Exception as exc:
         if not rclpy.ok():
             return
