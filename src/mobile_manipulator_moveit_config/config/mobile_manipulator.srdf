@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<robot name="mobile_manipulator">
+  <group name="arm">
+    <chain base_link="pedestal" tip_link="wrist_link"/>
+  </group>
+  <group name="gripper">
+    <joint name="left_finger_joint"/>
+    <joint name="right_finger_joint"/>
+  </group>
+  <end_effector name="hand" parent_link="wrist_link" group="gripper" parent_group="arm"/>
+  <group_state name="carry" group="arm">
+    <joint name="base_rotation_joint" value="0"/>
+    <joint name="shoulder_joint" value="-1.45"/>
+    <joint name="elbow_joint" value="1.95"/>
+    <joint name="wrist_joint" value="-0.5"/>
+  </group_state>
+  <disable_collisions link1="chassis" link2="camera_mount" reason="Adjacent"/>
+  <disable_collisions link1="camera_mount" link2="camera_link" reason="Adjacent"/>
+  <disable_collisions link1="chassis" link2="imu_link" reason="Adjacent"/>
+  <disable_collisions link1="chassis" link2="lidar_link" reason="Adjacent"/>
+  <disable_collisions link1="chassis" link2="pedestal" reason="Adjacent"/>
+  <disable_collisions link1="pedestal" link2="arm_base_link" reason="Adjacent"/>
+  <disable_collisions link1="arm_base_link" link2="shoulder_link" reason="Adjacent"/>
+  <disable_collisions link1="shoulder_link" link2="elbow_link" reason="Adjacent"/>
+  <disable_collisions link1="elbow_link" link2="wrist_link" reason="Adjacent"/>
+  <disable_collisions link1="wrist_link" link2="left_finger" reason="Adjacent"/>
+  <disable_collisions link1="wrist_link" link2="right_finger" reason="Adjacent"/>
+  <disable_collisions link1="left_finger" link2="left_lip" reason="Adjacent"/>
+  <disable_collisions link1="right_finger" link2="right_lip" reason="Adjacent"/>
+</robot>

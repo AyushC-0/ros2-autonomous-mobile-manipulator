@@ -1,0 +1,11 @@
+Some, but not all, publishers are offering QoSDurabilityPolicy.TRANSIENT_LOCAL. Falling back to QoSDurabilityPolicy.VOLATILE as it will connect to all publishers
+header:
+  stamp:
+    sec: 55
+    nanosec: 626000000
+  frame_id: ''
+name: '<sequence type: string, length: 4>'
+position: '<sequence type: double, length: 4>'
+velocity: '<sequence type: double, length: 4>'
+effort: '<sequence type: double, length: 4>'
+---

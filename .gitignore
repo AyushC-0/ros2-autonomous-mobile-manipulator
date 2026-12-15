@@ -1,0 +1,14 @@
+.codex/
+.agents/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+build/
+install/
+log/
+*.zip
+end term iot.docx
+~$*
+.env
+.venv/
+.qa/

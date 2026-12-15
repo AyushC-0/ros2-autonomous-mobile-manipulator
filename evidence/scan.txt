@@ -1,0 +1,15 @@
+header:
+  stamp:
+    sec: 47
+    nanosec: 100000000
+  frame_id: lidar_link
+angle_min: -3.141590118408203
+angle_max: 3.141590118408203
+angle_increment: 0.017501894384622574
+time_increment: 0.0
+scan_time: 0.0
+range_min: 0.07999999821186066
+range_max: 10.0
+ranges: '<sequence type: float, length: 360>'
+intensities: '<sequence type: float, length: 360>'
+---

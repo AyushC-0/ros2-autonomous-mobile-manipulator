@@ -1,0 +1,30 @@
+header:
+  stamp:
+    sec: 53
+    nanosec: 788000000
+  frame_id: odom
+child_frame_id: base_link
+pose:
+  pose:
+    position:
+      x: 0.5255030480046786
+      y: 1.3118516264218465
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: 0.9375796778299166
+      w: 0.3477705388907316
+  covariance: '<array type: double[36]>'
+twist:
+  twist:
+    linear:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    angular:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  covariance: '<array type: double[36]>'
+---

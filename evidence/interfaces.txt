@@ -1,0 +1,20 @@
+command interfaces
+	base_rotation_joint/position [available] [claimed]
+	elbow_joint/position [available] [claimed]
+	left_finger_joint/position [available] [claimed]
+	right_finger_joint/position [available] [claimed]
+	shoulder_joint/position [available] [claimed]
+	wrist_joint/position [available] [claimed]
+state interfaces
+	base_rotation_joint/position
+	base_rotation_joint/velocity
+	elbow_joint/position
+	elbow_joint/velocity
+	left_finger_joint/position
+	left_finger_joint/velocity
+	right_finger_joint/position
+	right_finger_joint/velocity
+	shoulder_joint/position
+	shoulder_joint/velocity
+	wrist_joint/position
+	wrist_joint/velocity

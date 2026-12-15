@@ -1,0 +1,32 @@
+# STET302 requirement audit
+
+The December 2026 examination assigns 40 marks to the CO4 project. The single specification table allows differential drive or steering and three or four revolute joints. This implementation uses differential drive and four revolute joints. The document permits reuse of individual components and requires original chassis and mounting designs. The embedded drawing gives the layout without dimensions. There are no prescribed filenames, topics, grading weights or submission formats.
+
+| ID | Requirement | Implementation |
+|---|---|---|
+| R01 | Navigate autonomously indoors | [mission_controller.py L138-152](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L138-L152), [nav2_params.yaml L65-130](src/mobile_manipulator/config/nav2_params.yaml#L65-L130), [indoor.sdf L14-101](src/mobile_manipulator/worlds/indoor.sdf#L14-L101) |
+| R02 | Detect the object with RGB-D | [object_detector.py L17-39](src/mobile_manipulator/mobile_manipulator/object_detector.py#L17-L39), [object_detector.py L60-78](src/mobile_manipulator/mobile_manipulator/object_detector.py#L60-L78) |
+| R03 | Approach the measured target | [mission_controller.py L213-232](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L213-L232), [mission_controller.py L258-265](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L258-L265) |
+| R04 | Pick up with the gripper | [mission_controller.py L266-281](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L266-L281), [indoor.sdf L113-124](src/mobile_manipulator/worlds/indoor.sdf#L113-L124) |
+| R05 | Carry to a designated location | [mission_controller.py L281-288](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L281-L288), [mission.yaml L4-6](src/mobile_manipulator/config/mission.yaml#L4-L6) |
+| R06 | Release and confirm placement | [mission_controller.py L289-300](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L289-L300), [indoor.sdf L91-101](src/mobile_manipulator/worlds/indoor.sdf#L91-L101) |
+| R07 | Return to the initial pose | [mission_controller.py L71-89](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L71-L89), [mission_controller.py L301-310](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L301-L310) |
+| R08 | Differential drive | [gazebo.xacro L4-19](src/mobile_manipulator/description/gazebo.xacro#L4-L19) |
+| R09 | Four driven wheels | [mobile_manipulator.urdf.xacro L41-65](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L41-L65), [gazebo.xacro L5-8](src/mobile_manipulator/description/gazebo.xacro#L5-L8) |
+| R10 | Arm with four revolute joints | [mobile_manipulator.urdf.xacro L70-87](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L70-L87) |
+| R11 | Two parallel gripper fingers | [mobile_manipulator.urdf.xacro L89-104](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L89-L104), [controllers.yaml L20-26](src/mobile_manipulator/config/controllers.yaml#L20-L26) |
+| R12 | Original chassis | [mobile_manipulator.urdf.xacro L5-39](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L5-L39) |
+| R13 | Original chassis and sensor mounts | [mobile_manipulator.urdf.xacro L67-69](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L67-L69), [mobile_manipulator.urdf.xacro L106-116](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L106-L116) |
+| R14 | Vertical arm mount | [mobile_manipulator.urdf.xacro L67-69](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L67-L69) |
+| R15 | Shoulder, elbow, wrist and gripper joints | [mobile_manipulator.urdf.xacro L80-104](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L80-L104) |
+| R16 | 2D LiDAR on top of the chassis | [mobile_manipulator.urdf.xacro L107-108](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L107-L108), [gazebo.xacro L30-42](src/mobile_manipulator/description/gazebo.xacro#L30-L42) |
+| R17 | RGB-D camera on the chassis bracket | [mobile_manipulator.urdf.xacro L111-116](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L111-L116), [gazebo.xacro L45-57](src/mobile_manipulator/description/gazebo.xacro#L45-L57) |
+| R18 | IMU | [mobile_manipulator.urdf.xacro L109-110](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L109-L110), [gazebo.xacro L59-65](src/mobile_manipulator/description/gazebo.xacro#L59-L65) |
+| R19 | Gazebo Harmonic | [bringup.launch.yaml L16-31](src/mobile_manipulator/launch/bringup.launch.yaml#L16-L31), [indoor.sdf L1-13](src/mobile_manipulator/worlds/indoor.sdf#L1-L13) |
+| R20 | ROS 2 Jazzy | [build.sh L1-4](build.sh#L1-L4), [package.xml L7-48](src/mobile_manipulator/package.xml#L7-L48) |
+| R21 | URDF/Xacro description | [mobile_manipulator.urdf.xacro L1-39](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L1-L39), [ros2_control.xacro L1-23](src/mobile_manipulator/description/ros2_control.xacro#L1-L23) |
+| R22 | MoveIt 2 planning and execution | [move_group.launch.py L7-21](src/mobile_manipulator_moveit_config/launch/move_group.launch.py#L7-L21), [mission_controller.py L183-202](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L183-L202) |
+| R23 | Nav2 navigation | [navigation.launch.yaml L1-13](src/mobile_manipulator/launch/navigation.launch.yaml#L1-L13), [nav2_params.yaml L1-40](src/mobile_manipulator/config/nav2_params.yaml#L1-L40), [nav2_params.yaml L90-99](src/mobile_manipulator/config/nav2_params.yaml#L90-L99), [nav2_params.yaml L230](src/mobile_manipulator/config/nav2_params.yaml#L230) |
+| Extra | Additional SLAM mapping mode | [nav2_params.yaml L367-410](src/mobile_manipulator/config/nav2_params.yaml#L367-L410), [navigation.launch.yaml L4-12](src/mobile_manipulator/launch/navigation.launch.yaml#L4-L12) |
+
+See TEST_RESULTS.md for evidence of live behavior. SLAM Toolbox was added separately at the student's request. The assessment requires Nav2.

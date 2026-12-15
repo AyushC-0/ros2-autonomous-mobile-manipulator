@@ -1,0 +1,2 @@
+object_detector SIGINT exit code 0
+scan_filter SIGINT exit code 0

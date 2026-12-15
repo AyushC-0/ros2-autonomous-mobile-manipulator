@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pgm binary
+*.pdf binary
+*.docx binary
+*.png binary

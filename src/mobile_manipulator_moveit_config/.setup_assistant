@@ -1,0 +1,6 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: mobile_manipulator
+    relative_path: description/mobile_manipulator.urdf.xacro
+  srdf:
+    relative_path: config/mobile_manipulator.srdf

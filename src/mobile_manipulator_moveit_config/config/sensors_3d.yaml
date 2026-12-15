@@ -1,0 +1,11 @@
+sensors: [camera]
+octomap_resolution: 0.025
+camera:
+  sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
+  point_cloud_topic: /camera/obstacles
+  max_range: 1.2
+  point_subsample: 1
+  padding_offset: 0.025
+  padding_scale: 1.0
+  max_update_rate: 3.0
+  filtered_cloud_topic: /camera/filtered

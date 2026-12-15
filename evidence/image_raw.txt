@@ -1,0 +1,12 @@
+header:
+  stamp:
+    sec: 1638
+    nanosec: 300000000
+  frame_id: camera_optical_frame
+height: 240
+width: 320
+encoding: 32FC1
+is_bigendian: 0
+step: 1280
+data: '<sequence type: uint8, length: 307200>'
+---

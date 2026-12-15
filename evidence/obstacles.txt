@@ -1,0 +1,14 @@
+header:
+  stamp:
+    sec: 37
+    nanosec: 700000000
+  frame_id: camera_optical_frame
+height: 1
+width: 907
+fields: '<sequence type: sensor_msgs/msg/PointField, length: 3>'
+is_bigendian: false
+point_step: 12
+row_step: 10884
+data: '<sequence type: uint8, length: 10884>'
+is_dense: false
+---

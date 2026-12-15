@@ -1,0 +1,61 @@
+%YAML 1.2
+---
+launch:
+  - arg: {name: gui, default: 'true'}
+  - arg: {name: rviz, default: 'true'}
+  - arg: {name: fixed_frame, default: 'base_link'}
+  # Start robot_state_publisher
+  - node:
+      pkg: robot_state_publisher
+      exec: robot_state_publisher
+      name: robot_state_publisher
+      output: screen
+      param:
+        - name: robot_description
+          value: "$(command 'xacro $(find-pkg-share mobile_manipulator)/description/mobile_manipulator.urdf.xacro')"
+        - name: use_sim_time
+          value: true
+
+  # Start Gazebo Harmonic
+  - executable:
+      cmd: "gz sim -r $(find-pkg-share mobile_manipulator)/worlds/indoor.sdf"
+      if: "$(var gui)"
+      output: screen
+  - executable:
+      cmd: "gz sim -s -r --headless-rendering $(find-pkg-share mobile_manipulator)/worlds/indoor.sdf"
+      unless: "$(var gui)"
+      output: screen
+  - node:
+      pkg: ros_gz_sim
+      exec: create
+      name: spawn_mobile_manipulator
+      args: "-name mobile_manipulator -topic robot_description -z 0.005"
+      output: screen
+  - node:
+      pkg: ros_gz_bridge
+      exec: parameter_bridge
+      name: gz_bridge
+      output: screen
+      param:
+        - name: config_file
+          value: "$(find-pkg-share mobile_manipulator)/config/bridge.yaml"
+  - node:
+      pkg: controller_manager
+      exec: spawner
+      args: "joint_state_broadcaster arm_controller gripper_controller --controller-manager-timeout 120 --switch-timeout 45 --service-call-timeout 60"
+      output: screen
+  - node:
+      pkg: rviz2
+      exec: rviz2
+      name: rviz2
+      output: screen
+      args: "-f $(var fixed_frame) -d $(find-pkg-share mobile_manipulator)/rviz/rviz.rviz"
+      if: "$(var rviz)"
+      param:
+        - name: use_sim_time
+          value: true
+
+  - node:
+      pkg: mobile_manipulator
+      exec: scan_filter
+      output: screen

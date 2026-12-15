@@ -1,0 +1,14 @@
+%YAML 1.2
+---
+launch:
+  - arg: {name: slam, default: 'False'}
+  - arg: {name: map, default: '$(find-pkg-share mobile_manipulator)/maps/indoor.yaml'}
+  - include:
+      file: "$(find-pkg-share nav2_bringup)/launch/bringup_launch.py"
+      arg:
+        - {name: use_sim_time, value: 'true'}
+        - {name: slam, value: '$(var slam)'}
+        - {name: map, value: '$(var map)'}
+        - {name: params_file, value: '$(find-pkg-share mobile_manipulator)/config/nav2_params.yaml'}
+        - {name: use_composition, value: 'False'}
+        - {name: autostart, value: 'true'}

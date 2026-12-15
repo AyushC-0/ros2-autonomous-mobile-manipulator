@@ -1,0 +1,21 @@
+header:
+  stamp:
+    sec: 1638
+    nanosec: 400000000
+  frame_id: camera_optical_frame
+height: 240
+width: 320
+distortion_model: plumb_bob
+d: '<sequence type: double, length: 5>'
+k: '<array type: double[9]>'
+r: '<array type: double[9]>'
+p: '<array type: double[12]>'
+binning_x: 0
+binning_y: 0
+roi:
+  x_offset: 0
+  y_offset: 0
+  height: 0
+  width: 0
+  do_rectify: false
+---

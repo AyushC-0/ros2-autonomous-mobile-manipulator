@@ -1,0 +1,19 @@
+joint_limits:
+  base_rotation_joint:
+    has_acceleration_limits: true
+    max_acceleration: 1.5
+  shoulder_joint:
+    has_acceleration_limits: true
+    max_acceleration: 1.5
+  elbow_joint:
+    has_acceleration_limits: true
+    max_acceleration: 1.5
+  wrist_joint:
+    has_acceleration_limits: true
+    max_acceleration: 1.5
+  left_finger_joint:
+    has_acceleration_limits: true
+    max_acceleration: 0.25
+  right_finger_joint:
+    has_acceleration_limits: true
+    max_acceleration: 0.25

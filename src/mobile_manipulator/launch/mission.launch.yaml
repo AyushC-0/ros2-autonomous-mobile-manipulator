@@ -1,0 +1,29 @@
+%YAML 1.2
+---
+launch:
+  - arg: {name: gui, default: 'true'}
+  - arg: {name: rviz, default: 'true'}
+  - arg: {name: run_mission, default: 'true'}
+  - include:
+      file: "$(find-pkg-share mobile_manipulator)/launch/bringup.launch.yaml"
+      arg:
+        - {name: gui, value: '$(var gui)'}
+        - {name: fixed_frame, value: "map"}
+        - {name: rviz, value: '$(var rviz)'}
+  - include:
+      file: "$(find-pkg-share mobile_manipulator)/launch/navigation.launch.yaml"
+  - include:
+      file: "$(find-pkg-share mobile_manipulator_moveit_config)/launch/move_group.launch.py"
+  - node:
+      pkg: mobile_manipulator
+      exec: object_detector
+      output: screen
+      param:
+        - {name: use_sim_time, value: true}
+  - node:
+      pkg: mobile_manipulator
+      exec: mission_controller
+      if: "$(var run_mission)"
+      output: screen
+      param:
+        - from: "$(find-pkg-share mobile_manipulator)/config/mission.yaml"

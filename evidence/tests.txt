@@ -1,0 +1,7 @@
+Starting >>> mobile_manipulator_moveit_config
+Finished <<< mobile_manipulator_moveit_config [0.28s]
+Starting >>> mobile_manipulator
+Finished <<< mobile_manipulator [7.32s]
+
+Summary: 2 packages finished [8.31s]
+Summary: 7 tests, 0 errors, 0 failures, 0 skipped

@@ -1,0 +1,30 @@
+# Verification record
+
+The test platform was WSL2 with ROS 2 Jazzy, Gazebo Sim 8.15.0 (Harmonic) and Python 3.12.3. Each mission started from a fresh indoor world. Separate Gazebo model queries measured the final poses. The robot used RGB-D measurements for the pickup target.
+
+## Autonomous trials
+
+| Trial | Cube height after lift (m) | Released cube x, y, z (m) | Home distance (cm) | Home heading error (degrees) |
+|---|---:|---|---:|---:|
+| [1](evidence/run-1.log) | 0.693 | 3.912, 1.525, 0.540 | 9.2 | 1.9 |
+| [2](evidence/run-2.log) | 0.693 | 3.892, 1.529, 0.540 | 9.0 | 1.8 |
+| [3](evidence/run-3.log) | 0.693 | 3.932, 1.532, 0.540 | 9.7 | 1.9 |
+| [4](evidence/run-4.log) | 0.693 | 3.904, 1.510, 0.540 | 6.9 | 1.8 |
+
+The cube starts at a center height of 0.540 m. Lift verification requires a height above 0.620 m. The cube must remain above that threshold at the delivery station, then settle with its center within 0.22 m of each horizontal platform coordinate and 0.015 m of the expected height. The home limits are 20 cm and 10 degrees. These are project test criteria. The assignment gives no numerical tolerances.
+
+## Build and runtime evidence
+
+- [Build, dependency and model validation](evidence/build.txt) covers both packages, the URDF link tree and SDF validation. [Colcon tests](evidence/tests.txt) cover joint limits and forward kinematics for the solved poses, unreachable targets, image segmentation, depth rejection and world configuration.
+- [Nodes](evidence/live_nodes.txt), [topics](evidence/live_topics.txt), [actions](evidence/actions.txt), [active controllers](evidence/controllers.txt) and [hardware interfaces](evidence/interfaces.txt) were inspected during live simulations.
+- [TF graph](evidence/frames_2026-12-15_11.33.29.pdf) shows map, odom, base_link, all wheels, the arm, finger links, camera frames, IMU and LiDAR. [Scan](evidence/scan.txt), [IMU](evidence/imu.txt), [odometry](evidence/odom.txt), [depth](evidence/image_raw.txt), [camera calibration](evidence/camera_info.txt) and [obstacle cloud](evidence/obstacles.txt) are representative samples from subsystem and integration checks.
+- [SLAM Toolbox snapshot](evidence/slam_snapshot.yaml) was saved with the companion PGM from the initial viewpoint. It is a mapping smoke test. The mission uses the separate occupancy map derived from the SDF with AMCL.
+- [Gazebo](evidence/gazebo.png) and [RViz](evidence/navigation.png) were inspected using virtual displays connected to the simulation. Trials ran headlessly. The RViz image shows the robot and the RGB-D view during pickup.
+
+## Runtime notes
+
+The trial logs cover launch through mission completion and the final model queries. The first trial exposed shutdown problems in the controller plugin and Python subscribers after completion. The MoveIt launch now keeps the Jazzy controller library loaded through executor teardown. A second shutdown exposed an invalid ROS wait set when a signal arrived during a callback. The final Python handlers rethrow runtime errors while the ROS context is valid. [Isolated SIGINT tests](evidence/shutdown.txt) verified both handlers.
+
+Gazebo reports SDF extension warnings for gz_frame_id. Sensor samples and TF confirm the frame names. Other observed diagnostics include startup waits for TF, controller timing warnings and MoveIt planner defaults. RViz on the virtual software renderer logged an indexed-map shader error and dropped some initial scan messages. The occupancy map, scan, model and RGB image were visible. The graphical displays were tested separately from the headless repetitions.
+
+Trials 1?3 ran consecutively. Editing the verification wrapper during that batch caused a shell parsing error after all three measurements were recorded. Trial 4 used the saved wrapper from a fresh directory and exited with status 0. The [complete fourth session](evidence/final_session.log) includes shutdown and has no process failures or ROS error entries.
