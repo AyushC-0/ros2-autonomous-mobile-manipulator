@@ -66,15 +66,15 @@ class Mission(Node):
     def imu(self, msg):
         q = msg.orientation
         self.heading = atan2(2*(q.w*q.z + q.x*q.y), 1-2*(q.y*q.y + q.z*q.z))
-        self.imu_time = time.monotonic()
+        self.imu_time = self.sim_time()
 
     def align_home(self, start):
         """Correct skid-steer heading drift after the final Nav2 action."""
-        end = time.monotonic()+25
+        end = self.sim_time()+25
         try:
-            while time.monotonic() < end:
+            while self.sim_time() < end:
                 self.wait(0.06)
-                if time.monotonic()-self.imu_time > 1.0:
+                if self.sim_time()-self.imu_time > 1.0:
                     raise RuntimeError('Stale IMU')
                 error = atan2(sin(start-self.heading), cos(start-self.heading))
                 if abs(error) < 0.035:
@@ -92,20 +92,20 @@ class Mission(Node):
         age = (self.get_clock().now() - rclpy.time.Time.from_msg(msg.header.stamp)).nanoseconds
         if abs(p.z - 0.54) < 0.04 and -100000000 < age < 500000000:
             self.target = p
-            self.last_seen = time.monotonic()
+            self.last_seen = self.sim_time()
 
     def stage(self, text):
         self.get_logger().info(text)
         self.status.publish(String(data=text))
 
     def wait(self, seconds):
-        end = time.monotonic()+seconds
-        while time.monotonic() < end:
+        end = self.sim_time()+seconds
+        while rclpy.ok() and self.sim_time() < end:
             rclpy.spin_once(self, timeout_sec=0.05)
 
     def pose(self):
-        end = time.monotonic()+120
-        while time.monotonic() < end:
+        end = self.sim_time()+120
+        while rclpy.ok() and self.sim_time() < end:
             self.wait(0.1)
             try:
                 t = self.tf.lookup_transform('map', 'base_link', rclpy.time.Time()).transform
@@ -115,7 +115,9 @@ class Mission(Node):
         raise RuntimeError('Localization unavailable')
 
     def result(self, future, timeout):
-        rclpy.spin_until_future_complete(self, future, timeout_sec=timeout)
+        end = self.sim_time()+timeout
+        while rclpy.ok() and not future.done() and self.sim_time() < end:
+            rclpy.spin_until_future_complete(self, future, timeout_sec=0.25)
         if not future.done():
             raise RuntimeError('Request timed out')
         return future.result()
@@ -215,10 +217,10 @@ class Mission(Node):
         p = self.locate()
         if not 0.52 < p.x < 0.95 or abs(p.y) > 0.16:
             raise RuntimeError('Unexpected target outside docking area')
-        end = time.monotonic()+18
+        end = self.sim_time()+18
         try:
             while abs(p.x-0.635) > 0.022 or abs(p.y) > 0.022:
-                if time.monotonic() > end or time.monotonic()-self.last_seen > 0.8:
+                if self.sim_time() > end or self.sim_time()-self.last_seen > 0.8:
                     raise RuntimeError('Visual alignment timeout')
                 cmd = Twist()
                 cmd.angular.z = max(-0.18, min(0.18, 1.8*atan2(p.y, p.x)))
@@ -236,8 +238,14 @@ class Mission(Node):
         state = self.create_client(GetState, '/bt_navigator/get_state')
         if not state.wait_for_service(timeout_sec=120):
             raise RuntimeError('Nav2 unavailable')
-        for _ in range(120):
-            if self.result(state.call_async(GetState.Request()), 10).current_state.label == 'active':
+        end = self.sim_time()+120
+        while rclpy.ok() and self.sim_time() < end:
+            check = state.call_async(GetState.Request())
+            rclpy.spin_until_future_complete(self, check, timeout_sec=5)
+            if not check.done():
+                check.cancel()
+                continue
+            if check.result().current_state.label == 'active':
                 break
             self.wait(1.0)
         else:
@@ -320,6 +328,10 @@ class Mission(Node):
         if hypot(x-home[0], y-home[1]) > 0.20 or cos(self.heading-start_heading) < cos(0.17453):
             raise RuntimeError('Home tolerance exceeded')
         self.stage('Complete')
+
+    def sim_time(self):
+        """Let Gazebo's /clock stop mission deadlines while physics is paused."""
+        return self.get_clock().now().nanoseconds * 1e-9
 
 
 def main():
