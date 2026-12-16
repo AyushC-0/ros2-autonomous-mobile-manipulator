@@ -16,14 +16,21 @@ launch:
         - name: use_sim_time
           value: true
 
-  # Start Gazebo Harmonic
+  # Launch server and GUI separately so ROS can stop both on reset or exit.
   - executable:
-      cmd: "gz sim -r $(find-pkg-share mobile_manipulator)/worlds/indoor.sdf"
+      cmd: "gz sim -s -r $(find-pkg-share mobile_manipulator)/worlds/indoor.sdf"
       if: "$(var gui)"
+      on_exit: shutdown
+      output: screen
+  - executable:
+      cmd: "gz sim -g"
+      if: "$(var gui)"
+      on_exit: shutdown
       output: screen
   - executable:
       cmd: "gz sim -s -r --headless-rendering $(find-pkg-share mobile_manipulator)/worlds/indoor.sdf"
       unless: "$(var gui)"
+      on_exit: shutdown
       output: screen
   - node:
       pkg: ros_gz_sim

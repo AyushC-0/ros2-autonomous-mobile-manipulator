@@ -22,7 +22,7 @@ The December 2026 examination assigns 40 marks to the CO4 project. The single sp
 | R16 | 2D LiDAR on top of the chassis | [mobile_manipulator.urdf.xacro L107-108](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L107-L108), [gazebo.xacro L30-42](src/mobile_manipulator/description/gazebo.xacro#L30-L42) |
 | R17 | RGB-D camera on the chassis bracket | [mobile_manipulator.urdf.xacro L111-116](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L111-L116), [gazebo.xacro L45-57](src/mobile_manipulator/description/gazebo.xacro#L45-L57) |
 | R18 | IMU | [mobile_manipulator.urdf.xacro L109-110](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L109-L110), [gazebo.xacro L59-65](src/mobile_manipulator/description/gazebo.xacro#L59-L65) |
-| R19 | Gazebo Harmonic | [bringup.launch.yaml L16-31](src/mobile_manipulator/launch/bringup.launch.yaml#L16-L31), [indoor.sdf L1-13](src/mobile_manipulator/worlds/indoor.sdf#L1-L13) |
+| R19 | Gazebo Harmonic | [bringup.launch.yaml L19-40](src/mobile_manipulator/launch/bringup.launch.yaml#L19-L40), [indoor.sdf L1-13](src/mobile_manipulator/worlds/indoor.sdf#L1-L13) |
 | R20 | ROS 2 Jazzy | [build.sh L1-4](build.sh#L1-L4), [package.xml L7-48](src/mobile_manipulator/package.xml#L7-L48) |
 | R21 | URDF/Xacro description | [mobile_manipulator.urdf.xacro L1-39](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L1-L39), [ros2_control.xacro L1-23](src/mobile_manipulator/description/ros2_control.xacro#L1-L23) |
 | R22 | MoveIt 2 planning and execution | [move_group.launch.py L7-21](src/mobile_manipulator_moveit_config/launch/move_group.launch.py#L7-L21), [mission_controller.py L203-222](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L203-L222) |

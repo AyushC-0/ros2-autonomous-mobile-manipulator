@@ -28,6 +28,10 @@ To start over, click the circular **Reset** button in Gazebo once, even if pause
 
 Use **Ctrl+C** to stop. If you launched an older version before updating, stop that launch and run the command above once. Use `mission.launch.yaml` for automatic restart. The internal `session.launch.yaml` and the separate SLAM and bringup launches do not supervise resets.
 
+Closing the Gazebo window also stops the mission. Only one supervised mission can run per user on a ROS domain. If you see `Mission already running`, use the open session or stop it before starting another one.
+
+By default each mission launch gets its own Gazebo partition. For Gazebo CLI commands in a second WSL terminal, copy the `GZ_PARTITION=...` value printed at startup and run `export GZ_PARTITION=...` with that value first. ROS commands need no extra setting. If you set `GZ_PARTITION` yourself before launching, choose an unused partition to avoid sharing world clocks.
+
 To test this headlessly from the project root, run `bash verify.sh 1 --pause` for five pauses or `bash verify.sh 1 --reset` to pause and reset during navigation. Both checks measure final robot and cube poses. The logs go to `evidence/pause-1.log` and `evidence/reset-1.log` respectively.
 
 ## Build from a new clone

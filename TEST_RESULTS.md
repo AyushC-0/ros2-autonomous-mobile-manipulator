@@ -2,6 +2,16 @@
 
 The test platform was WSL2 with ROS 2 Jazzy, Gazebo Sim 8.15.0 (Harmonic) and Python 3.12.3. Each mission started from a fresh indoor world. Separate Gazebo model queries measured the final poses. The robot used RGB-D measurements for the pickup target.
 
+## Gazebo clock isolation
+
+Two leftover indoor worlds published alternating simulation times near 3,799 s and 1,194 s. The previous supervisor interpreted those jumps as resets. The launcher now creates a private Gazebo partition by default, checks for a rewind to the first simulation second and prevents duplicate supervised launches on the same ROS domain.
+
+All 21 tests passed. A GUI trial on a virtual display showed one statistics publisher. A duplicate launch on ROS domain 84 was rejected. One full reset while paused caused one restart. The robot reached pickup again and ROS received clock updates. Stopping the GUI process then stopped the server and left zero statistics publishers in the test partition. Some outgoing Nav2 nodes still required forced shutdown during the reset.
+
+The restarted mission on the WSL desktop reached `Complete`. It reported the cube at (3.915, 1.530, 0.540) m and a home error of 9.6 cm in the map frame. The Gazebo server and ROS launch processes exited when the session was stopped.
+
+The headless five-pause regression finished with zero resets. Gazebo measured the cube at (3.932, 1.557, 0.540) m and the robot 8.7 cm from home. The test exited successfully and its Gazebo and ROS launch processes stopped.
+
 ## Restart after Gazebo Reset
 
 The [GUI trial](evidence/gui-reset.txt) ran Gazebo and RViz on a virtual display. Gazebo's world control service received a pause and full reset during navigation, then a second pause, reset and immediate play during pickup. Each reset started a new pair of windows. The camera produced a 320 × 240 RGB frame after restart. The third session completed and returned within 11.3 cm and 1.5° of the starting pose. The cube finished at (3.921, 1.517, 0.540) m.
