@@ -1,14 +1,89 @@
-# Autonomous mobile manipulator
+<div align="center">
 
-STET302 · IoT & Robotics · CO4 · ROS 2 Jazzy and Gazebo Harmonic
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=210&section=header&text=Autonomous%20Mobile%20Manipulator&fontSize=42&fontAlignY=35&desc=Detect.%20Grasp.%20Deliver.%20Return.&descAlignY=58&fontColor=ffffff" width="100%" alt="Autonomous Mobile Manipulator — Detect. Grasp. Deliver. Return." />
 
-The robot searches for a red 80 mm cube, picks it up from the gray pedestal, carries it to the green platform and returns to its starting pose. The movable cube rests on the fingers during transport. There is no simulated attachment, teleportation or manual grasp trigger.
+<!-- readme-gen:start:badges -->
+[![ROS 2 Jazzy](https://img.shields.io/badge/ROS_2-Jazzy-22314E?style=flat-square)](https://docs.ros.org/en/jazzy/)
+[![Gazebo Harmonic](https://img.shields.io/badge/Gazebo-Harmonic-orange?style=flat-square)](https://gazebosim.org/docs/harmonic/)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![24 tests passing](https://img.shields.io/badge/tests-24%20passing-brightgreen?style=flat-square)](evidence/revised/tests.txt)
+[![GitHub stars](https://img.shields.io/github/stars/AyushC-0/ros2-autonomous-mobile-manipulator?style=flat-square&logo=github)](https://github.com/AyushC-0/ros2-autonomous-mobile-manipulator)
+<!-- readme-gen:end:badges -->
 
-**Project guide** · [Read the illustrated PDF](docs/Project_Guide.pdf) · [Download the editable Word document](docs/Project_Guide.docx) · [Requirements](REQUIREMENTS.md) · [Test results](TEST_RESULTS.md)
+<br />
 
-## Run on the existing WSL2 installation
+**An autonomous ROS 2 simulation that finds a red cube, grasps it, clears an obstacle course, delivers it, and returns home.**
 
-The original build already resides in `~/ros2_ws`. Open a WSL terminal and run
+[Quick start](#quick-start) · [See the robot](#simulation-preview) · [Architecture](#how-it-works) · [Test evidence](#verified-results)
+
+<!-- readme-gen:start:tech-stack -->
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,ubuntu,bash,git&theme=dark" alt="Python, Ubuntu, Bash, and Git" />
+</p>
+<!-- readme-gen:end:tech-stack -->
+
+</div>
+
+---
+
+## Contents
+
+- [Project highlights](#project-highlights)
+- [Simulation preview](#simulation-preview)
+- [Quick start](#quick-start)
+- [How it works](#how-it-works)
+- [Verified results](#verified-results)
+- [Project layout](#project-layout)
+- [Inspect and troubleshoot](#inspect-and-troubleshoot)
+- [Requirements and reuse](#requirements-and-reuse)
+
+## Project highlights
+
+| 🤖 Autonomous navigation | 👁️ RGB-D perception |
+|:---|:---|
+| Nav2 plans indoor routes using AMCL, a saved occupancy map, LiDAR, and dynamic obstacle updates. The transport route deliberately clears the orange aisle hurdle. | The detector synchronizes color and depth, locates the red cube, and transforms its measured position into the robot frame for pickup. |
+| 🦾 Physical manipulation | 🔁 Recoverable simulation |
+| MoveIt 2 plans arm motion; `ros2_control` drives the arm and parallel gripper. Gazebo contact holds the cube during transport—no simulated attachment or teleportation. | Gazebo Harmonic, RViz, ROS 2, and the mission controller run together. The supervised mission supports pause, resume, and world reset. |
+
+## Simulation preview
+
+<p align="center">
+  <img src="evidence/revised/gazebo.png" alt="Gazebo indoor world with the mobile manipulator, pickup station, orange aisle obstacle, and green delivery platform" width="49%" />
+  <img src="evidence/revised/navigation.png" alt="RViz showing the mobile manipulator, RGB-D view, LiDAR scan, map, and navigation plan" width="49%" />
+</p>
+
+<p align="center">
+  <em>Gazebo world and RViz navigation view</em>
+</p>
+
+<p align="center">
+  <img src="evidence/revised/approach.png" alt="RViz close-up of the robot approaching the red cube using its camera" width="80%" />
+</p>
+
+<p align="center"><em>RGB-D-guided approach to the red cube</em></p>
+
+**Robot camera view**
+
+[![Animated robot-camera preview — click to open the full simulation video](evidence/revised/simulation-preview.gif)](evidence/revised/simulation-camera.mp4)
+
+**Gazebo mission screen recording — start to finish**
+
+<video controls playsinline width="100%">
+  <source src="evidence/revised/simulation-gazebo-screen.mp4" type="video/mp4" />
+</video>
+
+This Gazebo GUI screen recording shows the autonomous mission from initial approach through pickup, obstacle avoidance, delivery, and return home, with overview, oblique, and close-up camera views. [Open or download the H.264 Gazebo screen recording](evidence/revised/simulation-gazebo-screen.mp4).
+
+More mission logs, build output, and screenshots are in [`evidence/revised/`](evidence/revised/). The [project guide](docs/Project_Guide.pdf) has the illustrated walkthrough.
+
+## Quick start
+
+### Existing WSL2 installation
+
+<details open>
+<summary><strong>Launch the autonomous mission</strong></summary>
+
+Open a WSL terminal and run:
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -16,27 +91,16 @@ source ~/ros2_ws/install/setup.bash
 ros2 launch mobile_manipulator mission.launch.yaml
 ```
 
-The simulation starts automatically. Look for `Complete` in the launch output. To rebuild this installation, run `bash build.sh` from the project root before sourcing the workspace.
+Gazebo and RViz open automatically. Watch the terminal for `Complete`. Keep the launch terminal open while the simulation runs.
 
-### Pause, resume or start over
+**Controls:** use **Pause** and **Play** in Gazebo to pause and resume; mission deadlines follow simulation time. To restart the world, click Gazebo's circular **Reset** button once; the supervisor restarts the simulation and ROS nodes. Press **Ctrl+C** in the launch terminal to stop everything.
 
-Once the mission is running, use **Pause** and then **Play** in Gazebo. Keep the launch terminal open. Mission deadlines follow the simulated clock. In simulation the Nav2 lifecycle managers disable the heartbeat timeout so a long pause does not shut down navigation. This also disables automatic shutdown on a missed heartbeat from a failed node. Collision monitoring stays active.
+</details>
 
-After pickup the robot backs away and drives up the aisle. It stops, turns toward the green platform and reports `Heading settled` before driving forward. It checks alignment again before `Release`. A U-turn after release is part of the return trip. If the robot accumulates more than 210° of rotation without moving 12 cm during a navigation goal or alignment, the mission stops and reports a turn limit.
+<details>
+<summary><strong>Build from a fresh clone</strong></summary>
 
-To start over, click the circular **Reset** button in Gazebo once, even if paused. Keep the launch terminal open. The robot is spawned after the world loads, so a full world reset removes it. The launcher detects the rewind and restarts Gazebo, RViz and the ROS nodes automatically. The windows close and reopen. Allow about a minute for navigation to begin. Old nodes may report shutdown errors as their robot disappears. Look for `Gazebo reset detected`, a new `Initialize` and then `Navigate to 0.880`.
-
-Use **Ctrl+C** to stop. If you launched an older version before updating, stop that launch and run the command above once. Use `mission.launch.yaml` for automatic restart. The internal `session.launch.yaml` and the separate SLAM and bringup launches do not supervise resets.
-
-Closing the Gazebo window also stops the mission. Only one supervised mission can run per user on a ROS domain. If you see `Mission already running`, use the open session or stop it before starting another one.
-
-By default each mission launch gets its own Gazebo partition. For Gazebo CLI commands in a second WSL terminal, copy the `GZ_PARTITION=...` value printed at startup and run `export GZ_PARTITION=...` with that value first. ROS commands need no extra setting. If you set `GZ_PARTITION` yourself before launching, choose an unused partition to avoid sharing world clocks.
-
-To test this headlessly from the project root, run `bash verify.sh 1 --pause` for five pauses or `bash verify.sh 1 --reset` to pause and reset during navigation. Both checks measure final robot and cube poses. The logs go to `evidence/pause-1.log` and `evidence/reset-1.log` respectively.
-
-## Build from a new clone
-
-Start with Ubuntu 24.04, ROS 2 Jazzy Desktop, Gazebo Harmonic, Git and rosdep. Use a GitHub account with repository access. This example uses a separate workspace to avoid conflicting with the original build.
+Prerequisites: Ubuntu 24.04 on WSL2, ROS 2 Jazzy Desktop, Gazebo Harmonic, Git, and `rosdep`.
 
 ```bash
 git clone https://github.com/AyushC-0/ros2-autonomous-mobile-manipulator.git
@@ -45,7 +109,6 @@ export WS="$HOME/stet302_ws"
 source /opt/ros/jazzy/setup.bash
 sudo apt update
 sudo apt install liburdfdom-tools python3-colcon-common-extensions ros-jazzy-teleop-twist-keyboard
-# Run sudo rosdep init once if rosdep has never been initialized.
 rosdep update
 rosdep install --from-paths src --ignore-src -r -y
 bash build.sh
@@ -53,55 +116,108 @@ source "$WS/install/setup.bash"
 ros2 launch mobile_manipulator mission.launch.yaml
 ```
 
-In each new terminal, source Jazzy, set `export WS="$HOME/stet302_ws"` and source `"$WS/install/setup.bash"`. The build creates symlinks to both source packages. Keep the clone in place.
+If `rosdep` has never been initialized on this machine, run `sudo rosdep init` once before `rosdep update`. The build creates symlinks into the workspace, so keep the clone in place.
 
-### Launch options
+</details>
 
-Run one of these at a time after sourcing the workspace.
+<details>
+<summary><strong>Choose a launch mode</strong></summary>
 
-| Command after `ros2 launch mobile_manipulator` | Behavior |
-|---|---|
-| `display.launch.yaml` | Robot and joint sliders in RViz |
-| `bringup.launch.yaml` | Gazebo, controllers, ROS bridge, scan filter and RViz |
-| `mission.launch.yaml run_mission:=false` | Full stack without automatic actions |
-| `mission.launch.yaml gui:=false rviz:=false` | Autonomous headless run |
+Run one mode at a time after sourcing ROS 2 and the workspace:
 
-The GUI needs WSLg and OpenGL. On a system with rendering problems try `export LIBGL_ALWAYS_SOFTWARE=1`. In RViz, use the map frame for navigation and base_link for standalone model display. Enable TF in Displays to inspect the frames. The standalone launch has no map server.
+| Command | What opens |
+|:---|:---|
+| `ros2 launch mobile_manipulator mission.launch.yaml` | Full autonomous mission, Gazebo, and RViz |
+| `ros2 launch mobile_manipulator mission.launch.yaml run_mission:=false` | Simulation and navigation stack without automatic actions |
+| `ros2 launch mobile_manipulator mission.launch.yaml gui:=false rviz:=false` | Headless autonomous mission |
+| `ros2 launch mobile_manipulator display.launch.yaml` | Standalone robot model and joint sliders in RViz |
+| `ros2 launch mobile_manipulator bringup.launch.yaml` | Gazebo, controllers, sensor bridge, and RViz |
 
-The mission launch opens Gazebo Sim and RViz. ROS 2 runs in the terminal and as background nodes. The launch uses Fast DDS over UDPv4 to avoid stale shared-memory locks after interrupted WSL sessions. If only one window is visible, check Alt+Tab first. Stop the existing launch with Ctrl+C before restarting it. If the ROS command line stalls in a separate terminal, run `export FASTDDS_BUILTIN_TRANSPORTS=UDPv4` in that terminal before checking `ros2 node list --no-daemon --spin-time 4`.
+</details>
 
-## Mapping with SLAM Toolbox
+## How it works
 
-The supplied map matches the indoor SDF. The automatic demonstration uses AMCL on that map. To build a new map, start these commands in separate sourced shells, with no mission running.
+<!-- readme-gen:start:architecture -->
+```mermaid
+flowchart TB
+    Human(["Mission launch"])
+    World{{"Gazebo Harmonic<br/>robot, stations, hurdle"}}
+    Sensors(("RGB-D · LiDAR · IMU"))
+    Bridge[["ROS-Gazebo bridge"]]
+    Detector{"RGB-D detector"}
+    Mission(["Mission controller"])
+    Nav[/"Nav2 · AMCL · map"/]
+    MoveIt[["MoveIt 2"]]
+    Control[("ros2_control")]
+    RViz[/"RViz"/]
 
-```bash
-ros2 launch mobile_manipulator bringup.launch.yaml fixed_frame:=map
-ros2 launch mobile_manipulator navigation.launch.yaml slam:=True
-ros2 run teleop_twist_keyboard teleop_twist_keyboard
+    Human --> Mission
+    World --> Sensors --> Bridge
+    Bridge --> Detector --> Mission
+    Bridge --> Nav --> Control
+    Mission --> Nav
+    Mission --> MoveIt --> Control
+    Control --> World
+    Bridge --> RViz
+    Nav --> RViz
+```
+<!-- readme-gen:end:architecture -->
+
+### Mission flow
+
+1. Navigate to the search pose and find the red cube with synchronized color and depth images.
+2. Approach to a camera-guided standoff, then close the final distance using fresh detections.
+3. Plan arm and gripper motions with MoveIt 2; verify that Gazebo shows the cube lifted.
+4. Back away from the pickup station, route west of the orange hurdle, and join the north aisle.
+5. Align with the green delivery platform, release the cube, and verify its final Gazebo pose.
+6. Return to the starting pose and verify position and heading.
+
+The cube is transported by physical contact between its weight and the gripper fingers. The delivery checks use the Gazebo model pose independently of the camera.
+
+## Verified results
+
+The latest recorded check built both ROS packages, validated the robot model, and passed all **24 package tests**. Three consecutive autonomous runs and a run with five simulation pauses completed successfully.
+
+| Trial | Cube delivered at (x, y, z) m | Robot distance from home |
+|:---|:---|---:|
+| [Run 1](evidence/revised/run-1.log) | 3.839, 1.523, 0.540 | 8.7 cm |
+| [Run 2](evidence/revised/run-2.log) | 3.843, 1.550, 0.540 | 7.4 cm |
+| [Run 3](evidence/revised/run-3.log) | 3.834, 1.522, 0.540 | 9.2 cm |
+| [Five pauses](evidence/revised/pause-1.log) | 3.814, 1.564, 0.540 | 7.1 cm |
+
+See the [full verification record](TEST_RESULTS.md), [test output](evidence/revised/tests.txt), and [build output](evidence/revised/build.txt) for details.
+
+## Project layout
+
+```text
+Autonomous_Robot/
+├── .github/skills/readme-generator/    # Repo-local README authoring skill
+├── .readme-gen.json                    # README style and badge preferences
+├── docs/                              # Illustrated project guide
+├── evidence/revised/                  # Latest build, tests, screenshots, and runs
+├── src/
+│   ├── mobile_manipulator/
+│   │   ├── config/                    # Mission, Nav2, and controller parameters
+│   │   ├── description/               # URDF/Xacro robot and Gazebo plugins
+│   │   ├── launch/                    # Simulation, mission, navigation, and display
+│   │   ├── maps/                      # Indoor occupancy map
+│   │   ├── mobile_manipulator/        # Mission, perception, and control nodes
+│   │   ├── test/                      # ROS package tests
+│   │   └── worlds/                    # Gazebo indoor world
+│   └── mobile_manipulator_moveit_config/ # MoveIt 2 planning configuration
+├── build.sh                           # Build and validate both ROS packages
+├── verify.sh                          # Headless mission and pose verification
+├── README.md                          # This interactive project guide
+├── REQUIREMENTS.md                    # Assignment requirement mapping
+└── TEST_RESULTS.md                    # Detailed test and simulation evidence
 ```
 
-Explore the room and stop the base. From another sourced shell run
+## Inspect and troubleshoot
 
-```bash
-ros2 run nav2_map_server map_saver_cli -f "$HOME/indoor_slam"
-```
+<details>
+<summary><strong>Inspect nodes, topics, controllers, and mission state</strong></summary>
 
-To localize on the saved map, stop the mapping launch first. Restart Gazebo at the original home position and use `ros2 launch mobile_manipulator navigation.launch.yaml map:=$HOME/indoor_slam.yaml`. Use the exact capitalization `True` or `False` for the Jazzy Nav2 launch expression. SLAM and AMCL are alternative publishers of map to odom.
-
-## Robot and task
-
-- The chassis is 600 × 400 × 150 mm. Four continuous wheel joints drive a skid-steer base. Gazebo supplies wheel states, odometry and odom to base_link.
-- The arm uses a vertical pedestal, yaw joint, two pitch links of 320 and 300 mm, and a wrist pitch joint. The two parallel prismatic fingers have support lips. The narrow pickup post provides space underneath the cube.
-- The RGB-D detector synchronizes color and depth, extracts the largest valid red component and projects pixels using calibration and TF. The detector publishes the center in base_link. The pickup height is constrained by the platform geometry. The detector assumes a single red cube and a frontal approach.
-- Nav2 uses NavFn, DWB with a rotation shim, AMCL and the filtered LiDAR scan. The robot reverses to clear each table before turning. The waypoints describe the open aisle in this particular room.
-- The arm solver supplies joint goals to MoveIt 2. OMPL validates and plans motion, and ros2_control executes the trajectories. The planning scene includes the current table and a filtered RGB-D obstacle cloud. The gripper closes around the block with physical contacts. Gazebo model pose queries check the lift, retention and final placement independently of the camera. These checks make the demonstration simulation-specific.
-- The delivery area is centered at (4.0, 1.5) m. If changing the world, update the map, station coordinates, grasp height, delivery checks and waypoints together.
-
-## Inspect and test
-
-The startup node checks the controller manager after each transition. If a load reply is lost, it can continue from the actual state of the controller. The mission waits for three active controllers and both finger transforms. The detector holds the obstacle cloud until both finger transforms are available at the image timestamp. It drops frames older than half a second.
-
-If an older launch reports persistent missing transforms, check `ros2 control list_controllers`. With Gazebo running, `ros2 run mobile_manipulator start_controllers` resumes any incomplete transitions. If the mission process has already exited, stop that launch with Ctrl+C and relaunch the complete mission to reset the world.
+Run these commands in a sourced ROS terminal while the simulation is open:
 
 ```bash
 ros2 node list
@@ -111,21 +227,82 @@ ros2 topic echo /mission_status
 ros2 topic echo /detected_object_pose --once
 ros2 topic echo /scan --once --no-arr
 ros2 topic echo /imu --once
-ros2 topic echo /camera/depth/image_raw --once --no-arr
 ros2 run tf2_tools view_frames
 ```
 
-Each echo without `--once` runs until Ctrl+C. Detection messages are available while the camera sees the cube. The scan filter removes returns within the robot body from /scan_raw. The bridge maps /cmd_vel, /clock, /tf, /odom, /joint_states and the three sensors.
+Detection messages are available when the camera sees the cube. Commands using `--once` exit after one message; other topic echoes run until **Ctrl+C**.
 
-Run the following from the project directory with the simulation stopped.
+</details>
+
+<details>
+<summary><strong>Map the room with SLAM Toolbox</strong></summary>
+
+Stop the mission first. In separate sourced terminals, start Gazebo, SLAM, and keyboard teleoperation:
 
 ```bash
-(cd "${WS:-$HOME/ros2_ws}" && colcon test --packages-select mobile_manipulator mobile_manipulator_moveit_config && colcon test-result --verbose)
-bash verify.sh 3
+ros2 launch mobile_manipulator bringup.launch.yaml fixed_frame:=map
+ros2 launch mobile_manipulator navigation.launch.yaml slam:=True
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
 ```
 
-The verification script runs isolated headless worlds and checks Gazebo poses after each return. It writes logs to evidence/run-N.log. The recorded evidence and requirement mapping are described in TEST_RESULTS.md and REQUIREMENTS.md.
+After exploring the room, save the map from another sourced terminal:
 
-## Reference
+```bash
+ros2 run nav2_map_server map_saver_cli -f "$HOME/indoor_slam"
+```
 
-The package layout, YAML launches, bridge direction conventions, Xacro structure and differential drive follow [the course diffbot example](https://github.com/saurabhsharma-git/diffbot/tree/2ec493c038f714384d70a5cd75bf2305399eb4ac). The robot, mounts, world and task code are original. Navigation parameters were adapted from the installed Jazzy nav2_bringup and SLAM Toolbox examples.
+SLAM and AMCL are alternative publishers of the `map → odom` transform. Stop the mapping launch before starting localization with a saved map.
+
+</details>
+
+<details>
+<summary><strong>Common fixes</strong></summary>
+
+| Symptom | What to try |
+|:---|:---|
+| Gazebo opens but RViz is not visible | Check **Alt+Tab** for a second window. |
+| Rendering problems under WSLg | In the launch terminal, try `export LIBGL_ALWAYS_SOFTWARE=1` before launching. |
+| ROS CLI stalls in another terminal | Source the same workspace and set `export FASTDDS_BUILTIN_TRANSPORTS=UDPv4`. |
+| Gazebo CLI in another terminal cannot find the world | Copy the `GZ_PARTITION=...` value printed at startup and export that value in the terminal. |
+| `Package 'mobile_manipulator' not found` | Source Jazzy and the workspace that contains this project; rebuild with `bash build.sh` if needed. |
+| Robot disappears after a Gazebo reset | Keep the supervised mission launch running; it detects the rewind and restarts the world and ROS nodes. |
+| Controllers are not active | Check `ros2 control list_controllers`; with Gazebo running, try `ros2 run mobile_manipulator start_controllers`. |
+
+Only one supervised mission should run per ROS domain. Stop an existing launch with **Ctrl+C** before starting another.
+
+</details>
+
+<details>
+<summary><strong>Run automated checks</strong></summary>
+
+With the simulation stopped, from the project root:
+
+```bash
+(cd "${WS:-$HOME/ros2_ws}" && colcon test --packages-select mobile_manipulator mobile_manipulator_moveit_config && colcon test-result --test-result-base build/mobile_manipulator --verbose)
+EVIDENCE_DIR=evidence/retest bash verify.sh 3
+EVIDENCE_DIR=evidence/retest bash verify.sh 1 --pause
+```
+
+`verify.sh` runs isolated headless worlds and checks the robot and cube poses in Gazebo. `EVIDENCE_DIR` keeps new logs separate from the checked-in evidence.
+
+</details>
+
+## Requirements and reuse
+
+- **Requirements:** see the [assignment mapping](REQUIREMENTS.md).
+- **Project guide:** [illustrated PDF](docs/Project_Guide.pdf) · [editable Word document](docs/Project_Guide.docx).
+- **README skill:** based on [Sheshiyer/readme-skill](https://github.com/Sheshiyer/readme-skill), installed locally with its MIT license in `.github/skills/readme-generator/`. Optional automatic hooks are not enabled.
+- **Reference:** package layout, launch conventions, and differential-drive patterns were informed by the [course diffbot example](https://github.com/saurabhsharma-git/diffbot/tree/2ec493c038f714384d70a5cd75bf2305399eb4ac). The robot, mounts, world, and task code are original.
+- **Reuse:** the ROS package metadata declares `All rights reserved`; this repository does not include an open-source license. Do not assume permission to reuse the project.
+
+<div align="center">
+
+<a href="https://github.com/AyushC-0/ros2-autonomous-mobile-manipulator">Source</a> ·
+<a href="https://github.com/AyushC-0/ros2-autonomous-mobile-manipulator/graphs/contributors">Contributors</a> ·
+<a href="#contents">Back to contents ↑</a>
+
+<br /><br />
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer" width="100%" alt="" />
+
+</div>

@@ -1,0 +1,977 @@
+[INFO] [launch]: All log files can be found below /home/rudra/.ros/log/2026-12-18-14-35-21-984140-RspsG15-55811
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [python3-1]: process started with pid [55822]
+[python3-1] Gazebo transport: GZ_PARTITION=endterm_53696_2
+[python3-1] [INFO] [launch]: All log files can be found below /home/rudra/.ros/log/2026-12-18-14-35-24-382965-RspsG15-55833
+[python3-1] [INFO] [launch]: Default logging verbosity is set to INFO
+[python3-1] [INFO] [robot_state_publisher-1]: process started with pid [55861]
+[python3-1] [INFO] [gz-2]: process started with pid [55862]
+[python3-1] [INFO] [create-3]: process started with pid [55863]
+[python3-1] [INFO] [parameter_bridge-4]: process started with pid [55864]
+[python3-1] [INFO] [start_controllers-5]: process started with pid [55865]
+[python3-1] [INFO] [scan_filter-6]: process started with pid [55866]
+[python3-1] [INFO] [map_server-7]: process started with pid [55867]
+[python3-1] [INFO] [amcl-8]: process started with pid [55868]
+[python3-1] [INFO] [lifecycle_manager-9]: process started with pid [55871]
+[python3-1] [INFO] [controller_server-10]: process started with pid [55872]
+[python3-1] [INFO] [smoother_server-11]: process started with pid [55875]
+[python3-1] [INFO] [planner_server-12]: process started with pid [55876]
+[python3-1] [INFO] [route_server-13]: process started with pid [55877]
+[python3-1] [INFO] [behavior_server-14]: process started with pid [55878]
+[python3-1] [INFO] [bt_navigator-15]: process started with pid [55879]
+[python3-1] [INFO] [waypoint_follower-16]: process started with pid [55880]
+[python3-1] [INFO] [velocity_smoother-17]: process started with pid [55881]
+[python3-1] [INFO] [collision_monitor-18]: process started with pid [55882]
+[python3-1] [INFO] [opennav_docking-19]: process started with pid [55885]
+[python3-1] [INFO] [lifecycle_manager-20]: process started with pid [55886]
+[python3-1] [INFO] [move_group-21]: process started with pid [55887]
+[python3-1] [INFO] [object_detector-22]: process started with pid [55890]
+[python3-1] [INFO] [mission_controller-23]: process started with pid [55891]
+[python3-1] [create-3] [INFO] [1797604531.842927105] [spawn_mobile_manipulator]: Requesting list of world names.
+[python3-1] [planner_server-12] [INFO] [1797604531.960270280] [planner_server]: 
+[python3-1] [planner_server-12] 	planner_server lifecycle node launched. 
+[python3-1] [planner_server-12] 	Waiting on external lifecycle transitions to activate
+[python3-1] [planner_server-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[python3-1] [planner_server-12] [INFO] [1797604531.967859382] [planner_server]: Creating
+[python3-1] [robot_state_publisher-1] [INFO] [1797604531.985834023] [robot_state_publisher]: Robot initialized
+[python3-1] [amcl-8] [INFO] [1797604532.012499228] [amcl]: 
+[python3-1] [amcl-8] 	amcl lifecycle node launched. 
+[python3-1] [amcl-8] 	Waiting on external lifecycle transitions to activate
+[python3-1] [amcl-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[python3-1] [amcl-8] [INFO] [1797604532.016663600] [amcl]: Creating
+[python3-1] [lifecycle_manager-9] [INFO] [1797604532.085788460] [lifecycle_manager_localization]: Creating
+[python3-1] [lifecycle_manager-9] [INFO] [1797604532.167333276] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[python3-1] [planner_server-12] [INFO] [1797604532.176155616] [global_costmap.global_costmap]: 
+[python3-1] [planner_server-12] 	global_costmap lifecycle node launched. 
+[python3-1] [planner_server-12] 	Waiting on external lifecycle transitions to activate
+[python3-1] [planner_server-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[python3-1] [map_server-7] [INFO] [1797604532.176690766] [map_server]: 
+[python3-1] [map_server-7] 	map_server lifecycle node launched. 
+[python3-1] [map_server-7] 	Waiting on external lifecycle transitions to activate
+[python3-1] [map_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[python3-1] [map_server-7] [INFO] [1797604532.176902897] [map_server]: Creating
+[python3-1] [planner_server-12] [INFO] [1797604532.177487703] [global_costmap.global_costmap]: Creating Costmap
+[python3-1] [velocity_smoother-17] [INFO] [1797604532.205603805] [velocity_smoother]: 
+[python3-1] [velocity_smoother-17] 	velocity_smoother lifecycle node launched. 
+[python3-1] [velocity_smoother-17] 	Waiting on external lifecycle transitions to activate
+[python3-1] [velocity_smoother-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[python3-1] [route_server-13] [INFO] [1797604532.210604250] [route_server]: 
+[python3-1] [route_server-13] 	route_server lifecycle node launched. 
+[python3-1] [route_server-13] 	Waiting on external lifecycle transitions to activate
+[python3-1] [route_server-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[python3-1] [behavior_server-14] [INFO] [1797604532.228139667] [behavior_server]: 
+[python3-1] [behavior_server-14] 	behavior_server lifecycle node launched. 
+[python3-1] [behavior_server-14] 	Waiting on external lifecycle transitions to activate
+[python3-1] [behavior_server-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[python3-1] [opennav_docking-19] [INFO] [1797604532.270210433] [docking_server]: 
+[python3-1] [opennav_docking-19] 	docking_server lifecycle node launched. 
+[python3-1] [opennav_docking-19] 	Waiting on external lifecycle transitions to activate
+[python3-1] [opennav_docking-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[python3-1] [opennav_docking-19] [INFO] [1797604532.281597150] [docking_server]: Creating docking_server
+[python3-1] [lifecycle_manager-20] [INFO] [1797604532.305232631] [lifecycle_manager_navigation]: Creating
+[python3-1] [bt_navigator-15] [INFO] [1797604532.311165041] [bt_navigator]: 
+[python3-1] [bt_navigator-15] 	bt_navigator lifecycle node launched. 
+[python3-1] [bt_navigator-15] 	Waiting on external lifecycle transitions to activate
+[python3-1] [bt_navigator-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[python3-1] [bt_navigator-15] [INFO] [1797604532.318721370] [bt_navigator]: Creating
+[python3-1] [lifecycle_manager-20] [INFO] [1797604532.349972013] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[python3-1] [waypoint_follower-16] [INFO] [1797604532.382339464] [waypoint_follower]: 
+[python3-1] [waypoint_follower-16] 	waypoint_follower lifecycle node launched. 
+[python3-1] [waypoint_follower-16] 	Waiting on external lifecycle transitions to activate
+[python3-1] [waypoint_follower-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[python3-1] [waypoint_follower-16] [INFO] [1797604532.398239516] [waypoint_follower]: Creating
+[python3-1] [controller_server-10] [INFO] [1797604532.404852770] [controller_server]: 
+[python3-1] [controller_server-10] 	controller_server lifecycle node launched. 
+[python3-1] [controller_server-10] 	Waiting on external lifecycle transitions to activate
+[python3-1] [controller_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[python3-1] [controller_server-10] [INFO] [1797604532.446088619] [controller_server]: Creating controller server
+[python3-1] [lifecycle_manager-9] [INFO] [1797604532.535390806] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[python3-1] [lifecycle_manager-9] [INFO] [1797604532.535501036] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[python3-1] [map_server-7] [INFO] [1797604532.537331006] [map_server]: Configuring
+[python3-1] [map_server-7] [INFO] [1797604532.537536926] [map_io]: Loading yaml file: /home/rudra/ros2_ws/install/mobile_manipulator/share/mobile_manipulator/maps/indoor.yaml
+[python3-1] [map_server-7] [INFO] [1797604532.554267690] [map_io]: resolution: 0.05
+[python3-1] [map_server-7] [INFO] [1797604532.554324711] [map_io]: origin[0]: -2
+[python3-1] [map_server-7] [INFO] [1797604532.554333788] [map_io]: origin[1]: -3
+[python3-1] [map_server-7] [INFO] [1797604532.554554025] [map_io]: origin[2]: 0
+[python3-1] [map_server-7] [INFO] [1797604532.554597038] [map_io]: free_thresh: 0.196
+[python3-1] [map_server-7] [INFO] [1797604532.554606898] [map_io]: occupied_thresh: 0.65
+[python3-1] [map_server-7] [INFO] [1797604532.554621843] [map_io]: mode: trinary
+[python3-1] [map_server-7] [INFO] [1797604532.554631998] [map_io]: negate: 0
+[python3-1] [map_server-7] [INFO] [1797604532.555043876] [map_io]: Loading image_file: /home/rudra/ros2_ws/install/mobile_manipulator/share/mobile_manipulator/maps/indoor.pgm
+[python3-1] [smoother_server-11] [INFO] [1797604532.566957426] [smoother_server]: 
+[python3-1] [smoother_server-11] 	smoother_server lifecycle node launched. 
+[python3-1] [smoother_server-11] 	Waiting on external lifecycle transitions to activate
+[python3-1] [smoother_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[python3-1] [smoother_server-11] [INFO] [1797604532.574634187] [smoother_server]: Creating smoother server
+[python3-1] [map_server-7] [INFO] [1797604532.634829359] [map_io]: Read map /home/rudra/ros2_ws/install/mobile_manipulator/share/mobile_manipulator/maps/indoor.pgm: 160 X 120 map @ 0.05 m/cell
+[python3-1] [collision_monitor-18] [INFO] [1797604532.639731549] [collision_monitor]: 
+[python3-1] [collision_monitor-18] 	collision_monitor lifecycle node launched. 
+[python3-1] [collision_monitor-18] 	Waiting on external lifecycle transitions to activate
+[python3-1] [collision_monitor-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[python3-1] [lifecycle_manager-9] [INFO] [1797604532.756748927] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[python3-1] [amcl-8] [INFO] [1797604532.764227685] [amcl]: Configuring
+[python3-1] [amcl-8] [INFO] [1797604532.766094112] [amcl]: initTransforms
+[python3-1] [amcl-8] [INFO] [1797604532.862855886] [amcl]: initPubSub
+[python3-1] [lifecycle_manager-20] [INFO] [1797604532.878953842] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[python3-1] [lifecycle_manager-20] [INFO] [1797604532.880003117] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[python3-1] [controller_server-10] [INFO] [1797604532.882230040] [local_costmap.local_costmap]: 
+[python3-1] [controller_server-10] 	local_costmap lifecycle node launched. 
+[python3-1] [controller_server-10] 	Waiting on external lifecycle transitions to activate
+[python3-1] [controller_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[python3-1] [controller_server-10] [INFO] [1797604532.883750199] [local_costmap.local_costmap]: Creating Costmap
+[python3-1] [controller_server-10] [INFO] [1797604532.959593746] [controller_server]: Configuring controller interface
+[python3-1] [controller_server-10] [INFO] [1797604532.959673780] [controller_server]: getting progress checker plugins..
+[python3-1] [amcl-8] [INFO] [1797604532.964252563] [amcl]: Subscribed to map topic.
+[python3-1] [controller_server-10] [INFO] [1797604532.966103748] [controller_server]: getting goal checker plugins..
+[python3-1] [controller_server-10] [INFO] [1797604532.971534132] [controller_server]: Controller frequency set to 12.0000Hz
+[python3-1] [controller_server-10] [INFO] [1797604532.971691069] [local_costmap.local_costmap]: Configuring
+[python3-1] [lifecycle_manager-9] [INFO] [1797604533.051501123] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[python3-1] [map_server-7] [INFO] [1797604533.052102308] [map_server]: Activating
+[python3-1] [map_server-7] [INFO] [1797604533.052644263] [map_server]: Creating bond (map_server) to lifecycle manager.
+[python3-1] [amcl-8] [INFO] [1797604533.052968971] [amcl]: Received a 160 X 120 map @ 0.050 m/pix
+[python3-1] [lifecycle_manager-9] [INFO] [1797604533.096936825] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[python3-1] [amcl-8] [INFO] [1797604533.097463378] [amcl]: Activating
+[python3-1] [amcl-8] [INFO] [1797604533.097555098] [amcl]: initialPoseReceived
+[python3-1] [amcl-8] [INFO] [1797604533.098044738] [amcl]: Setting pose (0.000000): 0.000 0.000 0.000
+[python3-1] [amcl-8] [INFO] [1797604533.103675927] [amcl]: Creating bond (amcl) to lifecycle manager.
+[python3-1] [controller_server-10] [INFO] [1797604533.118089801] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[python3-1] [lifecycle_manager-9] [INFO] [1797604533.134227645] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[python3-1] [controller_server-10] [INFO] [1797604533.169980249] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[python3-1] [parameter_bridge-4] [INFO] [1797604533.261146451] [gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[python3-1] [controller_server-10] [INFO] [1797604533.309061857] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[python3-1] [controller_server-10] [INFO] [1797604533.309260917] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[python3-1] [parameter_bridge-4] [INFO] [1797604533.313576807] [gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[python3-1] [controller_server-10] [INFO] [1797604533.325419446] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[python3-1] [move_group-21] [INFO] [1797604533.330003588] [move_group.moveit.moveit.ros.rdf_loader]: Loaded robot model in 0 seconds
+[python3-1] [move_group-21] [INFO] [1797604533.330364226] [move_group.moveit.moveit.core.robot_model]: Loading robot model 'mobile_manipulator'...
+[python3-1] [move_group-21] [INFO] [1797604533.330466341] [move_group.moveit.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[python3-1] [parameter_bridge-4] [INFO] [1797604533.353575472] [gz_bridge]: Creating GZ->ROS Bridge: [/odom (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[python3-1] [parameter_bridge-4] [INFO] [1797604533.401361391] [gz_bridge]: Creating GZ->ROS Bridge: [/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[python3-1] [move_group-21] [INFO] [1797604533.431497999] [move_group.moveit.moveit.kinematics.kdl_kinematics_plugin]: Joint weights for group 'arm': 1 1 1 1
+[python3-1] [parameter_bridge-4] [INFO] [1797604533.442152687] [gz_bridge]: Creating GZ->ROS Bridge: [/wheel_states (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[python3-1] [parameter_bridge-4] [INFO] [1797604533.476967219] [gz_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan_raw (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[python3-1] [parameter_bridge-4] [INFO] [1797604533.504540482] [gz_bridge]: Creating GZ->ROS Bridge: [/imu (gz.msgs.IMU) -> /imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[python3-1] [parameter_bridge-4] [INFO] [1797604533.533067801] [gz_bridge]: Creating GZ->ROS Bridge: [/camera/image (gz.msgs.Image) -> /camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[python3-1] [parameter_bridge-4] [INFO] [1797604533.571978763] [gz_bridge]: Creating GZ->ROS Bridge: [/camera/depth_image (gz.msgs.Image) -> /camera/depth/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[python3-1] [parameter_bridge-4] [INFO] [1797604533.616373363] [gz_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (gz.msgs.CameraInfo) -> /camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[python3-1] [controller_server-10] [INFO] [1797604533.927717366] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[python3-1] [controller_server-10] [INFO] [1797604533.931236610] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[python3-1] [controller_server-10] [INFO] [1797604533.939242048] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[python3-1] [controller_server-10] [INFO] [1797604533.941898534] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[python3-1] [controller_server-10] [INFO] [1797604533.956002367] [controller_server]: Created controller : FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[python3-1] [controller_server-10] [INFO] [1797604534.017694179] [controller_server]: Created internal controller for rotation shimming: FollowPath of type dwb_core::DWBLocalPlanner
+[python3-1] [controller_server-10] [INFO] [1797604534.049137214] [controller_server]: Setting transform_tolerance to 0.500000
+[python3-1] [move_group-21] [INFO] [1797604534.165556695] [move_group.moveit.moveit.ros.planning_scene_monitor]: Publishing maintained planning scene on 'monitored_planning_scene'
+[python3-1] [move_group-21] [INFO] [1797604534.166415057] [move_group.moveit.moveit.ros.moveit_cpp]: Listening to 'joint_states' for joint states
+[python3-1] [controller_server-10] [INFO] [1797604534.167995394] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[python3-1] [controller_server-10] [INFO] [1797604534.177132188] [controller_server]: Critic plugin initialized
+[python3-1] [controller_server-10] [INFO] [1797604534.178145491] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[python3-1] [move_group-21] [INFO] [1797604534.180522552] [move_group.moveit.moveit.ros.current_state_monitor]: Listening to joint states on topic 'joint_states'
+[python3-1] [controller_server-10] [INFO] [1797604534.186541398] [controller_server]: Critic plugin initialized
+[python3-1] [controller_server-10] [INFO] [1797604534.188039448] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[python3-1] [controller_server-10] [INFO] [1797604534.191484703] [controller_server]: Critic plugin initialized
+[python3-1] [controller_server-10] [INFO] [1797604534.193126266] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[python3-1] [move_group-21] [INFO] [1797604534.193270782] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to '/attached_collision_object' for attached collision objects
+[python3-1] [move_group-21] [INFO] [1797604534.193345755] [move_group.moveit.moveit.ros.planning_scene_monitor]: Stopping existing planning scene publisher.
+[python3-1] [move_group-21] [INFO] [1797604534.194829783] [move_group.moveit.moveit.ros.planning_scene_monitor]: Stopped publishing maintained planning scene.
+[python3-1] [controller_server-10] [INFO] [1797604534.197830762] [controller_server]: Critic plugin initialized
+[python3-1] [controller_server-10] [INFO] [1797604534.199382812] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[python3-1] [controller_server-10] [INFO] [1797604534.201613992] [controller_server]: Critic plugin initialized
+[python3-1] [controller_server-10] [INFO] [1797604534.202307529] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[python3-1] [controller_server-10] [INFO] [1797604534.207434113] [controller_server]: Critic plugin initialized
+[python3-1] [move_group-21] [INFO] [1797604534.208302313] [move_group.moveit.moveit.ros.planning_scene_monitor]: Publishing maintained planning scene on 'monitored_planning_scene'
+[python3-1] [move_group-21] [INFO] [1797604534.208991750] [move_group.moveit.moveit.ros.planning_scene_monitor]: Starting planning scene monitor
+[python3-1] [controller_server-10] [INFO] [1797604534.209136984] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[python3-1] [controller_server-10] [INFO] [1797604534.212375364] [controller_server]: Critic plugin initialized
+[python3-1] [controller_server-10] [INFO] [1797604534.212498785] [controller_server]: Controller Server has FollowPath  controllers available.
+[python3-1] [move_group-21] [INFO] [1797604534.229419072] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to '/planning_scene'
+[python3-1] [move_group-21] [INFO] [1797604534.231582716] [move_group.moveit.moveit.ros.planning_scene_monitor]: Starting world geometry update monitor for collision objects, attached objects, octomap updates.
+[python3-1] [move_group-21] [INFO] [1797604534.246519667] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to 'collision_object'
+[python3-1] [move_group-21] [INFO] [1797604534.256891525] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to 'planning_scene_world' for planning scene world geometry
+[python3-1] [lifecycle_manager-20] [INFO] [1797604534.284123735] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[python3-1] [smoother_server-11] [INFO] [1797604534.284966985] [smoother_server]: Configuring smoother server
+[python3-1] [move_group-21] [INFO] [1797604534.361215156] [move_group.moveit.moveit.ros.pointcloud_octomap_updater]: Listening to '/camera/obstacles' using message filter with target frame 'base_link '
+[python3-1] [smoother_server-11] [INFO] [1797604534.414757329] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[python3-1] [smoother_server-11] [INFO] [1797604534.424483293] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[python3-1] [move_group-21] [INFO] [1797604534.435142100] [move_group.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'OMPL'
+[python3-1] [move_group-21] [INFO] [1797604534.437342018] [move_group]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[python3-1] [move_group-21] [INFO] [1797604534.439947385] [move_group]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[python3-1] [move_group-21] [INFO] [1797604534.440070632] [move_group]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[python3-1] [move_group-21] [INFO] [1797604534.442530192] [move_group]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[python3-1] [move_group-21] [INFO] [1797604534.442606917] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[python3-1] [move_group-21] [INFO] [1797604534.442685735] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[python3-1] [move_group-21] [INFO] [1797604534.442696155] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[python3-1] [move_group-21] [INFO] [1797604534.442721020] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[python3-1] [move_group-21] [INFO] [1797604534.444874933] [move_group]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[python3-1] [move_group-21] [INFO] [1797604534.459228530] [move_group]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[python3-1] [move_group-21] [INFO] [1797604534.459295615] [move_group]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[python3-1] [move_group-21] [INFO] [1797604534.469129657] [move_group]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[python3-1] [move_group-21] [INFO] [1797604534.469196688] [move_group]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
+[python3-1] [move_group-21] [INFO] [1797604534.475901995] [move_group]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
+[python3-1] [create-3] [INFO] [1797604534.495042690] [spawn_mobile_manipulator]: Waiting messages on topic [robot_description].
+[python3-1] [create-3] [INFO] [1797604534.531739686] [spawn_mobile_manipulator]: Entity creation successful.
+[python3-1] [lifecycle_manager-20] [INFO] [1797604534.538759754] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[python3-1] [planner_server-12] [INFO] [1797604534.540740055] [planner_server]: Configuring
+[python3-1] [planner_server-12] [INFO] [1797604534.540826107] [global_costmap.global_costmap]: Configuring
+[python3-1] [planner_server-12] [INFO] [1797604534.651273355] [global_costmap.global_costmap]: Using plugin "static_layer"
+[python3-1] [planner_server-12] [INFO] [1797604534.674540421] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[python3-1] [planner_server-12] [INFO] [1797604534.706429831] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[python3-1] [planner_server-12] [INFO] [1797604534.706550626] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[python3-1] [planner_server-12] [INFO] [1797604534.728983202] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[python3-1] [INFO] [create-3]: process has finished cleanly [pid 55863]
+[python3-1] [planner_server-12] [INFO] [1797604534.806756159] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[python3-1] [planner_server-12] [INFO] [1797604534.806845492] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[python3-1] [planner_server-12] [INFO] [1797604534.815893547] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[python3-1] [move_group-21] [INFO] [1797604535.128082713] [move_group.moveit.moveit.plugins.simple_controller_manager]: Added FollowJointTrajectory controller for arm_controller
+[python3-1] [planner_server-12] [INFO] [1797604535.139795955] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 160 X 120 at 0.050000 m/pix
+[python3-1] [planner_server-12] [INFO] [1797604535.151760853] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[python3-1] [planner_server-12] [INFO] [1797604535.153639050] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[python3-1] [move_group-21] [INFO] [1797604535.154735705] [move_group.moveit.moveit.plugins.simple_controller_manager]: Added FollowJointTrajectory controller for gripper_controller
+[python3-1] [move_group-21] [INFO] [1797604535.155262396] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604535.155346491] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604535.162471089] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Trajectory execution is managing controllers
+[python3-1] [move_group-21] [INFO] [1797604535.162763238] [move_group]: MoveGroup debug mode is ON
+[python3-1] [planner_server-12] [INFO] [1797604535.169380890] [planner_server]: Planner Server has GridBased  planners available.
+[python3-1] [lifecycle_manager-20] [INFO] [1797604535.334959232] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[python3-1] [route_server-13] [INFO] [1797604535.344743985] [route_server]: Configuring
+[python3-1] [move_group-21] [INFO] [1797604535.372030213] [move_group.moveit.moveit.ros.move_group.executable]: 
+[python3-1] [move_group-21] 
+[python3-1] [move_group-21] ********************************************************
+[python3-1] [move_group-21] * MoveGroup using: 
+[python3-1] [move_group-21] *     - apply_planning_scene_service
+[python3-1] [move_group-21] *     - clear_octomap_service
+[python3-1] [move_group-21] *     - get_group_urdf
+[python3-1] [move_group-21] *     - load_geometry_from_file
+[python3-1] [move_group-21] *     - CartesianPathService
+[python3-1] [move_group-21] *     - execute_trajectory_action
+[python3-1] [move_group-21] *     - get_planning_scene_service
+[python3-1] [move_group-21] *     - kinematics_service
+[python3-1] [move_group-21] *     - move_action
+[python3-1] [move_group-21] *     - motion_plan_service
+[python3-1] [move_group-21] *     - query_planners_service
+[python3-1] [move_group-21] *     - state_validation_service
+[python3-1] [move_group-21] *     - save_geometry_to_file
+[python3-1] [move_group-21] ********************************************************
+[python3-1] [move_group-21] 
+[python3-1] [move_group-21] [INFO] [1797604535.372180085] [move_group.moveit.moveit.ros.move_group.context]: MoveGroup context using pipeline ompl
+[python3-1] [move_group-21] [INFO] [1797604535.372209847] [move_group.moveit.moveit.ros.move_group.context]: MoveGroup context initialization complete
+[python3-1] [move_group-21] [96mLoading 'move_group/ApplyPlanningSceneService'...[0m
+[python3-1] [move_group-21] [96mLoading 'move_group/ClearOctomapService'...[0m
+[python3-1] [move_group-21] [96mLoading 'move_group/GetUrdfService'...[0m
+[python3-1] [move_group-21] [96mLoading 'move_group/LoadGeometryFromFileService'...[0m
+[python3-1] [move_group-21] [96mLoading 'move_group/MoveGroupCartesianPathService'...[0m
+[python3-1] [move_group-21] [96mLoading 'move_group/MoveGroupExecuteTrajectoryAction'...[0m
+[python3-1] [move_group-21] [96mLoading 'move_group/MoveGroupGetPlanningSceneService'...[0m
+[python3-1] [move_group-21] [96mLoading 'move_group/MoveGroupKinematicsService'...[0m
+[python3-1] [move_group-21] [96mLoading 'move_group/MoveGroupMoveAction'...[0m
+[python3-1] [move_group-21] [96mLoading 'move_group/MoveGroupPlanService'...[0m
+[python3-1] [move_group-21] [96mLoading 'move_group/MoveGroupQueryPlannersService'...[0m
+[python3-1] [move_group-21] [96mLoading 'move_group/MoveGroupStateValidationService'...[0m
+[python3-1] [move_group-21] [96mLoading 'move_group/SaveGeometryToFileService'...[0m
+[python3-1] [move_group-21] 
+[python3-1] [move_group-21] [92mYou can start planning now![0m
+[python3-1] [move_group-21] 
+[python3-1] [gz-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mobile_manipulator"]/link[@name="base_link"]/sensor[@name="camera"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[python3-1] [gz-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mobile_manipulator"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[python3-1] [gz-2] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mobile_manipulator"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[python3-1] [route_server-13] [INFO] [1797604535.812920166] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[python3-1] [route_server-13] [INFO] [1797604535.813986594] [route_server]: Configuring geojson graph file loader
+[python3-1] [route_server-13] [INFO] [1797604535.814164154] [route_server]: No graph file provided to load yet.
+[python3-1] [route_server-13] [INFO] [1797604535.850684027] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[python3-1] [route_server-13] [INFO] [1797604535.850830325] [route_server]: Configuring distance scorer.
+[python3-1] [route_server-13] [INFO] [1797604535.858987825] [route_server]: Created edge cost function plugin CostmapScorer of type nav2_route::CostmapScorer
+[python3-1] [route_server-13] [INFO] [1797604535.859677018] [route_server]: Configuring costmap scorer.
+[python3-1] [route_server-13] [INFO] [1797604535.901167296] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[python3-1] [route_server-13] [INFO] [1797604535.901273444] [route_server]: Configuring Adjust speed limit operation.
+[python3-1] [route_server-13] [INFO] [1797604535.927409462] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[python3-1] [route_server-13] [INFO] [1797604535.927501765] [route_server]: Configuring Rerouting service operation.
+[python3-1] [route_server-13] [INFO] [1797604535.956321057] [route_server]: Created route operation CollisionMonitor of type nav2_route::CollisionMonitor
+[python3-1] [route_server-13] [INFO] [1797604535.957897221] [route_server]: Using costmap topic: local_costmap/costmap_raw instead of server costmap topic: global_costmap/costmap_raw for CollisionMonitor.
+[python3-1] [lifecycle_manager-20] [INFO] [1797604536.001787331] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[python3-1] [behavior_server-14] [INFO] [1797604536.024285439] [behavior_server]: Configuring
+[python3-1] [behavior_server-14] [INFO] [1797604536.108458761] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[python3-1] [behavior_server-14] [INFO] [1797604536.116593103] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[python3-1] [behavior_server-14] [INFO] [1797604536.128114306] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[python3-1] [behavior_server-14] [INFO] [1797604536.138506265] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[python3-1] [behavior_server-14] [INFO] [1797604536.159419830] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[python3-1] [behavior_server-14] [INFO] [1797604536.216935783] [behavior_server]: Configuring spin
+[python3-1] [gz-2] [INFO] [1797604536.253973181] [gz_ros_control]: Loading controller_manager
+[python3-1] [behavior_server-14] [INFO] [1797604536.300686998] [behavior_server]: Configuring backup
+[python3-1] [behavior_server-14] [INFO] [1797604536.363554495] [behavior_server]: Configuring drive_on_heading
+[python3-1] [behavior_server-14] [INFO] [1797604536.439620570] [behavior_server]: Configuring assisted_teleop
+[python3-1] [gz-2] [INFO] [1797604536.532970696] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[python3-1] [gz-2] [WARN] [1797604536.533621134] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[python3-1] [behavior_server-14] [INFO] [1797604536.549633426] [behavior_server]: Configuring wait
+[python3-1] [gz-2] [INFO] [1797604536.624131652] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[python3-1] [gz-2] [WARN] [1797604536.624325773] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[python3-1] [lifecycle_manager-20] [INFO] [1797604536.640561611] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[python3-1] [velocity_smoother-17] [INFO] [1797604536.654039676] [velocity_smoother]: Configuring velocity smoother
+[python3-1] [gz-2] [INFO] [1797604536.680829742] [controller_manager]: Received robot description from topic.
+[python3-1] [gz-2] [INFO] [1797604536.681028607] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[python3-1] [gz-2] [INFO] [1797604536.731595083] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[python3-1] [gz-2] [INFO] [1797604536.738543894] [gz_ros_control]: Loading joint: base_rotation_joint
+[python3-1] [gz-2] [INFO] [1797604536.738671007] [gz_ros_control]: 	State:
+[python3-1] [gz-2] [INFO] [1797604536.738698423] [gz_ros_control]: 		 position
+[python3-1] [gz-2] [INFO] [1797604536.738712691] [gz_ros_control]: 		 velocity
+[python3-1] [gz-2] [INFO] [1797604536.738733212] [gz_ros_control]: 	Command:
+[python3-1] [gz-2] [INFO] [1797604536.738744858] [gz_ros_control]: 		 position
+[python3-1] [gz-2] [INFO] [1797604536.738798075] [gz_ros_control]: Loading joint: shoulder_joint
+[python3-1] [gz-2] [INFO] [1797604536.738813255] [gz_ros_control]: 	State:
+[python3-1] [gz-2] [INFO] [1797604536.738824038] [gz_ros_control]: 		 position
+[python3-1] [gz-2] [INFO] [1797604536.738835864] [gz_ros_control]: 		 velocity
+[python3-1] [gz-2] [INFO] [1797604536.738846027] [gz_ros_control]: 	Command:
+[python3-1] [gz-2] [INFO] [1797604536.738855774] [gz_ros_control]: 		 position
+[python3-1] [gz-2] [INFO] [1797604536.738881268] [gz_ros_control]: Loading joint: elbow_joint
+[python3-1] [gz-2] [INFO] [1797604536.738893217] [gz_ros_control]: 	State:
+[python3-1] [gz-2] [INFO] [1797604536.738903383] [gz_ros_control]: 		 position
+[python3-1] [gz-2] [INFO] [1797604536.738914683] [gz_ros_control]: 		 velocity
+[python3-1] [gz-2] [INFO] [1797604536.738924997] [gz_ros_control]: 	Command:
+[python3-1] [gz-2] [INFO] [1797604536.738934859] [gz_ros_control]: 		 position
+[python3-1] [gz-2] [INFO] [1797604536.738959874] [gz_ros_control]: Loading joint: wrist_joint
+[python3-1] [gz-2] [INFO] [1797604536.738971898] [gz_ros_control]: 	State:
+[python3-1] [gz-2] [INFO] [1797604536.738981931] [gz_ros_control]: 		 position
+[python3-1] [gz-2] [INFO] [1797604536.738992104] [gz_ros_control]: 		 velocity
+[python3-1] [gz-2] [INFO] [1797604536.739031415] [gz_ros_control]: 	Command:
+[python3-1] [gz-2] [INFO] [1797604536.739048379] [gz_ros_control]: 		 position
+[python3-1] [gz-2] [INFO] [1797604536.739081004] [gz_ros_control]: Loading joint: left_finger_joint
+[python3-1] [gz-2] [INFO] [1797604536.739094126] [gz_ros_control]: 	State:
+[python3-1] [gz-2] [INFO] [1797604536.739104378] [gz_ros_control]: 		 position
+[python3-1] [gz-2] [INFO] [1797604536.739118283] [gz_ros_control]: 		 velocity
+[python3-1] [gz-2] [INFO] [1797604536.739128850] [gz_ros_control]: 	Command:
+[python3-1] [gz-2] [INFO] [1797604536.739138480] [gz_ros_control]: 		 position
+[python3-1] [gz-2] [INFO] [1797604536.739163906] [gz_ros_control]: Loading joint: right_finger_joint
+[python3-1] [gz-2] [INFO] [1797604536.739176624] [gz_ros_control]: 	State:
+[python3-1] [gz-2] [INFO] [1797604536.739187223] [gz_ros_control]: 		 position
+[python3-1] [gz-2] [INFO] [1797604536.739197752] [gz_ros_control]: 		 velocity
+[python3-1] [gz-2] [INFO] [1797604536.739208134] [gz_ros_control]: 	Command:
+[python3-1] [gz-2] [INFO] [1797604536.739217997] [gz_ros_control]: 		 position
+[python3-1] [gz-2] [INFO] [1797604536.739854234] [gz_ros_control]: Loading sensor: imu
+[python3-1] [gz-2] [INFO] [1797604536.752976950] [gz_ros_control]: 	State:
+[python3-1] [gz-2] [WARN] [1797604536.754239755] [gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[python3-1] [gz-2] [INFO] [1797604536.755839867] [controller_manager]: Initialize hardware 'Manipulator' 
+[python3-1] [gz-2] [WARN] [1797604536.755919327] [controller_manager.hardware_component.system.Manipulator]: Executor is not available during hardware component initialization for 'Manipulator'. Skipping node creation!
+[python3-1] [gz-2] [INFO] [1797604536.756103431] [controller_manager]: Successful initialization of hardware 'Manipulator'
+[python3-1] [gz-2] [INFO] [1797604536.756578562] [controller_manager]: Activating component 'Manipulator'.
+[python3-1] [gz-2] [INFO] [1797604536.763836313] [resource_manager]: 'configure' hardware 'Manipulator' 
+[python3-1] [gz-2] [INFO] [1797604536.763901838] [gz_ros_control]: System Successfully configured!
+[python3-1] [gz-2] [INFO] [1797604536.763943144] [resource_manager]: Successful 'configure' of hardware 'Manipulator'
+[python3-1] [gz-2] [INFO] [1797604536.763971453] [resource_manager]: 'activate' hardware 'Manipulator' 
+[python3-1] [gz-2] [INFO] [1797604536.764085820] [resource_manager]: Successful 'activate' of hardware 'Manipulator'
+[python3-1] [gz-2] [WARN] [1797604536.764320716] [controller_manager]: Component 'Manipulator' does not have read or write statistics initialized, skipping registration.
+[python3-1] [gz-2] [INFO] [1797604536.764358023] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[python3-1] [lifecycle_manager-20] [INFO] [1797604536.780173398] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[python3-1] [collision_monitor-18] [INFO] [1797604536.781873111] [collision_monitor]: Configuring
+[python3-1] [gz-2] [INFO] [1797604536.895646596] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[python3-1] [gz-2] [INFO] [1797604536.895914008] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[python3-1] [collision_monitor-18] [INFO] [1797604536.903051260] [collision_monitor]: [scan]: Creating Scan
+[python3-1] [collision_monitor-18] [INFO] [1797604536.940156220] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[python3-1] [collision_monitor-18] [INFO] [1797604536.951805937] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[python3-1] [gz-2] [INFO] [1797604536.966756618] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /home/rudra/ros2_ws/install/mobile_manipulator/share/mobile_manipulator/config/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[python3-1] [collision_monitor-18] [INFO] [1797604537.003904864] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on /local_costmap/published_footprint topic
+[python3-1] [lifecycle_manager-20] [INFO] [1797604537.129034722] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[python3-1] [bt_navigator-15] [INFO] [1797604537.135197444] [bt_navigator]: Configuring
+[python3-1] [bt_navigator-15] [INFO] [1797604537.242594901] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[python3-1] [gz-2] [INFO] [1797604537.366027849] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[python3-1] [gz-2] [INFO] [1797604537.366753050] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[python3-1] [gz-2] [INFO] [1797604537.496707041] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[python3-1] [bt_navigator-15] [INFO] [1797604537.946702158] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[python3-1] [mission_controller-23] [INFO] [1797604538.194617388] [mission_controller]: Initialize
+[python3-1] [lifecycle_manager-20] [INFO] [1797604538.244264867] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[python3-1] [waypoint_follower-16] [INFO] [1797604538.249167035] [waypoint_follower]: Configuring
+[python3-1] [waypoint_follower-16] [INFO] [1797604538.504486611] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[python3-1] [lifecycle_manager-20] [INFO] [1797604538.515366098] [lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[python3-1] [opennav_docking-19] [INFO] [1797604538.516665598] [docking_server]: Configuring docking_server
+[python3-1] [opennav_docking-19] [INFO] [1797604538.516749689] [docking_server]: Controller frequency set to 50.0000Hz
+[python3-1] [gz-2] [WARN] [1797604538.822287435] [gz_ros_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.002 s).
+[python3-1] [opennav_docking-19] [INFO] [1797604538.904968280] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[python3-1] [opennav_docking-19] [WARN] [1797604538.974641040] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[python3-1] [opennav_docking-19] [INFO] [1797604538.974738216] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[python3-1] [lifecycle_manager-20] [INFO] [1797604538.986955328] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[python3-1] [controller_server-10] [INFO] [1797604538.989209809] [controller_server]: Activating
+[python3-1] [controller_server-10] [INFO] [1797604538.989285584] [local_costmap.local_costmap]: Activating
+[python3-1] [controller_server-10] [INFO] [1797604538.989301083] [local_costmap.local_costmap]: Checking transform
+[python3-1] [controller_server-10] [INFO] [1797604538.989368592] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[python3-1] [controller_server-10] [INFO] [1797604539.489840335] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[python3-1] [controller_server-10] [INFO] [1797604539.989501372] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[python3-1] [controller_server-10] [INFO] [1797604540.489647670] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[python3-1] [gz-2] [INFO] [1797604540.808268912] [controller_manager]: Successfully switched controllers!
+[python3-1] [gz-2] [INFO] [1797604540.838722059] [controller_manager]: Loading controller : 'arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[python3-1] [gz-2] [INFO] [1797604540.838895604] [controller_manager]: Loading controller 'arm_controller'
+[python3-1] [gz-2] [INFO] [1797604540.865194974] [controller_manager]: Controller 'arm_controller' node arguments: --ros-args --params-file /home/rudra/ros2_ws/install/mobile_manipulator/share/mobile_manipulator/config/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[python3-1] [controller_server-10] [INFO] [1797604540.991797414] [local_costmap.local_costmap]: start
+[python3-1] [controller_server-10] [INFO] [1797604541.203855710] [controller_server]: Activating controller: FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[python3-1] [controller_server-10] [INFO] [1797604541.206248250] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[python3-1] [lifecycle_manager-20] [INFO] [1797604541.262466511] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[python3-1] [smoother_server-11] [INFO] [1797604541.265732196] [smoother_server]: Activating
+[python3-1] [smoother_server-11] [INFO] [1797604541.265813758] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[python3-1] [amcl-8] [INFO] [1797604541.276118616] [amcl]: createLaserObject
+[python3-1] [lifecycle_manager-20] [INFO] [1797604541.341223549] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[python3-1] [planner_server-12] [INFO] [1797604541.344461985] [planner_server]: Activating
+[python3-1] [planner_server-12] [INFO] [1797604541.344616140] [global_costmap.global_costmap]: Activating
+[python3-1] [planner_server-12] [INFO] [1797604541.344633783] [global_costmap.global_costmap]: Checking transform
+[python3-1] [planner_server-12] [INFO] [1797604541.344969051] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation at time 0.204000, but only time 1.100000 is in the buffer, when looking up transform from frame [base_link] to frame [map]
+[python3-1] [gz-2] [INFO] [1797604541.461141644] [controller_manager]: Configuring controller: 'arm_controller'
+[python3-1] [gz-2] [INFO] [1797604541.464463653] [arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[python3-1] [gz-2] [INFO] [1797604541.464733600] [arm_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[python3-1] [gz-2] [INFO] [1797604541.464877229] [arm_controller]: Using 'splines' interpolation method.
+[python3-1] [gz-2] [INFO] [1797604541.514030441] [arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[python3-1] [gz-2] [INFO] [1797604541.619145930] [arm_controller]: Setting initial scaling factor to 1.000000
+[python3-1] [gz-2] [INFO] [1797604541.620228400] [arm_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[python3-1] [gz-2] [INFO] [1797604541.642439016] [controller_manager]: Activating controllers: [ arm_controller ]
+[python3-1] [gz-2] [INFO] [1797604541.652310579] [arm_controller]: action_execution_timeout is disabled (set to 0.0)
+[python3-1] [gz-2] [INFO] [1797604541.654981923] [controller_manager]: Successfully switched controllers!
+[python3-1] [gz-2] [INFO] [1797604541.693513867] [controller_manager]: Loading controller : 'gripper_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[python3-1] [gz-2] [INFO] [1797604541.693615021] [controller_manager]: Loading controller 'gripper_controller'
+[python3-1] [gz-2] [INFO] [1797604541.705222798] [controller_manager]: Controller 'gripper_controller' node arguments: --ros-args --params-file /home/rudra/ros2_ws/install/mobile_manipulator/share/mobile_manipulator/config/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[python3-1] [planner_server-12] [INFO] [1797604541.844934863] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.442000 but the earliest data is at time 1.100000, when looking up transform from frame [base_link] to frame [map]
+[python3-1] [gz-2] [INFO] [1797604542.149817232] [controller_manager]: Configuring controller: 'gripper_controller'
+[python3-1] [gz-2] [INFO] [1797604542.154261150] [gripper_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[python3-1] [gz-2] [INFO] [1797604542.154465918] [gripper_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[python3-1] [gz-2] [INFO] [1797604542.154519390] [gripper_controller]: Using 'splines' interpolation method.
+[python3-1] [gz-2] [INFO] [1797604542.186251287] [gripper_controller]: Action status changes will be monitored at 20.00 Hz.
+[python3-1] [gz-2] [INFO] [1797604542.328063125] [gripper_controller]: Setting initial scaling factor to 1.000000
+[python3-1] [gz-2] [INFO] [1797604542.328136496] [gripper_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[python3-1] [planner_server-12] [INFO] [1797604542.344774415] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.646000 but the earliest data is at time 1.100000, when looking up transform from frame [base_link] to frame [map]
+[python3-1] [gz-2] [INFO] [1797604542.356512937] [controller_manager]: Activating controllers: [ gripper_controller ]
+[python3-1] [gz-2] [INFO] [1797604542.369628005] [controller_manager]: Successfully switched controllers!
+[python3-1] [start_controllers-5] [INFO] [1797604542.671595877] [start_controllers]: Joint state broadcaster, arm and gripper are active
+[python3-1] [planner_server-12] [INFO] [1797604542.844924358] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.952000 but the earliest data is at time 1.100000, when looking up transform from frame [base_link] to frame [map]
+[python3-1] [INFO] [start_controllers-5]: process has finished cleanly [pid 55865]
+[python3-1] [planner_server-12] [INFO] [1797604543.347593082] [global_costmap.global_costmap]: start
+[python3-1] [planner_server-12] [INFO] [1797604544.368955507] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[python3-1] [planner_server-12] [INFO] [1797604544.397612003] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[python3-1] [lifecycle_manager-20] [INFO] [1797604544.458482195] [lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[python3-1] [route_server-13] [INFO] [1797604544.461078284] [route_server]: Activating
+[python3-1] [route_server-13] [INFO] [1797604544.465049844] [route_server]: Creating bond (route_server) to lifecycle manager.
+[python3-1] [lifecycle_manager-20] [INFO] [1797604544.508773964] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[python3-1] [behavior_server-14] [INFO] [1797604544.513516701] [behavior_server]: Activating
+[python3-1] [behavior_server-14] [INFO] [1797604544.513780585] [behavior_server]: Activating spin
+[python3-1] [behavior_server-14] [INFO] [1797604544.513821276] [behavior_server]: Activating backup
+[python3-1] [behavior_server-14] [INFO] [1797604544.513837307] [behavior_server]: Activating drive_on_heading
+[python3-1] [behavior_server-14] [INFO] [1797604544.513851659] [behavior_server]: Activating assisted_teleop
+[python3-1] [behavior_server-14] [INFO] [1797604544.513923915] [behavior_server]: Activating wait
+[python3-1] [behavior_server-14] [INFO] [1797604544.513973450] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[python3-1] [lifecycle_manager-20] [INFO] [1797604544.576730699] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[python3-1] [velocity_smoother-17] [INFO] [1797604544.579835454] [velocity_smoother]: Activating
+[python3-1] [velocity_smoother-17] [INFO] [1797604544.580997967] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[python3-1] [lifecycle_manager-20] [INFO] [1797604544.626545601] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[python3-1] [collision_monitor-18] [INFO] [1797604544.628332028] [collision_monitor]: Activating
+[python3-1] [collision_monitor-18] [INFO] [1797604544.628393383] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[python3-1] [lifecycle_manager-20] [INFO] [1797604544.680596307] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[python3-1] [bt_navigator-15] [INFO] [1797604544.684064123] [bt_navigator]: Activating
+[python3-1] [bt_navigator-15] [INFO] [1797604545.461301426] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[python3-1] [lifecycle_manager-20] [INFO] [1797604545.483563827] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[python3-1] [waypoint_follower-16] [INFO] [1797604545.485545548] [waypoint_follower]: Activating
+[python3-1] [waypoint_follower-16] [INFO] [1797604545.485747504] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[python3-1] [lifecycle_manager-20] [INFO] [1797604545.527936007] [lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[python3-1] [opennav_docking-19] [INFO] [1797604545.529468290] [docking_server]: Activating docking_server
+[python3-1] [opennav_docking-19] [INFO] [1797604545.676652919] [docking_server]: Creating bond (docking_server) to lifecycle manager.
+[python3-1] [lifecycle_manager-20] [INFO] [1797604545.721447785] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[python3-1] [move_group-21] [INFO] [1797604547.416505982] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[python3-1] [move_group-21] [INFO] [1797604547.418474034] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[python3-1] [move_group-21] [INFO] [1797604547.422807843] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[python3-1] [move_group-21] [INFO] [1797604547.423170651] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[python3-1] [move_group-21] [INFO] [1797604547.423915739] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-1] [move_group-21] [INFO] [1797604547.424032616] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-1] [move_group-21] [WARN] [1797604547.424054331] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[python3-1] [move_group-21] [INFO] [1797604547.424100863] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-1] [move_group-21] [INFO] [1797604547.424234153] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-1] [move_group-21] [INFO] [1797604547.429193371] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[python3-1] [move_group-21] [INFO] [1797604547.431472042] [move_group]: Calling Planner 'OMPL'
+[python3-1] [move_group-21] [INFO] [1797604547.512887764] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[python3-1] [move_group-21] [INFO] [1797604547.522083259] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[python3-1] [move_group-21] [INFO] [1797604547.525318815] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[python3-1] [move_group-21] [WARN] [1797604547.525798013] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[python3-1] [move_group-21] [INFO] [1797604547.526409338] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604547.526485407] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604547.526697565] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[python3-1] [move_group-21] [INFO] [1797604547.531297471] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[python3-1] [move_group-21] [INFO] [1797604547.531456704] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604547.531514819] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604547.532663398] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[python3-1] [gz-2] [INFO] [1797604547.534735703] [arm_controller]: Received new action goal
+[python3-1] [gz-2] [INFO] [1797604547.534961971] [arm_controller]: Accepted new action goal
+[python3-1] [move_group-21] [INFO] [1797604547.540981545] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[python3-1] [move_group-21] [INFO] [1797604547.541071339] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[python3-1] [gz-2] [INFO] [1797604553.400540109] [arm_controller]: Goal reached, success!
+[python3-1] [move_group-21] [INFO] [1797604553.440947467] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[python3-1] [move_group-21] [INFO] [1797604553.443473005] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[python3-1] [move_group-21] [INFO] [1797604553.452473967] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[python3-1] [mission_controller-23] [INFO] [1797604554.032479304] [mission_controller]: Navigate to 0.880, 0.000, 0.000
+[python3-1] [bt_navigator-15] [INFO] [1797604554.039455140] [bt_navigator]: Begin navigating from current location (0.00, -0.00) to (0.88, 0.00)
+[python3-1] [controller_server-10] [INFO] [1797604554.061931934] [controller_server]: Received a goal, begin computing control effort.
+[python3-1] [controller_server-10] [WARN] [1797604554.062296499] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[python3-1] [controller_server-10] [WARN] [1797604554.062332403] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[python3-1] [controller_server-10] [WARN] [1797604554.149723762] [controller_server]: Control loop missed its desired rate of 12.0000 Hz. Current loop rate is 17.2414 Hz.
+[python3-1] [parameter_bridge-4] [INFO] [1797604554.225508031] [gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[python3-1] [controller_server-10] [INFO] [1797604555.150191838] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604556.150056633] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604557.149913391] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604558.235958319] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604559.233399132] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604560.233484511] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604560.900106181] [controller_server]: Reached the goal!
+[python3-1] [bt_navigator-15] [INFO] [1797604560.910723271] [bt_navigator]: Goal succeeded
+[python3-1] [mission_controller-23] [INFO] [1797604562.659097486] [mission_controller]: Detect and approach
+[python3-1] [mission_controller-23] [INFO] [1797604563.775719034] [mission_controller]: Navigate to 1.279, -0.003, 0.003
+[python3-1] [bt_navigator-15] [INFO] [1797604563.790558357] [bt_navigator]: Begin navigating from current location (0.80, 0.00) to (1.28, -0.00)
+[python3-1] [controller_server-10] [INFO] [1797604565.870173748] [controller_server]: Received a goal, begin computing control effort.
+[python3-1] [controller_server-10] [INFO] [1797604566.953894472] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604567.953941925] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604568.953975496] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604569.955533857] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604570.288411452] [controller_server]: Reached the goal!
+[python3-1] [bt_navigator-15] [INFO] [1797604570.321017536] [bt_navigator]: Goal succeeded
+[python3-1] [mission_controller-23] [INFO] [1797604580.256200642] [mission_controller]: Pickup at 0.651, -0.000
+[python3-1] [move_group-21] [INFO] [1797604580.272129399] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[python3-1] [move_group-21] [INFO] [1797604580.273065927] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[python3-1] [move_group-21] [INFO] [1797604580.280069463] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[python3-1] [move_group-21] [INFO] [1797604580.280245407] [move_group.moveit.moveit.ros.move_group.move_action]: Goal constraints are already satisfied. No need to plan or execute any motions
+[python3-1] [move_group-21] [INFO] [1797604580.280293588] [move_group.moveit.moveit.ros.move_group.move_action]: Requested path and goal constraints are already met.
+[python3-1] [move_group-21] [INFO] [1797604580.925548592] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[python3-1] [move_group-21] [INFO] [1797604580.927290906] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[python3-1] [move_group-21] [INFO] [1797604580.948052115] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[python3-1] [move_group-21] [INFO] [1797604580.948282181] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[python3-1] [move_group-21] [INFO] [1797604580.950247203] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-1] [move_group-21] [INFO] [1797604580.950404544] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-1] [move_group-21] [WARN] [1797604580.950420598] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[python3-1] [move_group-21] [INFO] [1797604580.950454212] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-1] [move_group-21] [INFO] [1797604580.950489489] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-1] [move_group-21] [INFO] [1797604580.951517092] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[python3-1] [move_group-21] [INFO] [1797604580.956873296] [move_group]: Calling Planner 'OMPL'
+[python3-1] [move_group-21] [INFO] [1797604580.995879120] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[python3-1] [move_group-21] [INFO] [1797604580.998609255] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[python3-1] [move_group-21] [INFO] [1797604581.004981558] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[python3-1] [move_group-21] [WARN] [1797604581.005675594] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[python3-1] [move_group-21] [INFO] [1797604581.007822344] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604581.007976001] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604581.008277620] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[python3-1] [move_group-21] [INFO] [1797604581.013471367] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[python3-1] [move_group-21] [INFO] [1797604581.013877912] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604581.013958840] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604581.017639296] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[python3-1] [gz-2] [INFO] [1797604581.018664186] [arm_controller]: Received new action goal
+[python3-1] [gz-2] [INFO] [1797604581.018746072] [arm_controller]: Accepted new action goal
+[python3-1] [move_group-21] [INFO] [1797604581.027635070] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[python3-1] [move_group-21] [INFO] [1797604581.027676776] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[python3-1] [gz-2] [INFO] [1797604585.968428523] [arm_controller]: Goal reached, success!
+[python3-1] [move_group-21] [INFO] [1797604585.975687824] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[python3-1] [move_group-21] [INFO] [1797604585.975857269] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[python3-1] [move_group-21] [INFO] [1797604585.983622176] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[python3-1] [move_group-21] [INFO] [1797604586.504010190] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[python3-1] [move_group-21] [INFO] [1797604586.506293480] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[python3-1] [move_group-21] [INFO] [1797604586.509901590] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[python3-1] [move_group-21] [INFO] [1797604586.510082983] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[python3-1] [move_group-21] [INFO] [1797604586.510690473] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-1] [move_group-21] [INFO] [1797604586.510766243] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-1] [move_group-21] [WARN] [1797604586.510778414] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[python3-1] [move_group-21] [INFO] [1797604586.510810423] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-1] [move_group-21] [INFO] [1797604586.510841941] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-1] [move_group-21] [INFO] [1797604586.511477388] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[python3-1] [move_group-21] [INFO] [1797604586.512533450] [move_group]: Calling Planner 'OMPL'
+[python3-1] [move_group-21] [INFO] [1797604586.529183944] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[python3-1] [move_group-21] [INFO] [1797604586.535756259] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[python3-1] [move_group-21] [INFO] [1797604586.540389520] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[python3-1] [move_group-21] [WARN] [1797604586.540533415] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[python3-1] [move_group-21] [INFO] [1797604586.542113832] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604586.542197159] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604586.542353811] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[python3-1] [move_group-21] [INFO] [1797604586.544925117] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[python3-1] [move_group-21] [INFO] [1797604586.545096863] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604586.545160304] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604586.546321114] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[python3-1] [gz-2] [INFO] [1797604586.547886557] [arm_controller]: Received new action goal
+[python3-1] [gz-2] [INFO] [1797604586.547964160] [arm_controller]: Accepted new action goal
+[python3-1] [move_group-21] [INFO] [1797604586.548618566] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[python3-1] [move_group-21] [INFO] [1797604586.548648590] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[python3-1] [gz-2] [INFO] [1797604588.980181710] [arm_controller]: Goal reached, success!
+[python3-1] [move_group-21] [INFO] [1797604588.999447963] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[python3-1] [move_group-21] [INFO] [1797604589.006667800] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[python3-1] [move_group-21] [INFO] [1797604589.014922683] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[python3-1] [move_group-21] [INFO] [1797604589.580549383] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[python3-1] [move_group-21] [INFO] [1797604589.582461144] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[python3-1] [move_group-21] [INFO] [1797604589.588500910] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[python3-1] [move_group-21] [INFO] [1797604589.588659873] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[python3-1] [move_group-21] [INFO] [1797604589.589192540] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-1] [move_group-21] [INFO] [1797604589.590152804] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-1] [move_group-21] [WARN] [1797604589.590171733] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[python3-1] [move_group-21] [INFO] [1797604589.590217522] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-1] [move_group-21] [INFO] [1797604589.590256165] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-1] [move_group-21] [INFO] [1797604589.591134632] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'gripper' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[python3-1] [move_group-21] [INFO] [1797604589.596338480] [move_group]: Calling Planner 'OMPL'
+[python3-1] [move_group-21] [INFO] [1797604589.696648197] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[python3-1] [move_group-21] [INFO] [1797604589.706447921] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[python3-1] [move_group-21] [INFO] [1797604589.708781349] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[python3-1] [move_group-21] [WARN] [1797604589.708923483] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[python3-1] [move_group-21] [INFO] [1797604589.709239940] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604589.709310047] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604589.709448846] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[python3-1] [move_group-21] [INFO] [1797604589.709712638] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[python3-1] [move_group-21] [INFO] [1797604589.709976958] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604589.710171494] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604589.710856179] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to gripper_controller
+[python3-1] [gz-2] [INFO] [1797604589.712661941] [gripper_controller]: Received new action goal
+[python3-1] [gz-2] [INFO] [1797604589.712756517] [gripper_controller]: Accepted new action goal
+[python3-1] [move_group-21] [INFO] [1797604589.717734867] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: gripper_controller started execution
+[python3-1] [move_group-21] [INFO] [1797604589.717825397] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[python3-1] [gz-2] [INFO] [1797604592.399765738] [gripper_controller]: Goal reached, success!
+[python3-1] [move_group-21] [INFO] [1797604592.415180326] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'gripper_controller' successfully finished
+[python3-1] [move_group-21] [INFO] [1797604592.420779514] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[python3-1] [move_group-21] [INFO] [1797604592.425317135] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[python3-1] [move_group-21] [INFO] [1797604592.918611373] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[python3-1] [move_group-21] [INFO] [1797604592.923057557] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[python3-1] [move_group-21] [INFO] [1797604592.930187362] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[python3-1] [move_group-21] [INFO] [1797604592.930583653] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[python3-1] [move_group-21] [INFO] [1797604592.931403138] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-1] [move_group-21] [INFO] [1797604592.931490585] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-1] [move_group-21] [WARN] [1797604592.931502819] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[python3-1] [move_group-21] [INFO] [1797604592.931636422] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-1] [move_group-21] [INFO] [1797604592.931676269] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-1] [move_group-21] [INFO] [1797604592.933475729] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[python3-1] [move_group-21] [INFO] [1797604592.933688893] [move_group]: Calling Planner 'OMPL'
+[python3-1] [move_group-21] [INFO] [1797604592.983102121] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[python3-1] [move_group-21] [INFO] [1797604592.984477385] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[python3-1] [move_group-21] [INFO] [1797604592.985359880] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[python3-1] [move_group-21] [WARN] [1797604592.985476712] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[python3-1] [move_group-21] [INFO] [1797604592.985692788] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604592.985734608] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604592.985897193] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[python3-1] [move_group-21] [INFO] [1797604592.986199751] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[python3-1] [move_group-21] [INFO] [1797604592.986313251] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604592.986392819] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604592.987005290] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[python3-1] [gz-2] [INFO] [1797604592.991246183] [arm_controller]: Received new action goal
+[python3-1] [gz-2] [INFO] [1797604592.991327790] [arm_controller]: Accepted new action goal
+[python3-1] [move_group-21] [INFO] [1797604592.993121934] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[python3-1] [move_group-21] [INFO] [1797604592.993283398] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[python3-1] [gz-2] [INFO] [1797604596.315208930] [arm_controller]: Goal reached, success!
+[python3-1] [move_group-21] [INFO] [1797604596.344746176] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[python3-1] [move_group-21] [INFO] [1797604596.344980134] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[python3-1] [move_group-21] [INFO] [1797604596.351990083] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[python3-1] [mission_controller-23] [INFO] [1797604601.550195882] [mission_controller]: Lift verification (1.99893, -0.000212, 0.692488)
+[python3-1] [move_group-21] [INFO] [1797604601.559976794] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[python3-1] [move_group-21] [INFO] [1797604601.562135479] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[python3-1] [move_group-21] [INFO] [1797604601.572052783] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[python3-1] [move_group-21] [INFO] [1797604601.572191964] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[python3-1] [move_group-21] [INFO] [1797604601.572648559] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-1] [move_group-21] [INFO] [1797604601.572717648] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-1] [move_group-21] [WARN] [1797604601.572729531] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[python3-1] [move_group-21] [INFO] [1797604601.572759515] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-1] [move_group-21] [INFO] [1797604601.573880711] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-1] [move_group-21] [INFO] [1797604601.577567565] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[python3-1] [move_group-21] [INFO] [1797604601.578747432] [move_group]: Calling Planner 'OMPL'
+[python3-1] [move_group-21] [INFO] [1797604601.637775894] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[python3-1] [move_group-21] [INFO] [1797604601.645532313] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[python3-1] [move_group-21] [INFO] [1797604601.647563531] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[python3-1] [move_group-21] [WARN] [1797604601.648006684] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[python3-1] [move_group-21] [INFO] [1797604601.648954635] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604601.649041238] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604601.649286666] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[python3-1] [move_group-21] [INFO] [1797604601.649629502] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[python3-1] [move_group-21] [INFO] [1797604601.649758322] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604601.649964859] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604601.651527556] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[python3-1] [gz-2] [INFO] [1797604601.654600954] [arm_controller]: Received new action goal
+[python3-1] [gz-2] [INFO] [1797604601.661882431] [arm_controller]: Accepted new action goal
+[python3-1] [move_group-21] [INFO] [1797604601.663095820] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[python3-1] [move_group-21] [INFO] [1797604601.663141989] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[python3-1] [gz-2] [INFO] [1797604606.916485029] [arm_controller]: Goal reached, success!
+[python3-1] [move_group-21] [INFO] [1797604606.968074295] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[python3-1] [move_group-21] [INFO] [1797604606.974193029] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[python3-1] [move_group-21] [INFO] [1797604606.979946552] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[python3-1] [mission_controller-23] [INFO] [1797604607.697158081] [mission_controller]: Transport
+[python3-1] [mission_controller-23] [INFO] [1797604607.752425746] [mission_controller]: Clear the platform before turning
+[python3-1] [behavior_server-14] [INFO] [1797604607.763819299] [behavior_server]: Running backup
+[python3-1] [behavior_server-14] [INFO] [1797604613.470170853] [behavior_server]: backup completed successfully
+[python3-1] [mission_controller-23] [INFO] [1797604614.810924154] [mission_controller]: Align heading to 2.098 rad
+[python3-1] [mission_controller-23] [INFO] [1797604628.850409630] [mission_controller]: Heading settled at 2.069 rad
+[python3-1] [mission_controller-23] [INFO] [1797604629.905830625] [mission_controller]: Navigate to 0.800, 0.350, 2.098
+[python3-1] [bt_navigator-15] [INFO] [1797604629.914773411] [bt_navigator]: Begin navigating from current location (1.09, -0.10) to (0.80, 0.35)
+[python3-1] [controller_server-10] [INFO] [1797604629.938966055] [controller_server]: Received a goal, begin computing control effort.
+[python3-1] [controller_server-10] [WARN] [1797604630.026806208] [controller_server]: Control loop missed its desired rate of 12.0000 Hz. Current loop rate is 33.3333 Hz.
+[python3-1] [controller_server-10] [INFO] [1797604631.029949418] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604632.027118576] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604634.532764631] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604635.529612712] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604636.612390847] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604637.615836297] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604638.530925883] [controller_server]: Reached the goal!
+[python3-1] [bt_navigator-15] [INFO] [1797604638.565632353] [bt_navigator]: Goal succeeded
+[python3-1] [mission_controller-23] [INFO] [1797604640.522646967] [mission_controller]: Align heading to 1.623 rad
+[python3-1] [mission_controller-23] [INFO] [1797604645.076492483] [mission_controller]: Heading settled at 1.652 rad
+[python3-1] [mission_controller-23] [INFO] [1797604645.956199177] [mission_controller]: Navigate to 0.800, 1.620, 1.623
+[python3-1] [bt_navigator-15] [INFO] [1797604645.958590397] [bt_navigator]: Begin navigating from current location (0.86, 0.28) to (0.80, 1.62)
+[python3-1] [controller_server-10] [INFO] [1797604645.975281698] [controller_server]: Received a goal, begin computing control effort.
+[python3-1] [controller_server-10] [INFO] [1797604647.059176561] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604648.059009897] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604649.059136288] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604650.058981689] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [WARN] [1797604650.155003114] [controller_server]: Control loop missed its desired rate of 12.0000 Hz. Current loop rate is 23.8095 Hz.
+[python3-1] [controller_server-10] [INFO] [1797604651.072637388] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604652.156546732] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604653.156050105] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604654.155473005] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [WARN] [1797604654.241501608] [controller_server]: Control loop missed its desired rate of 12.0000 Hz. Current loop rate is 27.7778 Hz.
+[python3-1] [controller_server-10] [INFO] [1797604655.159831906] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604656.241829061] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604656.908536671] [controller_server]: Reached the goal!
+[python3-1] [bt_navigator-15] [INFO] [1797604656.940360264] [bt_navigator]: Goal succeeded
+[python3-1] [mission_controller-23] [INFO] [1797604658.583282211] [mission_controller]: Align for delivery
+[python3-1] [mission_controller-23] [INFO] [1797604658.633750518] [mission_controller]: Align heading to 0.000 rad
+[python3-1] [mission_controller-23] [INFO] [1797604672.937422971] [mission_controller]: Heading settled at 0.027 rad
+[python3-1] [mission_controller-23] [INFO] [1797604674.164634468] [mission_controller]: Navigate to delivery
+[python3-1] [mission_controller-23] [INFO] [1797604674.281497810] [mission_controller]: Navigate to 3.240, 1.500, 0.000
+[python3-1] [bt_navigator-15] [INFO] [1797604674.287531282] [bt_navigator]: Begin navigating from current location (0.74, 1.52) to (3.24, 1.50)
+[python3-1] [controller_server-10] [INFO] [1797604674.318780777] [controller_server]: Received a goal, begin computing control effort.
+[python3-1] [controller_server-10] [INFO] [1797604675.403756131] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604676.406707664] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604677.404386025] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [WARN] [1797604677.499691245] [controller_server]: Control loop missed its desired rate of 12.0000 Hz. Current loop rate is 23.8095 Hz.
+[python3-1] [controller_server-10] [INFO] [1797604678.501765857] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604679.499896413] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604680.502953694] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604681.499936395] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604682.586214069] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604683.583236012] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604684.584698489] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604685.583372278] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604686.666548511] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604687.666970621] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604688.666567293] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [WARN] [1797604688.768878227] [controller_server]: Control loop missed its desired rate of 12.0000 Hz. Current loop rate is 21.7391 Hz.
+[python3-1] [controller_server-10] [INFO] [1797604689.685736401] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604690.781514078] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [WARN] [1797604690.890041368] [controller_server]: Control loop missed its desired rate of 12.0000 Hz. Current loop rate is 25.0000 Hz.
+[python3-1] [controller_server-10] [INFO] [1797604691.806966151] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604692.806900550] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604693.896124357] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604694.473735809] [controller_server]: Reached the goal!
+[python3-1] [bt_navigator-15] [INFO] [1797604694.499608826] [bt_navigator]: Goal succeeded
+[python3-1] [mission_controller-23] [INFO] [1797604695.977820739] [mission_controller]: Align heading to 0.000 rad
+[python3-1] [mission_controller-23] [INFO] [1797604696.745513739] [mission_controller]: Heading settled at -0.034 rad
+[python3-1] [mission_controller-23] [INFO] [1797604699.978745971] [mission_controller]: Release
+[python3-1] [move_group-21] [INFO] [1797604699.998755882] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[python3-1] [move_group-21] [INFO] [1797604699.999546633] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[python3-1] [move_group-21] [INFO] [1797604700.005952135] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[python3-1] [move_group-21] [INFO] [1797604700.006107581] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[python3-1] [move_group-21] [INFO] [1797604700.007076742] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-1] [move_group-21] [INFO] [1797604700.007277171] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-1] [move_group-21] [WARN] [1797604700.007293894] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[python3-1] [move_group-21] [INFO] [1797604700.007329728] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-1] [move_group-21] [INFO] [1797604700.007363850] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-1] [move_group-21] [INFO] [1797604700.009087826] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[python3-1] [move_group-21] [INFO] [1797604700.009275894] [move_group]: Calling Planner 'OMPL'
+[python3-1] [move_group-21] [INFO] [1797604700.060342561] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[python3-1] [move_group-21] [INFO] [1797604700.064675321] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[python3-1] [move_group-21] [INFO] [1797604700.069258120] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[python3-1] [move_group-21] [WARN] [1797604700.069637045] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[python3-1] [move_group-21] [INFO] [1797604700.070119994] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604700.070462580] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604700.070795344] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[python3-1] [move_group-21] [INFO] [1797604700.075657622] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[python3-1] [move_group-21] [INFO] [1797604700.075844032] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604700.075931191] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604700.078051209] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[python3-1] [gz-2] [INFO] [1797604700.080388511] [arm_controller]: Received new action goal
+[python3-1] [gz-2] [INFO] [1797604700.080653322] [arm_controller]: Accepted new action goal
+[python3-1] [move_group-21] [INFO] [1797604700.081510512] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[python3-1] [move_group-21] [INFO] [1797604700.081556949] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[python3-1] [gz-2] [INFO] [1797604707.210914258] [arm_controller]: Goal reached, success!
+[python3-1] [move_group-21] [INFO] [1797604707.246742747] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[python3-1] [move_group-21] [INFO] [1797604707.247656366] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[python3-1] [move_group-21] [INFO] [1797604707.247964378] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[python3-1] [move_group-21] [INFO] [1797604707.849879153] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[python3-1] [move_group-21] [INFO] [1797604707.850865830] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[python3-1] [move_group-21] [INFO] [1797604707.855998923] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[python3-1] [move_group-21] [INFO] [1797604707.856136266] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[python3-1] [move_group-21] [INFO] [1797604707.856977600] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-1] [move_group-21] [INFO] [1797604707.857052380] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-1] [move_group-21] [WARN] [1797604707.857064613] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[python3-1] [move_group-21] [INFO] [1797604707.857095570] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-1] [move_group-21] [INFO] [1797604707.857127837] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-1] [move_group-21] [INFO] [1797604707.862818093] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[python3-1] [move_group-21] [INFO] [1797604707.864017822] [move_group]: Calling Planner 'OMPL'
+[python3-1] [move_group-21] [INFO] [1797604707.920896494] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[python3-1] [move_group-21] [INFO] [1797604707.930184658] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[python3-1] [move_group-21] [INFO] [1797604707.932114541] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[python3-1] [move_group-21] [WARN] [1797604707.932298747] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[python3-1] [move_group-21] [INFO] [1797604707.932652521] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604707.932716656] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604707.932865441] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[python3-1] [move_group-21] [INFO] [1797604707.933110405] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[python3-1] [move_group-21] [INFO] [1797604707.933233528] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604707.933286084] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604707.933897630] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[python3-1] [gz-2] [INFO] [1797604707.936599282] [arm_controller]: Received new action goal
+[python3-1] [gz-2] [INFO] [1797604707.936692738] [arm_controller]: Accepted new action goal
+[python3-1] [move_group-21] [INFO] [1797604707.942905711] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[python3-1] [move_group-21] [INFO] [1797604707.942955216] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[python3-1] [gz-2] [INFO] [1797604711.044856353] [arm_controller]: Goal reached, success!
+[python3-1] [move_group-21] [INFO] [1797604711.092052779] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[python3-1] [move_group-21] [INFO] [1797604711.098681963] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[python3-1] [move_group-21] [INFO] [1797604711.103324867] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[python3-1] [move_group-21] [INFO] [1797604711.673113010] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[python3-1] [move_group-21] [INFO] [1797604711.674366429] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[python3-1] [move_group-21] [INFO] [1797604711.674740722] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[python3-1] [move_group-21] [INFO] [1797604711.674834829] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[python3-1] [move_group-21] [INFO] [1797604711.675264487] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-1] [move_group-21] [INFO] [1797604711.675321356] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-1] [move_group-21] [WARN] [1797604711.675333326] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[python3-1] [move_group-21] [INFO] [1797604711.675366174] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-1] [move_group-21] [INFO] [1797604711.675398191] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-1] [move_group-21] [INFO] [1797604711.678816509] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'gripper' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[python3-1] [move_group-21] [INFO] [1797604711.679321512] [move_group]: Calling Planner 'OMPL'
+[python3-1] [move_group-21] [INFO] [1797604711.799689777] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[python3-1] [move_group-21] [INFO] [1797604711.809466322] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[python3-1] [move_group-21] [INFO] [1797604711.812296220] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[python3-1] [move_group-21] [WARN] [1797604711.812454285] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[python3-1] [move_group-21] [INFO] [1797604711.813372168] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604711.813456878] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604711.813601734] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[python3-1] [move_group-21] [INFO] [1797604711.816200697] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[python3-1] [move_group-21] [INFO] [1797604711.816342000] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604711.816413985] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604711.817745463] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to gripper_controller
+[python3-1] [gz-2] [INFO] [1797604711.824577529] [gripper_controller]: Received new action goal
+[python3-1] [gz-2] [INFO] [1797604711.824691276] [gripper_controller]: Accepted new action goal
+[python3-1] [move_group-21] [INFO] [1797604711.826426300] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: gripper_controller started execution
+[python3-1] [move_group-21] [INFO] [1797604711.826467607] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[python3-1] [gz-2] [INFO] [1797604714.627800392] [gripper_controller]: Goal reached, success!
+[python3-1] [move_group-21] [INFO] [1797604714.678664238] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'gripper_controller' successfully finished
+[python3-1] [move_group-21] [INFO] [1797604714.681464856] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[python3-1] [move_group-21] [INFO] [1797604714.682338311] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[python3-1] [move_group-21] [INFO] [1797604715.196965647] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[python3-1] [move_group-21] [INFO] [1797604715.206359889] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[python3-1] [move_group-21] [INFO] [1797604715.208265482] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[python3-1] [move_group-21] [INFO] [1797604715.208475538] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[python3-1] [move_group-21] [INFO] [1797604715.208985711] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-1] [move_group-21] [INFO] [1797604715.209065859] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-1] [move_group-21] [WARN] [1797604715.209084078] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[python3-1] [move_group-21] [INFO] [1797604715.209130645] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-1] [move_group-21] [INFO] [1797604715.209168505] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-1] [move_group-21] [INFO] [1797604715.210001928] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[python3-1] [move_group-21] [INFO] [1797604715.210140614] [move_group]: Calling Planner 'OMPL'
+[python3-1] [move_group-21] [INFO] [1797604715.270112826] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[python3-1] [move_group-21] [INFO] [1797604715.273772120] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[python3-1] [move_group-21] [INFO] [1797604715.275608798] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[python3-1] [move_group-21] [WARN] [1797604715.275798942] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[python3-1] [move_group-21] [INFO] [1797604715.276142278] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604715.276204899] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604715.276357052] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[python3-1] [move_group-21] [INFO] [1797604715.278186130] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[python3-1] [move_group-21] [INFO] [1797604715.278387611] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604715.278708582] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604715.279737060] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[python3-1] [gz-2] [INFO] [1797604715.280204364] [arm_controller]: Received new action goal
+[python3-1] [gz-2] [INFO] [1797604715.280266871] [arm_controller]: Accepted new action goal
+[python3-1] [move_group-21] [INFO] [1797604715.285253889] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[python3-1] [move_group-21] [INFO] [1797604715.285301602] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[python3-1] [gz-2] [INFO] [1797604718.105422306] [arm_controller]: Goal reached, success!
+[python3-1] [move_group-21] [INFO] [1797604718.144731459] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[python3-1] [move_group-21] [INFO] [1797604718.153087247] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[python3-1] [move_group-21] [INFO] [1797604718.158312019] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[python3-1] [move_group-21] [INFO] [1797604718.701261856] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[python3-1] [move_group-21] [INFO] [1797604718.702120380] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[python3-1] [move_group-21] [INFO] [1797604718.702477357] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[python3-1] [move_group-21] [INFO] [1797604718.702582924] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[python3-1] [move_group-21] [INFO] [1797604718.702951026] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[python3-1] [move_group-21] [INFO] [1797604718.703021126] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[python3-1] [move_group-21] [WARN] [1797604718.703036917] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[python3-1] [move_group-21] [INFO] [1797604718.703080645] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[python3-1] [move_group-21] [INFO] [1797604718.703116186] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[python3-1] [move_group-21] [INFO] [1797604718.703719814] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[python3-1] [move_group-21] [INFO] [1797604718.704389574] [move_group]: Calling Planner 'OMPL'
+[python3-1] [move_group-21] [INFO] [1797604718.748790295] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[python3-1] [move_group-21] [INFO] [1797604718.753414222] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[python3-1] [move_group-21] [INFO] [1797604718.763080298] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[python3-1] [move_group-21] [WARN] [1797604718.763276710] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[python3-1] [move_group-21] [INFO] [1797604718.763966071] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604718.764056040] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604718.764301784] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[python3-1] [move_group-21] [INFO] [1797604718.764573620] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[python3-1] [move_group-21] [INFO] [1797604718.764687334] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604718.764804439] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[python3-1] [move_group-21] [INFO] [1797604718.765594493] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[python3-1] [gz-2] [INFO] [1797604718.770317794] [arm_controller]: Received new action goal
+[python3-1] [gz-2] [INFO] [1797604718.770396886] [arm_controller]: Accepted new action goal
+[python3-1] [move_group-21] [INFO] [1797604718.770854652] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[python3-1] [move_group-21] [INFO] [1797604718.770886230] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[python3-1] [gz-2] [INFO] [1797604722.582662574] [arm_controller]: Goal reached, success!
+[python3-1] [move_group-21] [INFO] [1797604722.626079629] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[python3-1] [move_group-21] [INFO] [1797604722.631423413] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[python3-1] [move_group-21] [INFO] [1797604722.636383076] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[python3-1] [mission_controller-23] [INFO] [1797604726.148246503] [mission_controller]: Delivery verification 3.84316, 1.5499, 0.54
+[python3-1] [mission_controller-23] [INFO] [1797604726.210699803] [mission_controller]: Return home
+[python3-1] [mission_controller-23] [INFO] [1797604726.276183601] [mission_controller]: Clear the platform before turning
+[python3-1] [behavior_server-14] [INFO] [1797604726.279753424] [behavior_server]: Running backup
+[python3-1] [behavior_server-14] [INFO] [1797604731.182056101] [behavior_server]: backup completed successfully
+[python3-1] [mission_controller-23] [INFO] [1797604732.246244927] [mission_controller]: Align heading to -3.129 rad
+[python3-1] [mission_controller-23] [INFO] [1797604752.156217221] [mission_controller]: Heading settled at -3.103 rad
+[python3-1] [mission_controller-23] [INFO] [1797604753.037411572] [mission_controller]: Navigate to 0.350, 1.500, -3.129
+[python3-1] [bt_navigator-15] [INFO] [1797604753.040944448] [bt_navigator]: Begin navigating from current location (2.92, 1.61) to (0.35, 1.50)
+[python3-1] [controller_server-10] [INFO] [1797604753.065273715] [controller_server]: Received a goal, begin computing control effort.
+[python3-1] [controller_server-10] [INFO] [1797604754.148886449] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604755.149302566] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604756.232249418] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604757.232474493] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604758.234275318] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604759.232583813] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604760.232496153] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604761.315706012] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604762.315699811] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604763.399655025] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [WARN] [1797604763.494270013] [controller_server]: Control loop missed its desired rate of 12.0000 Hz. Current loop rate is 20.8333 Hz.
+[python3-1] [controller_server-10] [INFO] [1797604764.414751854] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604765.414281746] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604766.411700733] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604767.494599607] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604768.494598984] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604769.494546764] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604771.890583631] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604772.638708803] [controller_server]: Reached the goal!
+[python3-1] [bt_navigator-15] [INFO] [1797604772.666432993] [bt_navigator]: Goal succeeded
+[python3-1] [mission_controller-23] [INFO] [1797604774.207793035] [mission_controller]: Align heading to -1.839 rad
+[python3-1] [mission_controller-23] [INFO] [1797604782.327219210] [mission_controller]: Heading settled at -1.868 rad
+[python3-1] [mission_controller-23] [INFO] [1797604783.033742758] [mission_controller]: Navigate to 0.000, -0.000, -1.839
+[python3-1] [bt_navigator-15] [INFO] [1797604783.036510354] [bt_navigator]: Begin navigating from current location (0.41, 1.54) to (0.00, -0.00)
+[python3-1] [controller_server-10] [INFO] [1797604783.049218709] [controller_server]: Received a goal, begin computing control effort.
+[python3-1] [controller_server-10] [INFO] [1797604784.134092469] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [WARN] [1797604784.243163634] [controller_server]: Control loop missed its desired rate of 12.0000 Hz. Current loop rate is 23.8095 Hz.
+[python3-1] [controller_server-10] [INFO] [1797604785.160516728] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604786.160110190] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604787.161472950] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604788.160106998] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [WARN] [1797604788.251710486] [controller_server]: Control loop missed its desired rate of 12.0000 Hz. Current loop rate is 25.0000 Hz.
+[python3-1] [controller_server-10] [INFO] [1797604789.255929098] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604790.256064845] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604791.252363505] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604792.252031958] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604793.251940360] [controller_server]: Passing new path to controller.
+[python3-1] [controller_server-10] [INFO] [1797604793.505344583] [controller_server]: Reached the goal!
+[python3-1] [bt_navigator-15] [INFO] [1797604793.532939550] [bt_navigator]: Goal succeeded
+[python3-1] [mission_controller-23] [INFO] [1797604795.147535609] [mission_controller]: Align heading to 0.000 rad
+[python3-1] [mission_controller-23] [INFO] [1797604807.347303767] [mission_controller]: Heading settled at -0.030 rad
+[python3-1] [mission_controller-23] [INFO] [1797604808.410590283] [mission_controller]: Home verification 0.005, 0.056, IMU yaw -0.030
+[python3-1] [mission_controller-23] [INFO] [1797604808.516764262] [mission_controller]: Complete
+
+Requesting state for world [indoor]...
+
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mobile_manipulator"]/link[@name="base_link"]/sensor[@name="camera"]/gz_frame_id:<data-string>:L199]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mobile_manipulator"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L206]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mobile_manipulator"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:<data-string>:L229]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+Model: [50]
+  - Name: mobile_manipulator
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [-0.066319 0.032208 -0.000000]
+    [0.000000 0.000000 -0.029955]
+
+Requesting state for world [indoor]...
+
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mobile_manipulator"]/link[@name="base_link"]/sensor[@name="camera"]/gz_frame_id:<data-string>:L199]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mobile_manipulator"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L206]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mobile_manipulator"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:<data-string>:L229]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+Model: [44]
+  - Name: cube
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [3.843160 1.549900 0.540000]
+    [0.000000 0.000000 -0.002281]

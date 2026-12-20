@@ -1,0 +1,3 @@
+build/mobile_manipulator/pytest.xml: 24 tests, 0 errors, 0 failures, 0 skipped
+
+Summary: 24 tests, 0 errors, 0 failures, 0 skipped

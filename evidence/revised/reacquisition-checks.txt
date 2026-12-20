@@ -1,0 +1,10 @@
+[python3-1] [mission_controller-23] [INFO] [1797603934.137659650] [mission_controller]: Initialize
+[python3-1] [mission_controller-23] [INFO] [1797603952.732621490] [mission_controller]: Navigate to 0.880, 0.000, 0.000
+[python3-1] [mission_controller-23] [INFO] [1797603960.014413987] [mission_controller]: Detect and approach
+[python3-1] [mission_controller-23] [INFO] [1797603960.243494235] [mission_controller]: Navigate to 1.283, -0.008, 0.001
+[python3-1] [mission_controller-23] [INFO] [1797603972.502302339] [mission_controller]: Pickup at 0.649, -0.000
+[python3-1] [mission_controller-23] [INFO] [1797603991.120189259] [mission_controller]: Lift verification (1.99884, 0.000285, 0.692791)
+[python3-1] [mission_controller-23] [INFO] [1797603998.102369837] [mission_controller]: Transport
+[python3-1] [mission_controller-23] [INFO] [1797603998.183844593] [mission_controller]: Clear the platform before turning
+[python3-1] [mission_controller-23] [INFO] [1797604006.417645758] [mission_controller]: Navigate to 0.800, 0.350, 2.080
+[python3-1] [mission_controller-23] [INFO] [1797604056.678089953] [mission_controller]: Failed: Turn limit reached without translation
