@@ -3,7 +3,8 @@
 set -eo pipefail
 source "${WS:-$HOME/ros2_ws}/install/setup.bash"
 cd "$(dirname "$0")"
-mkdir -p evidence
+evidence_dir=${EVIDENCE_DIR:-evidence}
+mkdir -p "$evidence_dir"
 export ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-81}
 set_paused() {
     local value=$1 attempt stats
@@ -81,9 +82,9 @@ stop_world() {
 for ((i=1; i<=${1:-3}; i++)); do
     export GZ_PARTITION="endterm_${BASHPID}_$i"
     log=$(mktemp)
-    dest="evidence/run-$i.log"
-    if [[ ${2:-} == --pause ]]; then dest="evidence/pause-$i.log"; fi
-    if [[ ${2:-} == --reset ]]; then dest="evidence/reset-$i.log"; fi
+    dest="$evidence_dir/run-$i.log"
+    if [[ ${2:-} == --pause ]]; then dest="$evidence_dir/pause-$i.log"; fi
+    if [[ ${2:-} == --reset ]]; then dest="$evidence_dir/reset-$i.log"; fi
     setsid ros2 launch mobile_manipulator mission.launch.yaml gui:=false rviz:=false >"$log" 2>&1 &
     pid=$!
     trap 'stop_world; cp "$log" "$dest" 2>/dev/null || true; rm -f "$log"' EXIT
@@ -95,8 +96,8 @@ for ((i=1; i<=${1:-3}; i++)); do
     if [[ ${2:-} == --pause ]]; then
         pause_at 'Navigate to 0.880'
         pause_at 'Pickup at'
-        pause_at 'Align heading'
-        pause_at 'Navigate to 3.360'
+        pause_at 'Align for delivery'
+        pause_at 'Navigate to delivery'
         pause_at 'Release'
     fi
     for ((s=0; s<360; s++)); do

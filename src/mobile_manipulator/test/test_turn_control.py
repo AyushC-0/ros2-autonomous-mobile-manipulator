@@ -1,8 +1,8 @@
 """Verify the shortest turn and the stationary rotation limit."""
 
-from math import radians
+from math import atan2, radians
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, call
 
 import pytest
 
@@ -48,3 +48,11 @@ def test_progress_starts_a_new_turn():
     for x, angle in [(0., 0), (0., 90), (0., 180), (0.2, 180), (0.2, -90), (0.2, 0)]:
         guard.update(radians(angle), SimpleNamespace(x=x, y=0.))
     assert guard.travel == pytest.approx(radians(180))
+
+
+def test_aisle_leg_aligns_before_navigation():
+    node = Mock()
+    node.pose.return_value = (1.01, -0.02, 0.0)
+    yaw = atan2(0.35+0.02, 0.8-1.01)
+    Mission.transit(node, 0.8, 0.35, 0.05)
+    assert node.mock_calls == [call.pose(), call.align(yaw+0.05), call.navigate(0.8, 0.35, yaw)]

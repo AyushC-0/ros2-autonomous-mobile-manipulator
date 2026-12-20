@@ -2,7 +2,31 @@
 
 The test platform was WSL2 with ROS 2 Jazzy, Gazebo Sim 8.15.0 (Harmonic) and Python 3.12.3. Each mission started from a fresh indoor world. Separate Gazebo model queries measured the final poses. The robot used RGB-D measurements for the pickup target.
 
-## Gazebo clock isolation
+## Revised obstacle course — December 18, 2026
+
+The room now includes an orange aisle obstacle at (1.48, 0.90) m. Nav2 approaches the pickup station with a 0.72 m standoff and the RGB-D controller closes the final distance to 0.635 m. Delayed detections stop motion until a fresh measurement arrives. The transport route clears the obstacle via (0.8, 0.35) and (0.8, 1.62) m. The robot aligns before the aisle and return legs, then navigates to the delivery standoff at (3.24, 1.5) m.
+
+Both packages built successfully, the URDF and SDF validated and all 24 package tests passed. The tests include the map and platform clearance, stale RGB-D reacquisition and heading alignment before an aisle leg. See the [build](evidence/revised/build.txt) and [test results](evidence/revised/tests.txt).
+
+**Three consecutive autonomous trials and the five-pause trial passed.** Each trial launched a fresh world and measured the final poses independently using Gazebo.
+
+| Trial | Cube height after lift (m) | Released cube x, y, z (m) | Home distance (cm) | Home heading error (degrees) |
+|---|---:|---|---:|---:|
+| [1](evidence/revised/run-1.log) | 0.693 | 3.839, 1.523, 0.540 | 8.7 | 1.8 |
+| [2](evidence/revised/run-2.log) | 0.692 | 3.843, 1.550, 0.540 | 7.4 | 1.7 |
+| [3](evidence/revised/run-3.log) | 0.693 | 3.834, 1.522, 0.540 | 9.2 | 1.8 |
+| [Five pauses](evidence/revised/pause-1.log) | 0.693 | 3.814, 1.564, 0.540 | 7.1 | 1.7 |
+
+The [consecutive-run output](evidence/revised/consecutive-checks.txt) and [pause-check output](evidence/revised/pause-checks.txt) record the full mission sequence. The five pauses occurred during initial navigation, pickup, the delivery heading turn, delivery navigation and release. Both commands exited successfully. Repeat the checks in a new evidence directory:
+
+```bash
+EVIDENCE_DIR=evidence/retest bash verify.sh 3
+EVIDENCE_DIR=evidence/retest bash verify.sh 1 --pause
+```
+
+The new screenshots show the [Gazebo obstacle course](evidence/revised/gazebo.png), [RViz lift](evidence/revised/navigation.png) and [RViz approach](evidence/revised/approach.png) from the running revised simulation on a virtual display. The earlier [docking trial](evidence/revised/initial-run-2.log) exposed a stale camera update, and the subsequent [turn trial](evidence/revised/reacquisition-run-1.log) reached pickup but hit the rotation limit at the first aisle waypoint. These failures led to the reacquisition and sequential alignment changes verified above.
+
+## Earlier Gazebo clock isolation
 
 Two leftover indoor worlds published alternating simulation times near 3,799 s and 1,194 s. The previous supervisor interpreted those jumps as resets. The launcher now creates a private Gazebo partition by default, checks for a rewind to the first simulation second and prevents duplicate supervised launches on the same ROS domain.
 
@@ -12,7 +36,7 @@ The restarted mission on the WSL desktop reached `Complete`. It reported the cub
 
 The headless five-pause regression finished with zero resets. Gazebo measured the cube at (3.932, 1.557, 0.540) m and the robot 8.7 cm from home. The test exited successfully and its Gazebo and ROS launch processes stopped.
 
-## Restart after Gazebo Reset
+## Earlier restart after Gazebo Reset
 
 The [GUI trial](evidence/gui-reset.txt) ran Gazebo and RViz on a virtual display. Gazebo's world control service received a pause and full reset during navigation, then a second pause, reset and immediate play during pickup. Each reset started a new pair of windows. The camera produced a 320 × 240 RGB frame after restart. The third session completed and returned within 11.3 cm and 1.5° of the starting pose. The cube finished at (3.921, 1.517, 0.540) m.
 
@@ -20,7 +44,7 @@ The linked GUI log contains selected startup, reset, mission and final pose line
 
 The reset monitor watches Gazebo's simulation time and iteration count. Test coverage includes a stationary clock, a paused reset and immediate play after a reset. [All 19 tests passed](evidence/reset-tests.txt). The independent [headless reset test](evidence/restarted-mission.txt) completed after a paused reset during navigation, with the robot 7.7 cm from home. Repeat with `bash verify.sh 1 --reset`.
 
-## Delivery turn and Gazebo pause checks
+## Earlier delivery turn and Gazebo pause checks
 
 **Final headless run passed.** The [five-pause test](evidence/final-pause.txt) confirmed pause and resume during navigation, pickup, the aisle turn, transport and release. The [turn trace](evidence/final-turn.txt) shows 1.93° at the destination with zero velocity commands before release. Gazebo measured the cube at (3.903, 1.569, 0.540) m and the robot within 9.5 cm and 1.7° of home. Run `bash verify.sh 1 --pause` to repeat the mission and final pose checks.
 

@@ -55,8 +55,10 @@ class Mission(Node):
     def __init__(self):
         super().__init__('mission_controller')
         self.search = self.declare_parameter('search', [0.88, 0., 0.]).value
-        self.delivery = self.declare_parameter('delivery', [3.36, 1.5, 0.]).value
-        self.distance = self.declare_parameter('approach_distance', 0.575).value
+        self.hurdle_route = self.declare_parameter(
+            'hurdle_route', [0.8, 0.35, 0.8, 1.62]).value
+        self.delivery = self.declare_parameter('delivery', [3.24, 1.5, 0.]).value
+        self.distance = self.declare_parameter('approach_distance', 0.72).value
         self.tf = Buffer()
         self.listener = TransformListener(self.tf, self)
         self.navigation = ActionClient(self, NavigateToPose, 'navigate_to_pose')
@@ -197,6 +199,13 @@ class Mission(Node):
         self.execute(self.reverse, goal)
         self.wait(0.5)
 
+    def transit(self, x, y, heading_offset):
+        """Finish the turn before following a clear aisle leg with Nav2."""
+        current_x, current_y, _ = self.pose()
+        yaw = atan2(y-current_y, x-current_x)
+        self.align(heading_offset+yaw)
+        self.navigate(x, y, yaw)
+
     def table(self, x=None, y=None, delivery=False):
         obj = CollisionObject(id='platform')
         obj.header.frame_id = 'base_link'
@@ -238,36 +247,48 @@ class Mission(Node):
         self.execute(self.planning, goal)
         self.wait(0.3)
 
-    def locate(self):
+    def locate(self, timeout=4.0):
         self.target = None
-        for i in range(3):
-            self.wait(1.0)
-            if self.target:
+        end = self.sim_time()+timeout
+        while rclpy.ok() and self.sim_time() < end:
+            self.wait(0.1)
+            if self.target is not None and self.sim_time()-self.last_seen <= 0.8:
                 return self.target
-            self.stage('Rescanning pickup area')
         raise RuntimeError('No valid RGB-D detection')
 
     def fine_approach(self):
         """Close the last few centimetres using fresh measurements after Nav2 stops."""
-        p = self.locate()
-        if not 0.52 < p.x < 0.95 or abs(p.y) > 0.16:
-            raise RuntimeError('Unexpected target outside docking area')
-        end = self.sim_time()+18
+        end = self.sim_time()+25
+        settled = False
         try:
-            while abs(p.x-0.635) > 0.022 or abs(p.y) > 0.022:
-                if self.last_seen is None or self.sim_time() > end or self.sim_time()-self.last_seen > 0.8:
-                    raise RuntimeError('Visual alignment timeout')
+            p = self.locate()
+            while self.sim_time() < end:
+                if self.sim_time()-self.last_seen > 0.8:
+                    self.stop.publish(Twist())
+                    self.stage('Reacquiring RGB-D target')
+                    p = self.locate(timeout=min(4.0, end-self.sim_time()))
+                if not 0.52 < p.x < 0.95 or abs(p.y) > 0.16:
+                    raise RuntimeError(
+                        f'Unexpected target outside docking area: {p.x:.3f}, {p.y:.3f}')
+                if abs(p.x-0.635) <= 0.022 and abs(p.y) <= 0.022:
+                    self.stop.publish(Twist())
+                    if settled:
+                        return p
+                    self.wait(0.5)
+                    p = self.locate(timeout=min(4.0, end-self.sim_time()))
+                    settled = True
+                    continue
+                settled = False
                 cmd = Twist()
                 cmd.angular.z = max(-0.18, min(0.18, 1.8*atan2(p.y, p.x)))
                 cmd.linear.x = max(-0.05, min(0.075, 0.8*(p.x-0.635)))
                 self.stop.publish(cmd)
                 self.wait(0.08)
-                if self.target is not None:
-                    p = self.target
+                p = self.target
+            raise RuntimeError('Visual alignment timeout')
         finally:
             self.stop.publish(Twist())
             self.wait(0.5)
-        return self.locate()
 
     def run(self):
         self.stage('Initialize')
@@ -310,6 +331,7 @@ class Mission(Node):
         start_heading = self.heading
         if start_heading is None:
             raise RuntimeError('Missing IMU')
+        heading_offset = start_heading-home[2]
         self.move(arm_angles(0.43, 0., 0.88))
         self.navigate(*self.search)
         self.stage('Detect and approach')
@@ -338,17 +360,19 @@ class Mission(Node):
         self.table()
         self.stage('Transport')
         self.leave_platform()
-        # Finish the northbound leg before turning east. Do not ask the local
-        # planner to turn through 90 degrees while chasing the aisle waypoint.
-        x, y, _ = self.pose()
-        self.navigate(1.1, 1.5, atan2(1.5-y, 1.1-x))
-        self.align(start_heading+self.delivery[2])
+        # Stay west of the hurdle, then turn east after clearing its north edge.
+        sx, sy, nx, ny = self.hurdle_route
+        self.transit(sx, sy, heading_offset)
+        self.transit(nx, ny, heading_offset)
+        self.stage('Align for delivery')
+        self.align(heading_offset+self.delivery[2])
+        self.stage('Navigate to delivery')
         self.navigate(*self.delivery)
-        self.align(start_heading+self.delivery[2])
+        self.align(heading_offset+self.delivery[2])
         if cube_position()[2] < 0.62:
             raise RuntimeError('Object lost during transport')
         self.stage('Release')
-        self.table(0.64, 0., True)
+        self.table(4.0-self.delivery[0], 1.5-self.delivery[1], True)
         self.move(arm_angles(0.64, 0., 0.70))
         self.move(arm_angles(0.64, 0., 0.566))
         self.move([0., 0.])
@@ -361,8 +385,8 @@ class Mission(Node):
             raise RuntimeError('Object outside delivery area')
         self.stage('Return home')
         self.leave_platform()
-        self.navigate(0.35, 1.5, -2.0)
-        self.navigate(*home)
+        self.transit(0.35, 1.5, heading_offset)
+        self.transit(home[0], home[1], heading_offset)
         self.align(start_heading)
         x, y, _ = self.pose()
         self.stage(f'Home verification {x:.3f}, {y:.3f}, IMU yaw {self.heading:.3f}')

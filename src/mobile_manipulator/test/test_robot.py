@@ -2,6 +2,8 @@
 
 from math import cos, sin
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
 import xml.etree.ElementTree as ET
 
 from geometry_msgs.msg import Transform
@@ -9,7 +11,7 @@ import numpy as np
 import pytest
 import yaml
 
-from mobile_manipulator.mission_controller import arm_angles
+from mobile_manipulator.mission_controller import Mission, arm_angles
 from mobile_manipulator.object_detector import block_center
 
 
@@ -28,6 +30,36 @@ def test_reach(x, y, z):
 def test_unreachable():
     with pytest.raises(RuntimeError):
         arm_angles(1., 0., 0.54)
+
+
+def test_docking_stops_and_reacquires_after_stale_detection():
+    node = Mock()
+    clock = 0.0
+    initial = SimpleNamespace(x=0.79, y=0.0)
+    aligned = SimpleNamespace(x=0.635, y=0.0)
+    node.sim_time.side_effect = lambda: clock
+
+    def wait(seconds):
+        nonlocal clock
+        clock += seconds
+
+    def locate(**kwargs):
+        if node.locate.call_count == 1:
+            node.target = initial
+        else:
+            command = node.stop.publish.call_args.args[0]
+            assert command.linear.x == command.angular.z == 0.0
+            node.target = aligned
+        node.last_seen = clock
+        return node.target
+
+    node.wait.side_effect = wait
+    node.locate.side_effect = locate
+    assert Mission.fine_approach(node) is aligned
+    node.stage.assert_called_once_with('Reacquiring RGB-D target')
+    assert node.locate.call_count == 3
+    assert any(call.args[0].linear.x > 0 for call in node.stop.publish.call_args_list)
+    assert node.stop.publish.call_args.args[0].linear.x == 0.0
 
 
 def test_red_cube():
@@ -54,3 +86,64 @@ def test_world():
     nav = yaml.safe_load((root / 'config/nav2_params.yaml').read_text())
     for node, field in [('amcl', 'base_frame_id'), ('slam_toolbox', 'base_frame')]:
         assert nav[node]['ros__parameters'][field] == 'base_link'
+
+
+def test_map_matches_world_obstacles():
+    root = Path(__file__).resolve().parents[1]
+    world = ET.parse(root / 'worlds/indoor.sdf')
+    meta = yaml.safe_load((root / 'maps/indoor.yaml').read_text())
+    mission = yaml.safe_load((root / 'config/mission.yaml').read_text())[
+        'mission_controller']['ros__parameters']
+    nav = yaml.safe_load((root / 'config/nav2_params.yaml').read_text())
+    ox, oy, _ = meta['origin']
+    res = meta['resolution']
+    tokens = []
+    for line in (root / 'maps' / meta['image']).read_text().splitlines():
+        tokens.extend(line.split('#', 1)[0].split())
+    assert tokens[0] == 'P2'
+    w, h = int(tokens[1]), int(tokens[2])
+    pixels = list(map(int, tokens[4:]))
+
+    def cell(x, y):
+        c = int((x - ox) / res)
+        r = h - 1 - int((y - oy) / res)
+        return pixels[r * w + c]
+
+    for name in ('cabinet', 'aisle_obstacle', 'pickup', 'delivery'):
+        model = world.find(f".//model[@name='{name}']")
+        assert model is not None, f'Missing model {name}'
+        cx, cy = map(float, model.findtext('pose').split()[:2])
+        assert cell(cx, cy) == 0, f'{name} center ({cx}, {cy}) not occupied in map'
+
+    route = mission['hurdle_route']
+    waypoints = [(0.0, 0.0), mission['search'][:2], route[:2], route[2:],
+                 mission['delivery'][:2], (0.35, 1.5)]
+    for wx, wy in waypoints:
+        assert cell(wx, wy) == 254, f'Waypoint ({wx}, {wy}) is not free in map'
+
+    obstacle = world.find(".//model[@name='aisle_obstacle']")
+    cx, cy = map(float, obstacle.findtext('pose').split()[:2])
+    sx, sy = map(float, obstacle.find('.//collision/geometry/box/size').text.split()[:2])
+    inflation = nav['global_costmap']['global_costmap']['ros__parameters'][
+        'inflation_layer']['inflation_radius']
+    assert cx-sx/2-route[0] > inflation
+    assert route[3]-(cy+sy/2) > inflation
+
+    pickup = world.find(".//model[@name='pickup']")
+    half_width = float(pickup.findtext('.//collision/geometry/box/size').split()[0])/2
+    goal_tolerance = nav['controller_server']['ros__parameters'][
+        'general_goal_checker']['xy_goal_tolerance']
+    standoff = mission['approach_distance']
+    # Nav2 can stop anywhere within its goal tolerance. Keep the standoff
+    # outside the inflated platform and within the camera docking range.
+    assert standoff-goal_tolerance-half_width > inflation
+    assert 0.52 < standoff-goal_tolerance and standoff+goal_tolerance < 0.95
+
+    delivery = world.find(".//model[@name='delivery']")
+    cx, cy = map(float, delivery.findtext('pose').split()[:2])
+    sx, sy = map(float, delivery.find('.//collision/geometry/box/size').text.split()[:2])
+    dx = max(abs(mission['delivery'][0]-cx)-sx/2, 0)
+    dy = max(abs(mission['delivery'][1]-cy)-sy/2, 0)
+    assert (dx**2+dy**2)**0.5 > inflation
+    assert abs(mission['delivery'][0]+0.64-cx)+0.04 <= sx/2
+    assert abs(mission['delivery'][1]-cy)+0.04 <= sy/2

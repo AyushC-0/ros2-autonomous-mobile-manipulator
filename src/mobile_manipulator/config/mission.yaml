@@ -2,5 +2,6 @@ mission_controller:
   ros__parameters:
     use_sim_time: true
     search: [0.88, 0.0, 0.0]
-    delivery: [3.36, 1.5, 0.0]
-    approach_distance: 0.575
+    hurdle_route: [0.8, 0.35, 0.8, 1.62]
+    delivery: [3.24, 1.5, 0.0]
+    approach_distance: 0.72

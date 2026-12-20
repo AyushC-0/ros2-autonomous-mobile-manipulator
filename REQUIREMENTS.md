@@ -4,13 +4,13 @@ The December 2026 examination assigns 40 marks to the CO4 project. The single sp
 
 | ID | Requirement | Implementation |
 |---|---|---|
-| R01 | Navigate autonomously indoors | [mission_controller.py L158-172](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L158-L172), [nav2_params.yaml L65-130](src/mobile_manipulator/config/nav2_params.yaml#L65-L130), [indoor.sdf L14-101](src/mobile_manipulator/worlds/indoor.sdf#L14-L101) |
+| R01 | Navigate autonomously indoors | [mission_controller.py L160-175](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L160-L175), [nav2_params.yaml L65-130](src/mobile_manipulator/config/nav2_params.yaml#L65-L130), [indoor.sdf L14-112](src/mobile_manipulator/worlds/indoor.sdf#L14-L112) |
 | R02 | Detect the object with RGB-D | [object_detector.py L17-39](src/mobile_manipulator/mobile_manipulator/object_detector.py#L17-L39), [object_detector.py L62-80](src/mobile_manipulator/mobile_manipulator/object_detector.py#L62-L80) |
-| R03 | Approach the measured target | [mission_controller.py L233-252](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L233-L252), [mission_controller.py L291-301](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L291-L301) |
-| R04 | Pick up with the gripper | [mission_controller.py L302-318](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L302-L318), [indoor.sdf L113-124](src/mobile_manipulator/worlds/indoor.sdf#L113-L124) |
-| R05 | Carry to a designated location | [mission_controller.py L319-331](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L319-L331), [mission.yaml L4-6](src/mobile_manipulator/config/mission.yaml#L4-L6) |
-| R06 | Release and confirm placement | [mission_controller.py L332-343](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L332-L343), [indoor.sdf L91-101](src/mobile_manipulator/worlds/indoor.sdf#L91-L101) |
-| R07 | Return to the initial pose | [mission_controller.py L73-99](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L73-L99), [mission_controller.py L344-353](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L344-L353) |
+| R03 | Approach the measured target | [mission_controller.py L233-274](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L233-L274), [mission_controller.py L319-327](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L319-L327) |
+| R04 | Pick up with the gripper | [mission_controller.py L326-341](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L326-L341), [indoor.sdf L124-135](src/mobile_manipulator/worlds/indoor.sdf#L124-L135) |
+| R05 | Carry to a designated location | [mission_controller.py L342-356](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L342-L356), [mission.yaml L4-7](src/mobile_manipulator/config/mission.yaml#L4-L7) |
+| R06 | Release and confirm placement | [mission_controller.py L357-368](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L357-L368), [indoor.sdf L102-112](src/mobile_manipulator/worlds/indoor.sdf#L102-L112) |
+| R07 | Return to the initial pose | [mission_controller.py L75-101](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L75-L101), [mission_controller.py L369-378](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L369-L378) |
 | R08 | Differential drive | [gazebo.xacro L4-19](src/mobile_manipulator/description/gazebo.xacro#L4-L19) |
 | R09 | Four driven wheels | [mobile_manipulator.urdf.xacro L41-65](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L41-L65), [gazebo.xacro L5-8](src/mobile_manipulator/description/gazebo.xacro#L5-L8) |
 | R10 | Arm with four revolute joints | [mobile_manipulator.urdf.xacro L70-87](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L70-L87) |
@@ -25,7 +25,7 @@ The December 2026 examination assigns 40 marks to the CO4 project. The single sp
 | R19 | Gazebo Harmonic | [bringup.launch.yaml L19-40](src/mobile_manipulator/launch/bringup.launch.yaml#L19-L40), [indoor.sdf L1-13](src/mobile_manipulator/worlds/indoor.sdf#L1-L13) |
 | R20 | ROS 2 Jazzy | [build.sh L1-4](build.sh#L1-L4), [package.xml L7-48](src/mobile_manipulator/package.xml#L7-L48) |
 | R21 | URDF/Xacro description | [mobile_manipulator.urdf.xacro L1-39](src/mobile_manipulator/description/mobile_manipulator.urdf.xacro#L1-L39), [ros2_control.xacro L1-23](src/mobile_manipulator/description/ros2_control.xacro#L1-L23) |
-| R22 | MoveIt 2 planning and execution | [move_group.launch.py L7-21](src/mobile_manipulator_moveit_config/launch/move_group.launch.py#L7-L21), [mission_controller.py L203-222](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L203-L222) |
+| R22 | MoveIt 2 planning and execution | [move_group.launch.py L7-21](src/mobile_manipulator_moveit_config/launch/move_group.launch.py#L7-L21), [mission_controller.py L212-231](src/mobile_manipulator/mobile_manipulator/mission_controller.py#L212-L231) |
 | R23 | Nav2 navigation | [navigation.launch.yaml L1-16](src/mobile_manipulator/launch/navigation.launch.yaml#L1-L16), [nav2_params.yaml L1-40](src/mobile_manipulator/config/nav2_params.yaml#L1-L40), [nav2_params.yaml L90-99](src/mobile_manipulator/config/nav2_params.yaml#L90-L99), [nav2_params.yaml L230](src/mobile_manipulator/config/nav2_params.yaml#L230) |
 | Extra | Additional SLAM mapping mode | [nav2_params.yaml L367-410](src/mobile_manipulator/config/nav2_params.yaml#L367-L410), [navigation.launch.yaml L4-15](src/mobile_manipulator/launch/navigation.launch.yaml#L4-L15) |
 
