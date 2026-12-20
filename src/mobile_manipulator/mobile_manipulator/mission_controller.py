@@ -41,8 +41,14 @@ def cube_position():
     """Read independent simulation evidence only after a manipulation action."""
     result = subprocess.run(['gz', 'model', '-m', 'cube', '-p'], capture_output=True,
                             text=True, timeout=15, check=True)
-    line = result.stdout.split('RPY (rad) ]:')[1].strip().splitlines()[0]
-    return tuple(map(float, line.strip('[]').split()))
+    parts = result.stdout.split('RPY (rad) ]:', 1)
+    if len(parts) < 2 or not parts[1].strip():
+        raise RuntimeError('Unexpected gz model output for cube pose')
+    line = parts[1].strip().splitlines()[0]
+    coords = tuple(map(float, line.strip('[]').split()))
+    if len(coords) != 3:
+        raise RuntimeError(f'Unexpected cube coordinate count: {coords}')
+    return coords
 
 
 class Mission(Node):
@@ -62,7 +68,9 @@ class Mission(Node):
         self.turn = self.create_publisher(Twist, '/cmd_vel_nav', 1)
         self.create_subscription(PoseStamped, '/detected_object_pose', self.detect, 5)
         self.target = None
+        self.last_seen = None
         self.heading = None
+        self.imu_time = None
         self.create_subscription(Imu, '/imu', self.imu, qos_profile_sensor_data)
 
     def imu(self, msg):
@@ -72,6 +80,8 @@ class Mission(Node):
 
     def align(self, target):
         """Face the target by the shortest arc after Nav2 has released the base."""
+        if self.heading is None or self.imu_time is None:
+            raise RuntimeError('Missing IMU')
         end = self.sim_time()+15
         guard = TurnGuard(self.heading)
         tolerance = 0.035
@@ -112,7 +122,11 @@ class Mission(Node):
     def wait(self, seconds):
         end = self.sim_time()+seconds
         while rclpy.ok() and self.sim_time() < end:
+            t0 = time.monotonic()
             rclpy.spin_once(self, timeout_sec=0.05)
+            # Avoid 100% CPU busy-spin when /clock is paused and callbacks wake spin_once immediately.
+            if time.monotonic() - t0 < 0.005:
+                time.sleep(0.005)
 
     def pose(self):
         end = self.sim_time()+120
@@ -128,6 +142,7 @@ class Mission(Node):
     def result(self, future, timeout, guard=None):
         end = self.sim_time()+timeout
         while rclpy.ok() and not future.done() and self.sim_time() < end:
+            t0 = time.monotonic()
             rclpy.spin_until_future_complete(self, future, timeout_sec=0.25)
             if guard is not None and not future.done():
                 try:
@@ -135,6 +150,8 @@ class Mission(Node):
                     guard.update(self.heading, pos.transform.translation)
                 except TransformException:
                     guard.update(self.heading)
+            if not future.done() and time.monotonic() - t0 < 0.005:
+                time.sleep(0.005)
         if not future.done():
             raise RuntimeError('Request timed out')
         return future.result()
@@ -238,14 +255,15 @@ class Mission(Node):
         end = self.sim_time()+18
         try:
             while abs(p.x-0.635) > 0.022 or abs(p.y) > 0.022:
-                if self.sim_time() > end or self.sim_time()-self.last_seen > 0.8:
+                if self.last_seen is None or self.sim_time() > end or self.sim_time()-self.last_seen > 0.8:
                     raise RuntimeError('Visual alignment timeout')
                 cmd = Twist()
                 cmd.angular.z = max(-0.18, min(0.18, 1.8*atan2(p.y, p.x)))
                 cmd.linear.x = max(-0.05, min(0.075, 0.8*(p.x-0.635)))
                 self.stop.publish(cmd)
                 self.wait(0.08)
-                p = self.target
+                if self.target is not None:
+                    p = self.target
         finally:
             self.stop.publish(Twist())
             self.wait(0.5)

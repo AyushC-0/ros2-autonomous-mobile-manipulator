@@ -1,12 +1,16 @@
 """Restart one complete ROS session when Gazebo resets the indoor world."""
 
 import errno
+import hashlib
 import os
+import re
 import signal
 import socket
 import subprocess
 import sys
 import threading
+
+_LAUNCH_ARG_RE = re.compile(r'^[A-Za-z0-9_]+:=[A-Za-z0-9_./:-]+$')
 
 
 class WorldReset:
@@ -46,12 +50,27 @@ def stop_session(process):
     raise RuntimeError('Previous simulation did not stop')
 
 
+def _lock_name(domain):
+    raw = f'mobile_manipulator_{os.getuid()}_{domain}'
+    if len(raw) > 100:
+        digest = hashlib.sha256(raw.encode('utf-8')).hexdigest()[:16]
+        raw = f'mobile_manipulator_{os.getuid()}_{digest}'
+    return '\0' + raw
+
+
+def _validated_launch_args(argv):
+    for arg in argv:
+        if not _LAUNCH_ARG_RE.match(arg):
+            raise ValueError(f'Invalid launch argument: {arg!r}')
+    return argv
+
+
 def main():
     domain = os.environ.get('ROS_DOMAIN_ID') or '0'
     # Linux releases this abstract socket when the launcher exits, even on a crash.
     with socket.socket(socket.AF_UNIX) as lock:
         try:
-            lock.bind(f'\0mobile_manipulator_{os.getuid()}_{domain}')
+            lock.bind(_lock_name(domain))
         except OSError as exc:
             if exc.errno != errno.EADDRINUSE:
                 raise
@@ -73,14 +92,18 @@ def run_session():
     stopping = threading.Event()
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, lambda *_: stopping.set())
-    command = ['ros2', 'launch', '-n', 'mobile_manipulator', 'session.launch.yaml', *sys.argv[1:]]
+    command = [
+        'ros2', 'launch', '-n', 'mobile_manipulator', 'session.launch.yaml',
+        *_validated_launch_args(sys.argv[1:]),
+    ]
     topic = '/world/indoor/stats'
     transport = Node()
     while not stopping.is_set():
         world = WorldReset()
+        session = None
         transport.subscribe(WorldStatistics, topic, world.update)
-        session = subprocess.Popen(command, start_new_session=True)
         try:
+            session = subprocess.Popen(command, start_new_session=True)
             while not stopping.is_set() and not world.reset.wait(0.1):
                 if session.poll() is not None:
                     return session.returncode
@@ -90,7 +113,8 @@ def run_session():
                 print('Gazebo reset detected. Restarting the world and mission.')
                 # Let Gazebo finish removing the previous robot and its plugins.
                 stopping.wait(1.0)
-            stop_session(session)
+            if session is not None:
+                stop_session(session)
         if stopping.wait(1.0):
             break
 

@@ -13,7 +13,7 @@ setup(
         ('share/' + package_name, ['package.xml']),
     ] + [
         (os.path.join('share', package_name, folder), glob(folder + '/*.*'))
-        for folder in ['description', 'launch', 'rviz', 'config', 'maps', 'worlds']
+        for folder in ['description', 'launch', 'rviz', 'config', 'maps', 'worlds', 'meshes']
     ],
     extras_require={"test": ["pytest"]},
     install_requires=['setuptools'],

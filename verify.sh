@@ -86,7 +86,7 @@ for ((i=1; i<=${1:-3}; i++)); do
     if [[ ${2:-} == --reset ]]; then dest="evidence/reset-$i.log"; fi
     setsid ros2 launch mobile_manipulator mission.launch.yaml gui:=false rviz:=false >"$log" 2>&1 &
     pid=$!
-    trap 'stop_world; cp "$log" "$dest"' EXIT
+    trap 'stop_world; cp "$log" "$dest" 2>/dev/null || true; rm -f "$log"' EXIT
     first=1
     if [[ ${2:-} == --reset ]]; then
         reset_world
@@ -107,6 +107,7 @@ for ((i=1; i<=${1:-3}; i++)); do
     grep 'mission_controller.*INFO' "$log" || true
     tail -n +"$first" "$log" | grep 'mission_controller\]: Complete' >/dev/null
     cp "$log" "$dest"
+    rm -f "$log"
     trap stop_world EXIT
     gz model -m mobile_manipulator -p >>"$dest" 2>&1
     gz model -m cube -p >>"$dest" 2>&1

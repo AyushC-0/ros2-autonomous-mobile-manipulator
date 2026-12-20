@@ -5,26 +5,28 @@
   <xacro:property name="chassis_length" value="0.6"/>
   <xacro:property name="chassis_width" value="0.4"/>
   <xacro:property name="wheel_radius" value="0.1"/>
+  <xacro:property name="mesh_dir" value="file://$(find mobile_manipulator)/meshes"/>
 
-  <xacro:macro name="box" params="name x y z mass color offset:='0 0 0'">
-    <link name="${name}">
-      <visual>
-        <origin xyz="${offset}"/>
-        <geometry><box size="${x} ${y} ${z}"/></geometry>
-        <material name="${name}_paint"><color rgba="${color} 1"/></material>
-      </visual>
-      <collision>
-        <origin xyz="${offset}"/>
-        <geometry><box size="${x} ${y} ${z}"/></geometry>
-      </collision>
-      <inertial>
-        <origin xyz="${offset}"/>
-        <mass value="${mass}"/>
-        <inertia ixx="${mass*(y*y+z*z)/12}" iyy="${mass*(x*x+z*z)/12}"
-                 izz="${mass*(x*x+y*y)/12}" ixy="0" ixz="0" iyz="0"/>
-      </inertial>
-    </link>
+  <!--Mesh visual: one coloured <visual> using an STL built at exact link scale.-->
+  <xacro:macro name="mvis" params="mesh color mat origin:='0 0 0'">
+    <visual>
+      <origin xyz="${origin}"/>
+      <geometry><mesh filename="${mesh_dir}/${mesh}.stl"/></geometry>
+      <material name="${mat}"><color rgba="${color} 1"/></material>
+    </visual>
   </xacro:macro>
+
+  <!--Collision + inertia fragment, identical to the original primitive box.-->
+  <xacro:macro name="boxci" params="x y z mass offset:='0 0 0'">
+    <collision><origin xyz="${offset}"/><geometry><box size="${x} ${y} ${z}"/></geometry></collision>
+    <inertial>
+      <origin xyz="${offset}"/>
+      <mass value="${mass}"/>
+      <inertia ixx="${mass*(y*y+z*z)/12}" iyy="${mass*(x*x+z*z)/12}"
+               izz="${mass*(x*x+y*y)/12}" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </xacro:macro>
+
   <xacro:macro name="mount" params="parent child xyz rpy:='0 0 0'">
     <joint name="${child}_joint" type="fixed">
       <parent link="${parent}"/>
@@ -36,7 +38,12 @@
   <!--Chassis Joint-->
   <link name="base_link"/>
   <xacro:mount parent="base_link" child="chassis" xyz="0 0 0.155"/>
-  <xacro:box name="chassis" x="${chassis_length}" y="${chassis_width}" z="0.15" mass="24" color="0.05 0.29 0.48"/>
+  <link name="chassis">
+    <xacro:mvis mesh="chassis" color="0.95 0.66 0.05" mat="chassis_paint"/>
+    <xacro:mvis mesh="bumper" color="0.07 0.07 0.08" mat="bumper_front" origin="0.30 0 -0.01"/>
+    <xacro:mvis mesh="bumper" color="0.07 0.07 0.08" mat="bumper_rear" origin="-0.30 0 -0.01"/>
+    <xacro:boxci x="${chassis_length}" y="${chassis_width}" z="0.15" mass="24"/>
+  </link>
 
   <!--Drive Wheels-->
   <xacro:macro name="wheel" params="name x y">
@@ -47,10 +54,8 @@
       <axis xyz="0 0 -1"/>
     </joint>
     <link name="${name}_wheel">
-      <visual>
-        <geometry><cylinder radius="${wheel_radius}" length="0.055"/></geometry>
-        <material name="rubber"><color rgba="0.08 0.09 0.12 1"/></material>
-      </visual>
+      <xacro:mvis mesh="wheel_tire" color="0.09 0.09 0.10" mat="${name}_tire"/>
+      <xacro:mvis mesh="wheel_hub" color="0.62 0.64 0.67" mat="${name}_hub"/>
       <collision><geometry><cylinder radius="${wheel_radius}" length="0.055"/></geometry></collision>
       <inertial>
         <mass value="1"/>
@@ -66,7 +71,10 @@
 
   <!--Arm Pedestal-->
   <xacro:mount parent="chassis" child="pedestal" xyz="0 0 0.195"/>
-  <xacro:box name="pedestal" x="0.11" y="0.11" z="0.24" mass="2" color="0.24 0.32 0.4"/>
+  <link name="pedestal">
+    <xacro:mvis mesh="pedestal" color="0.28 0.30 0.33" mat="pedestal_paint"/>
+    <xacro:boxci x="0.11" y="0.11" z="0.24" mass="2"/>
+  </link>
   <xacro:macro name="pivot" params="name parent child xyz axis:='0 1 0'">
     <joint name="${name}_joint" type="revolute">
       <parent link="${parent}"/>
@@ -78,13 +86,27 @@
     </joint>
   </xacro:macro>
   <xacro:pivot name="base_rotation" parent="pedestal" child="arm_base_link" xyz="0 0 0.12" axis="0 0 1"/>
-  <xacro:box name="arm_base_link" x="0.09" y="0.09" z="0.08" offset="0 0 0.04" mass="0.6" color="0.1 0.15 0.2"/>
+  <link name="arm_base_link">
+    <xacro:mvis mesh="arm_base" color="0.85 0.85 0.87" mat="arm_base_paint" origin="0 0 0.04"/>
+    <xacro:boxci x="0.09" y="0.09" z="0.08" mass="0.6" offset="0 0 0.04"/>
+  </link>
   <xacro:pivot name="shoulder" parent="arm_base_link" child="shoulder_link" xyz="0 0 0.08"/>
-  <xacro:box name="shoulder_link" x="0.32" y="0.055" z="0.055" offset="0.16 0 0" mass="0.8" color="1 0.56 0.1"/>
+  <link name="shoulder_link">
+    <xacro:mvis mesh="shoulder_beam" color="0.92 0.92 0.94" mat="shoulder_beam_paint" origin="0.16 0 0"/>
+    <xacro:mvis mesh="shoulder_boss" color="0.10 0.10 0.11" mat="shoulder_boss_paint" origin="0.16 0 0"/>
+    <xacro:boxci x="0.32" y="0.055" z="0.055" mass="0.8" offset="0.16 0 0"/>
+  </link>
   <xacro:pivot name="elbow" parent="shoulder_link" child="elbow_link" xyz="0.32 0 0"/>
-  <xacro:box name="elbow_link" x="0.30" y="0.05" z="0.05" offset="0.15 0 0" mass="0.6" color="1 0.68 0.15"/>
+  <link name="elbow_link">
+    <xacro:mvis mesh="elbow_beam" color="0.92 0.92 0.94" mat="elbow_beam_paint" origin="0.15 0 0"/>
+    <xacro:mvis mesh="elbow_boss" color="0.10 0.10 0.11" mat="elbow_boss_paint" origin="0.15 0 0"/>
+    <xacro:boxci x="0.30" y="0.05" z="0.05" mass="0.6" offset="0.15 0 0"/>
+  </link>
   <xacro:pivot name="wrist" parent="elbow_link" child="wrist_link" xyz="0.30 0 0"/>
-  <xacro:box name="wrist_link" x="0.04" y="0.2" z="0.045" offset="0.02 0 0" mass="0.32" color="0.08 0.2 0.28"/>
+  <link name="wrist_link">
+    <xacro:mvis mesh="wrist" color="0.30 0.32 0.35" mat="wrist_paint" origin="0.02 0 0"/>
+    <xacro:boxci x="0.04" y="0.2" z="0.045" mass="0.32" offset="0.02 0 0"/>
+  </link>
 
   <!--Parallel Gripper-->
   <xacro:macro name="finger" params="side sign">
@@ -95,9 +117,15 @@
       <axis xyz="0 ${-sign} 0"/>
       <limit lower="0" upper="0.065" velocity="0.08" effort="35"/>
     </joint>
-    <xacro:box name="${side}_finger" x="0.16" y="0.016" z="0.095" offset="0.08 0 0" mass="0.12" color="0.2 0.25 0.3"/>
+    <link name="${side}_finger">
+      <xacro:mvis mesh="finger" color="0.55 0.57 0.60" mat="${side}_finger_paint" origin="0.08 0 0"/>
+      <xacro:boxci x="0.16" y="0.016" z="0.095" mass="0.12" offset="0.08 0 0"/>
+    </link>
     <xacro:mount parent="${side}_finger" child="${side}_lip" xyz="0.08 ${sign*(-0.009)} -0.053"/>
-    <xacro:box name="${side}_lip" x="0.14" y="0.034" z="0.011" mass="0.03" color="0.05 0.05 0.05"/>
+    <link name="${side}_lip">
+      <xacro:mvis mesh="lip" color="0.06 0.06 0.07" mat="${side}_lip_paint"/>
+      <xacro:boxci x="0.14" y="0.034" z="0.011" mass="0.03"/>
+    </link>
     <gazebo reference="${side}_finger"><mu1>1.5</mu1><mu2>1.5</mu2></gazebo>
   </xacro:macro>
   <xacro:finger side="left" sign="1"/>
@@ -105,13 +133,28 @@
 
   <!--Sensor Mounts-->
   <xacro:mount parent="chassis" child="lidar_link" xyz="0.245 0 0.11"/>
-  <xacro:box name="lidar_link" x="0.075" y="0.075" z="0.07" mass="0.15" color="0.1 0.15 0.2"/>
+  <link name="lidar_link">
+    <xacro:mvis mesh="lidar" color="0.13 0.13 0.15" mat="lidar_paint"/>
+    <xacro:boxci x="0.075" y="0.075" z="0.07" mass="0.15"/>
+  </link>
   <xacro:mount parent="chassis" child="imu_link" xyz="0 0 0.05"/>
-  <xacro:box name="imu_link" x="0.02" y="0.02" z="0.01" mass="0.01" color="0 0 0"/>
+  <link name="imu_link">
+    <visual>
+      <geometry><box size="0.02 0.02 0.01"/></geometry>
+      <material name="imu_paint"><color rgba="0 0 0 1"/></material>
+    </visual>
+    <xacro:boxci x="0.02" y="0.02" z="0.01" mass="0.01"/>
+  </link>
   <xacro:mount parent="chassis" child="camera_mount" xyz="0.21 -0.18 0.325"/>
-  <xacro:box name="camera_mount" x="0.025" y="0.025" z="0.5" mass="0.2" color="0.18 0.32 0.4"/>
+  <link name="camera_mount">
+    <xacro:mvis mesh="camera_mount" color="0.25 0.27 0.30" mat="camera_mount_paint"/>
+    <xacro:boxci x="0.025" y="0.025" z="0.5" mass="0.2"/>
+  </link>
   <xacro:mount parent="camera_mount" child="camera_link" xyz="0 0 0.26" rpy="0 0.32 0.28"/>
-  <xacro:box name="camera_link" x="0.04" y="0.085" z="0.04" mass="0.1" color="0.05 0.08 0.12"/>
+  <link name="camera_link">
+    <xacro:mvis mesh="camera" color="0.08 0.08 0.09" mat="camera_paint"/>
+    <xacro:boxci x="0.04" y="0.085" z="0.04" mass="0.1"/>
+  </link>
   <link name="camera_optical_frame"/>
   <xacro:mount parent="camera_link" child="camera_optical_frame" xyz="0.025 0 0" rpy="-1.570796 0 -1.570796"/>
 </robot>

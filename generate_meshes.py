@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Generate exact-fit STL meshes for the mobile_manipulator robot.
+
+Every mesh is built in metres, centred on its link origin, so it drops into the
+existing URDF <visual> slots without changing collision or inertia geometry.
+"""
+import os
+import numpy as np
+import trimesh
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                   "src", "mobile_manipulator", "meshes")
+os.makedirs(OUT, exist_ok=True)
+
+REPORT = []
+
+
+def log(name, m, note=""):
+    REPORT.append((name, len(m.faces), bool(m.is_watertight),
+                   np.round(m.bounds, 4).tolist(), note))
+
+
+def save(name, m):
+    m.export(os.path.join(OUT, name))
+    log(name, m)
+
+
+def rbox(L, W, H, r=0.01, subdiv=2):
+    """Rounded (filleted) box, full extents L x W x H, centred at origin."""
+    a, b, c = L / 2 - r, W / 2 - r, H / 2 - r
+    a, b, c = max(a, 1e-4), max(b, 1e-4), max(c, 1e-4)
+    pts = []
+    base = trimesh.creation.icosphere(subdivisions=subdiv, radius=r)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            for sz in (-1, 1):
+                v = base.vertices.copy()
+                v += np.array([sx * a, sy * b, sz * c])
+                pts.append(v)
+    pts = np.vstack(pts)
+    return trimesh.PointCloud(pts).convex_hull
+
+
+def cyl(radius, height, sections=40, axis="Z", center=True):
+    m = trimesh.creation.cylinder(radius=radius, height=height, sections=sections)
+    if axis == "Y":
+        m.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0]))
+    elif axis == "X":
+        m.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [0, 1, 0]))
+    if not center:
+        m.apply_translation([0, 0, height / 2])
+    return m
+
+
+def box(L, W, H):
+    return trimesh.creation.box(extents=[L, W, H])
+
+
+def union(meshes):
+    return trimesh.boolean.union(meshes, engine="manifold")
+
+
+def difference(meshes):
+    return trimesh.boolean.difference(meshes, engine="manifold")
+
+
+# ----------------------------------------------------------------------------
+# Chassis: safety-yellow rounded body with a recessed top tray and side grooves
+# ----------------------------------------------------------------------------
+def chassis():
+    body = rbox(0.60, 0.40, 0.15, r=0.014)
+    cuts = [box(0.50, 0.30, 0.03)]
+    cuts[0].apply_translation([0, 0, 0.072])          # top tray recess
+    for sy in (-1, 1):                                 # side accent grooves
+        g = box(0.46, 0.02, 0.012)
+        g.apply_translation([0, sy * 0.20, 0.0])
+        cuts.append(g)
+    m = difference([body] + cuts)
+    save("chassis.stl", m)
+
+
+def bumper():
+    m = rbox(0.05, 0.44, 0.07, r=0.012)
+    save("bumper.stl", m)
+
+
+# ----------------------------------------------------------------------------
+# Wheels: dark tire ring with circumferential tread grooves + metallic hub
+# ----------------------------------------------------------------------------
+def wheel_tire():
+    tire = cyl(0.10, 0.055, sections=48)
+    cuts = [cyl(0.072, 0.075, sections=40)]            # hollow for the hub
+    for z in (-0.016, 0.0, 0.016):                     # tread grooves
+        ring = difference([cyl(0.101, 0.006, sections=48),
+                           cyl(0.093, 0.02, sections=48)])
+        ring.apply_translation([0, 0, z])
+        cuts.append(ring)
+    m = difference([tire] + cuts)
+    save("wheel_tire.stl", m)
+
+
+def wheel_hub():
+    hub = cyl(0.072, 0.05, sections=40)
+    cap = cyl(0.022, 0.058, sections=24)
+    parts = [hub, cap]
+    for i in range(6):                                 # bolt bosses
+        ang = i * np.pi / 3
+        b = cyl(0.006, 0.054, sections=12)
+        b.apply_translation([0.045 * np.cos(ang), 0.045 * np.sin(ang), 0])
+        parts.append(b)
+    save("wheel_hub.stl", union(parts))
+
+
+# ----------------------------------------------------------------------------
+# Pedestal: flanged cylindrical column (replaces the 0.11 x 0.11 x 0.24 box)
+# ----------------------------------------------------------------------------
+def pedestal():
+    flange = cyl(0.075, 0.02, sections=40)
+    flange.apply_translation([0, 0, -0.11])
+    column = cyl(0.05, 0.24, sections=40)
+    top = cyl(0.062, 0.016, sections=40)
+    top.apply_translation([0, 0, 0.112])
+    save("pedestal.stl", union([flange, column, top]))
+
+
+# ----------------------------------------------------------------------------
+# Arm base turret
+# ----------------------------------------------------------------------------
+def arm_base():
+    turret = cyl(0.045, 0.08, sections=40)
+    ring = cyl(0.05, 0.012, sections=40)
+    ring.apply_translation([0, 0, -0.034])
+    save("arm_base.stl", union([turret, ring]))
+
+
+# ----------------------------------------------------------------------------
+# Arm segments: white rounded beam + black joint bosses at each end
+# ----------------------------------------------------------------------------
+def arm_segment(prefix, length, w, h, boss_r, boss_h):
+    beam = rbox(length, w, h, r=min(0.012, h / 2 - 1e-3))
+    save(f"{prefix}_beam.stl", beam)
+    bosses = []
+    for sx in (-1, 1):
+        b = cyl(boss_r, boss_h, sections=32, axis="Y")
+        b.apply_translation([sx * (length / 2), 0, 0])
+        bosses.append(b)
+    save(f"{prefix}_boss.stl", union(bosses))
+
+
+# ----------------------------------------------------------------------------
+# Wrist block (gripper base bar, wide in Y)
+# ----------------------------------------------------------------------------
+def wrist():
+    m = rbox(0.04, 0.20, 0.045, r=0.008)
+    save("wrist.stl", m)
+
+
+# ----------------------------------------------------------------------------
+# Gripper finger: symmetric pad recesses on both Y faces
+# ----------------------------------------------------------------------------
+def finger():
+    body = rbox(0.16, 0.016, 0.095, r=0.006)
+    cuts = []
+    for sy in (-1, 1):
+        p = box(0.11, 0.006, 0.06)
+        p.apply_translation([0.02, sy * 0.008, 0])
+        cuts.append(p)
+    save("finger.stl", difference([body] + cuts))
+
+
+def lip():
+    save("lip.stl", rbox(0.14, 0.034, 0.011, r=0.004))
+
+
+# ----------------------------------------------------------------------------
+# LiDAR puck with a recessed sensor window band
+# ----------------------------------------------------------------------------
+def lidar():
+    body = cyl(0.0375, 0.06, sections=48)
+    base = cyl(0.04, 0.012, sections=48)
+    base.apply_translation([0, 0, -0.029])
+    top = trimesh.creation.icosphere(subdivisions=2, radius=0.0375)
+    top.apply_scale([1, 1, 0.35])
+    top.apply_translation([0, 0, 0.03])
+    window = difference([cyl(0.0385, 0.014, sections=48),
+                         cyl(0.033, 0.03, sections=48)])
+    m = difference([union([body, base, top]), window])
+    save("lidar.stl", m)
+
+
+# ----------------------------------------------------------------------------
+# Camera mast (T-slot extrusion) and camera body with lens
+# ----------------------------------------------------------------------------
+def camera_mount():
+    pole = box(0.025, 0.025, 0.5)
+    cuts = []
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            g = box(0.006, 0.006, 0.52)
+            g.apply_translation([sx * 0.0125, sy * 0.0125, 0])
+            cuts.append(g)
+    save("camera_mount.stl", difference([pole] + cuts))
+
+
+def camera():
+    body = rbox(0.04, 0.085, 0.04, r=0.006)
+    lens_bar = cyl(0.013, 0.05, sections=32, axis="Y")
+    lens_bar.apply_translation([0.018, 0, 0])
+    m = union([body, lens_bar])
+    save("camera.stl", m)
+
+
+# ----------------------------------------------------------------------------
+if __name__ == "__main__":
+    chassis()
+    bumper()
+    wheel_tire()
+    wheel_hub()
+    pedestal()
+    arm_base()
+    arm_segment("shoulder", 0.32, 0.055, 0.055, 0.038, 0.062)
+    arm_segment("elbow", 0.30, 0.05, 0.05, 0.035, 0.058)
+    wrist()
+    finger()
+    lip()
+    lidar()
+    camera_mount()
+    camera()
+
+    print(f"{'mesh':24s} {'tris':>7s} {'watertight':>10s}  bounds")
+    total = 0
+    for name, tris, wt, bounds, note in REPORT:
+        total += tris
+        print(f"{name:24s} {tris:7d} {str(wt):>10s}  {bounds}")
+    print(f"\n{len(REPORT)} meshes, {total} triangles total -> {OUT}")

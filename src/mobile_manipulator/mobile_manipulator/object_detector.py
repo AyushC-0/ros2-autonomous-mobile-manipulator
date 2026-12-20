@@ -13,29 +13,47 @@ from sensor_msgs.msg import CameraInfo, Image, PointCloud2
 from sensor_msgs_py.point_cloud2 import create_cloud_xyz32
 from tf2_ros import Buffer, TransformListener, TransformException
 
+_PITCH_RAD = 0.32
+_SIN_PITCH = float(np.sin(_PITCH_RAD))
+_COS_PITCH = float(np.cos(_PITCH_RAD))
+
 
 def block_center(image, depth, k, transform):
     """Project segmented pixels into the base frame and fit the visible faces."""
-    b, g, r = cv2.split(image.astype(np.float32))
-    mask = (r > 70) & (r > 2.5*g) & (r > 2.5*b) & np.isfinite(depth) & (depth > 0)
-    count, labels, stats, _ = cv2.connectedComponentsWithStats(mask.astype('uint8'))
+    if k[0] == 0 or k[4] == 0:
+        return
+    if image.dtype == np.uint8:
+        r = image[:, :, 2].astype(np.uint16)
+        g = image[:, :, 1].astype(np.uint16)
+        b = image[:, :, 0].astype(np.uint16)
+        red = (r > 70) & (2 * r > 5 * g) & (2 * r > 5 * b)
+    else:
+        r = image[:, :, 2].astype(np.float32)
+        g = image[:, :, 1].astype(np.float32)
+        b = image[:, :, 0].astype(np.float32)
+        red = (r > 70) & (r > 2.5 * g) & (r > 2.5 * b)
+    mask = red & np.isfinite(depth) & (depth > 0)
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8))
     if count < 2:
         return
-    index = 1 + np.argmax(stats[1:, cv2.CC_STAT_AREA])
-    v, u = np.where(labels == index)
-    if len(u) < 20:
+    index = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+    x0, y0, w, h = stats[index, cv2.CC_STAT_LEFT], stats[index, cv2.CC_STAT_TOP], stats[index, cv2.CC_STAT_WIDTH], stats[index, cv2.CC_STAT_HEIGHT]
+    dv, du = np.where(labels[y0:y0 + h, x0:x0 + w] == index)
+    if len(du) < 20:
         return
+    v = dv + y0
+    u = du + x0
     z = depth[v, u]
-    points = np.column_stack(((u-k[2])*z/k[0], (v-k[5])*z/k[4], z))
+    points = np.column_stack(((u - k[2]) * z / k[0], (v - k[5]) * z / k[4], z))
     t, q = transform.translation, transform.rotation
     axis = np.array([q.x, q.y, q.z])
-    cross = 2*np.cross(axis, points)
-    xyz = points + q.w*cross + np.cross(axis, cross) + [t.x, t.y, t.z]
+    cross = 2 * np.cross(axis, points)
+    xyz = points + q.w * cross + np.cross(axis, cross) + [t.x, t.y, t.z]
     low, high = np.percentile(xyz, [2, 98], axis=0)
-    if np.max(high-low) > 0.16:
+    if np.max(high - low) > 0.16:
         return
     # The front face is visible during approach. The cube is 80 mm wide.
-    return low[0]+0.04, (low[1]+high[1])/2, (low[2]+high[2])/2
+    return low[0] + 0.04, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2
 
 
 class Detector(Node):
@@ -47,6 +65,8 @@ class Detector(Node):
         self.publisher = self.create_publisher(PoseStamped, '/detected_object_pose', 5)
         self.cloud = self.create_publisher(PointCloud2, '/camera/obstacles', 2)
         self.pending_cloud = None
+        self._grid_key = None
+        self._uv_norm = None
         self.create_timer(0.025, self.publish_cloud)
         self.k = None
         self.create_subscription(CameraInfo, '/camera/camera_info', self.calibration,
@@ -57,7 +77,8 @@ class Detector(Node):
         self.sync.registerCallback(self.detect)
 
     def calibration(self, msg):
-        self.k = msg.k
+        if msg.k[0] != 0.0 and msg.k[4] != 0.0:
+            self.k = tuple(msg.k)
 
     def detect(self, rgb, depth):
         if self.k is None or rgb.width != depth.width or rgb.height != depth.height:
@@ -81,19 +102,37 @@ class Detector(Node):
 
     def obstacles(self, image, depth, header):
         """Map nearby obstacles above the modeled tables, excluding the red payload."""
-        z = np.nan_to_num(depth[::4, ::4], nan=0., posinf=0., neginf=0.)
-        v, u = np.indices(z.shape)
-        x = (4*u-self.k[2])*z/self.k[0]
-        y = (4*v-self.k[5])*z/self.k[4]
-        b, g, r = cv2.split(image[::4, ::4])
+        self.publish_cloud()
+        if self.pending_cloud is not None:
+            return
+        sub = depth[::4, ::4]
+        z = np.nan_to_num(sub, nan=0., posinf=0., neginf=0.)
+        key = (z.shape, self.k)
+        if key != self._grid_key:
+            v, u = np.indices(z.shape)
+            self._uv_norm = (
+                ((4 * u - self.k[2]) / self.k[0]).astype(np.float32),
+                ((4 * v - self.k[5]) / self.k[4]).astype(np.float32),
+            )
+            self._grid_key = key
+        u_norm, v_norm = self._uv_norm
+        x = u_norm * z
+        y = v_norm * z
+        sub_img = image[::4, ::4]
+        if sub_img.dtype == np.uint8:
+            r = sub_img[:, :, 2].astype(np.uint16)
+            g = sub_img[:, :, 1].astype(np.uint16)
+            b = sub_img[:, :, 0].astype(np.uint16)
+            non_red = 2 * r <= 5 * np.maximum(g, b)
+        else:
+            r = sub_img[:, :, 2]
+            non_red = r <= 2.5 * np.maximum(sub_img[:, :, 1], sub_img[:, :, 0])
         # Optical axis pitches down by 0.32 rad from a 0.74 m bracket.
-        height = 0.74 - (z+0.025)*np.sin(0.32) - y*np.cos(0.32)
-        valid = (z > 0.05) & (z < 1.2) & (height > 0.52) & (r <= 2.5*np.maximum(g, b))
-        points = np.column_stack((x[valid], y[valid], z[valid])).astype(np.float32)
-        if points.size:
-            self.publish_cloud()
-            if self.pending_cloud is None:
-                self.pending_cloud = create_cloud_xyz32(header, points)
+        height = 0.74 - (z + 0.025) * _SIN_PITCH - y * _COS_PITCH
+        valid = (z > 0.05) & (z < 1.2) & (height > 0.52) & non_red
+        if np.any(valid):
+            points = np.column_stack((x[valid], y[valid], z[valid])).astype(np.float32)
+            self.pending_cloud = create_cloud_xyz32(header, points)
 
     def publish_cloud(self):
         """Wait for TF at image time, including both chains used by MoveIt's mask."""
