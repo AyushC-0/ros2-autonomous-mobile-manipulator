@@ -129,3 +129,5 @@ The verification script runs isolated headless worlds and checks Gazebo poses af
 ## Reference
 
 The package layout, YAML launches, bridge direction conventions, Xacro structure and differential drive follow [the course diffbot example](https://github.com/saurabhsharma-git/diffbot/tree/2ec493c038f714384d70a5cd75bf2305399eb4ac). The robot, mounts, world and task code are original. Navigation parameters were adapted from the installed Jazzy nav2_bringup and SLAM Toolbox examples.
+
+TEAM: Ayush Choudhary, Kunj Mistry, Roominesh Parate, Rudra Patel & Aaryan Rai
