@@ -1,6 +1,6 @@
 """Autonomous search, grasp, delivery and return."""
 
-from math import acos, atan2, cos, hypot, sin
+from math import atan2, cos, hypot, sin
 import subprocess
 import time
 
@@ -18,23 +18,12 @@ from sensor_msgs.msg import Imu
 from shape_msgs.msg import SolidPrimitive
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformListener, TransformException
+from .manipulation import CLOSED, OPEN, arm_angles
 from .turn_control import TurnGuard, angle_error
 
 
 ARM = ['base_rotation_joint', 'shoulder_joint', 'elbow_joint', 'wrist_joint']
 FINGERS = ['left_finger_joint', 'right_finger_joint']
-
-
-def arm_angles(x, y, height):
-    """Solve the elbow-up branch with a horizontal gripper."""
-    reach = hypot(x, y) - 0.12
-    down = 0.55 - height
-    c = (reach**2 + down**2 - 0.32**2 - 0.30**2) / (2*0.32*0.30)
-    if abs(c) > 1:
-        raise RuntimeError('Target outside arm workspace')
-    elbow = acos(c)
-    shoulder = atan2(down, reach) - atan2(0.30*sin(elbow), 0.32+0.30*c)
-    return [atan2(y, x), shoulder, elbow, -shoulder-elbow]
 
 
 def cube_position():
@@ -343,16 +332,16 @@ class Mission(Node):
             p = self.fine_approach()
             self.stage(f'Pickup at {p.x:.3f}, {p.y:.3f}')
             self.table(p.x, p.y)
-            self.move([0., 0.])
+            self.move(OPEN)
             self.move(arm_angles(p.x, p.y, 0.68))
             self.move(arm_angles(p.x, p.y, 0.54))
-            self.move([0.0418, 0.0418])
+            self.move(CLOSED)
             self.move(arm_angles(p.x, p.y, 0.70))
             lifted = cube_position()
             self.stage(f'Lift verification {lifted}')
             if lifted[2] > 0.62:
                 break
-            self.move([0., 0.])
+            self.move(OPEN)
             self.move(arm_angles(0.43, 0., 0.88))
         else:
             raise RuntimeError('Pickup failed twice')
@@ -375,7 +364,7 @@ class Mission(Node):
         self.table(4.0-self.delivery[0], 1.5-self.delivery[1], True)
         self.move(arm_angles(0.64, 0., 0.70))
         self.move(arm_angles(0.64, 0., 0.566))
-        self.move([0., 0.])
+        self.move(OPEN)
         self.move(arm_angles(0.64, 0., 0.71))
         self.move(arm_angles(0.43, 0., 0.88))
         self.table()

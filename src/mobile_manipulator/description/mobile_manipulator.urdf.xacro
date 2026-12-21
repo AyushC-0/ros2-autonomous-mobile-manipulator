@@ -2,15 +2,16 @@
 <robot name="mobile_manipulator" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:include filename="$(find mobile_manipulator)/description/gazebo.xacro"/>
   <xacro:include filename="$(find mobile_manipulator)/description/ros2_control.xacro"/>
+  <xacro:include filename="$(find mobile_manipulator)/description/gripper.xacro"/>
   <xacro:property name="chassis_length" value="0.6"/>
   <xacro:property name="chassis_width" value="0.4"/>
   <xacro:property name="wheel_radius" value="0.1"/>
   <xacro:property name="mesh_dir" value="file://$(find mobile_manipulator)/meshes"/>
 
   <!--Mesh visual: one coloured <visual> using an STL built at exact link scale.-->
-  <xacro:macro name="mvis" params="mesh color mat origin:='0 0 0'">
+  <xacro:macro name="mvis" params="mesh color mat origin:='0 0 0' rpy:='0 0 0'">
     <visual>
-      <origin xyz="${origin}"/>
+      <origin xyz="${origin}" rpy="${rpy}"/>
       <geometry><mesh filename="${mesh_dir}/${mesh}.stl"/></geometry>
       <material name="${mat}"><color rgba="${color} 1"/></material>
     </visual>
@@ -103,33 +104,9 @@
     <xacro:boxci x="0.30" y="0.05" z="0.05" mass="0.6" offset="0.15 0 0"/>
   </link>
   <xacro:pivot name="wrist" parent="elbow_link" child="wrist_link" xyz="0.30 0 0"/>
-  <link name="wrist_link">
-    <xacro:mvis mesh="wrist" color="0.30 0.32 0.35" mat="wrist_paint" origin="0.02 0 0"/>
-    <xacro:boxci x="0.04" y="0.2" z="0.045" mass="0.32" offset="0.02 0 0"/>
-  </link>
 
-  <!--Parallel Gripper-->
-  <xacro:macro name="finger" params="side sign">
-    <joint name="${side}_finger_joint" type="prismatic">
-      <parent link="wrist_link"/>
-      <child link="${side}_finger"/>
-      <origin xyz="0.04 ${sign*0.09} 0"/>
-      <axis xyz="0 ${-sign} 0"/>
-      <limit lower="0" upper="0.065" velocity="0.08" effort="35"/>
-    </joint>
-    <link name="${side}_finger">
-      <xacro:mvis mesh="finger" color="0.55 0.57 0.60" mat="${side}_finger_paint" origin="0.08 0 0"/>
-      <xacro:boxci x="0.16" y="0.016" z="0.095" mass="0.12" offset="0.08 0 0"/>
-    </link>
-    <xacro:mount parent="${side}_finger" child="${side}_lip" xyz="0.08 ${sign*(-0.009)} -0.053"/>
-    <link name="${side}_lip">
-      <xacro:mvis mesh="lip" color="0.06 0.06 0.07" mat="${side}_lip_paint"/>
-      <xacro:boxci x="0.14" y="0.034" z="0.011" mass="0.03"/>
-    </link>
-    <gazebo reference="${side}_finger"><mu1>1.5</mu1><mu2>1.5</mu2></gazebo>
-  </xacro:macro>
-  <xacro:finger side="left" sign="1"/>
-  <xacro:finger side="right" sign="-1"/>
+  <!--Parallel Gripper: cradle claw from gripper.xacro-->
+  <xacro:cradle_claw link="wrist_link"/>
 
   <!--Sensor Mounts-->
   <xacro:mount parent="chassis" child="lidar_link" xyz="0.245 0 0.11"/>
