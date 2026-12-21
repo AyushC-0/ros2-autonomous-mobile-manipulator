@@ -268,11 +268,24 @@ def camera_mount():
 
 
 def camera():
-    body = rbox(0.04, 0.085, 0.04, r=0.006)
-    lens_bar = cyl(0.013, 0.05, sections=32, axis="Y")
-    lens_bar.apply_translation([0.018, 0, 0])
-    m = union([body, lens_bar])
-    save("camera.stl", m)
+    """Machine-vision camera: graphite body, metal lens rings and blue glass.
+
+    Fits the camera_link collision box with the optics facing +X, where
+    camera_optical_frame sits 0.025 m ahead of the link origin.
+    """
+    save("camera.stl", rbox(0.034, 0.078, 0.036, r=0.007))
+    main_ring = cyl(0.015, 0.006, sections=48, axis="X")
+    main_ring.apply_translation([0.017, 0, 0])
+    aux_ring = cyl(0.007, 0.006, sections=36, axis="X")
+    aux_ring.apply_translation([0.016, -0.026, 0])
+    save("camera_lens.stl", union([main_ring, aux_ring]))
+    main_glass = cyl(0.0115, 0.002, sections=48, axis="X")
+    main_glass.apply_translation([0.018, 0, 0])
+    aux_glass = cyl(0.005, 0.002, sections=36, axis="X")
+    aux_glass.apply_translation([0.018, -0.026, 0])
+    sensor_window = cyl(0.0035, 0.002, sections=24, axis="X")
+    sensor_window.apply_translation([0.017, 0.026, 0])
+    save("camera_glass.stl", union([main_glass, aux_glass, sensor_window]))
 
 
 # ----------------------------------------------------------------------------

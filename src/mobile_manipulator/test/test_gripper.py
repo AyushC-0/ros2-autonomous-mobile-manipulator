@@ -180,19 +180,25 @@ def test_claw_visuals_stay_inside_the_camera_self_filter(robot):
             assert np.all(placed.max(axis=0) <= high+padding-0.005), name
 
 
-def test_pi_camera_mesh_is_scaled_and_centred_in_its_link(robot):
+def test_camera_meshes_fit_inside_the_link_collision_box(robot):
     link = robot.find("link[@name='camera_link']")
-    visual = link.find('visual')
-    mesh = visual.find('geometry/mesh')
-    corners = stl_corners(ROOT/'meshes'/Path(mesh.get('filename')).name)
-    placed = corners * vec(mesh.get('scale'))
-    placed = placed @ rotation(vec(visual.find('origin').get('rpy'))).T + offset(visual)
     collision = vec(link.find('collision/geometry/box').get('size'))
+    extents = {}
+    for visual in link.findall('visual'):
+        mesh = visual.find('geometry/mesh')
+        corners = stl_corners(ROOT/'meshes'/Path(mesh.get('filename')).name)
+        placed = corners * vec(mesh.get('scale', '1 1 1'))
+        placed = placed @ rotation(vec(visual.find('origin').get('rpy', '0 0 0'))).T + offset(visual)
+        assert np.all(placed.min(axis=0) >= -collision/2)
+        assert np.all(placed.max(axis=0) <= collision/2)
+        extents[Path(mesh.get('filename')).name] = placed
 
-    assert np.ptp(placed, axis=0) == pytest.approx([0.01151, 0.023862, 0.025], abs=2e-6)
-    assert (placed.min(axis=0) + placed.max(axis=0)) / 2 == pytest.approx([0., 0., 0.], abs=1e-6)
-    assert np.all(placed.min(axis=0) >= -collision/2)
-    assert np.all(placed.max(axis=0) <= collision/2)
+    body = extents['camera.stl']
+    assert (body.min(axis=0) + body.max(axis=0)) / 2 == pytest.approx([0., 0., 0.], abs=1e-6)
+    # Metre-scale optics on the +X face, not the old millimetre Pi Camera STL.
+    optics = np.vstack([extents['camera_lens.stl'], extents['camera_glass.stl']])
+    assert optics[:, 0].max() == pytest.approx(0.020, abs=1e-4)
+    assert optics[:, 0].max() > body[:, 0].max()
 
 
 @pytest.mark.parametrize('dx,dy,yaw', [(-0.09, 0., 0.), (0., 0.09, 0.05), (0.09, -0.09, -0.05),

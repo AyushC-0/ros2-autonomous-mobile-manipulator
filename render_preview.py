@@ -79,7 +79,9 @@ parts = [
     ("claw_tip.stl", chain(T_rlip, Rrpy(0, 0, np.pi)), (0.13, 0.13, 0.15)),
     ("lidar.stl", T_lidar, (0.13, 0.13, 0.15)),
     ("camera_mount.stl", T_cmount, DGRAY),
-    ("camera.stl", T_cam, BLACK),
+    ("camera.stl", T_cam, (0.10, 0.10, 0.12)),
+    ("camera_lens.stl", T_cam, (0.58, 0.60, 0.63)),
+    ("camera_glass.stl", T_cam, (0.05, 0.18, 0.34)),
 ]
 for name, X in wheels.items():
     parts.append(("wheel_tire.stl", X, RUBBER))

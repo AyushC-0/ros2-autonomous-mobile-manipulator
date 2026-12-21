@@ -129,10 +129,10 @@
   </link>
   <xacro:mount parent="camera_mount" child="camera_link" xyz="0 0 0.26" rpy="0 0.32 0.28"/>
   <link name="camera_link">
-    <!-- The Pi Camera STL is in millimetres, with its lens along local +Z. -->
-    <xacro:mvis mesh="camera" color="0.08 0.08 0.09" mat="camera_paint"
-                 origin="-0.005755 -0.011931 0.0125" rpy="0 1.57079632679 0"
-                 scale="0.001 0.001 0.001"/>
+    <!-- Machine-vision camera: graphite body, metal lens rings, blue glass. -->
+    <xacro:mvis mesh="camera" color="0.10 0.10 0.12" mat="camera_paint"/>
+    <xacro:mvis mesh="camera_lens" color="0.58 0.60 0.63" mat="camera_lens_metal"/>
+    <xacro:mvis mesh="camera_glass" color="0.05 0.18 0.34" mat="camera_glass_blue"/>
     <xacro:boxci x="0.04" y="0.085" z="0.04" mass="0.1"/>
   </link>
   <link name="camera_optical_frame"/>
