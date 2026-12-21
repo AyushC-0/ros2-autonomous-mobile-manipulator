@@ -66,6 +66,11 @@ def _validated_launch_args(argv):
 
 
 def main():
+    # WSLg can select an unreachable Gazebo interface or renderer.
+    # Respect explicit settings, including configurations for other machines.
+    if os.environ.get('WSL_DISTRO_NAME'):
+        os.environ.setdefault('GZ_IP', '127.0.0.1')
+        os.environ.setdefault('LIBGL_ALWAYS_SOFTWARE', '1')
     domain = os.environ.get('ROS_DOMAIN_ID') or '0'
     # Linux releases this abstract socket when the launcher exits, even on a crash.
     with socket.socket(socket.AF_UNIX) as lock:
