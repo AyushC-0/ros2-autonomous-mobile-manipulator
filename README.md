@@ -67,20 +67,22 @@
 **Robot camera view**
 
 <p align="center">
-  <video autoplay muted loop controls playsinline width="80%" poster="evidence/revised/approach.png">
-    <source src="evidence/revised/simulation-camera.mp4" type="video/mp4" />
-  </video>
+  <a href="evidence/revised/simulation-camera.mp4">
+    <img src="evidence/revised/simulation-camera-preview.gif" alt="Animated preview of the robot's actual RGB camera feed; select to open the full MP4 recording" width="80%" />
+  </a>
 </p>
 
-<p align="center"><em>Actual RGB camera feed from the robot, with the RViz camera view as the preview image.</em></p>
+<p align="center"><em>Actual RGB camera feed from the robot, captured in the Gazebo/RViz simulation. Select the preview to open the full MP4.</em></p>
 
 **Gazebo mission screen recording — start to finish**
 
-<video autoplay muted loop controls playsinline width="100%">
-  <source src="evidence/revised/simulation-gazebo-screen.mp4" type="video/mp4" />
-</video>
+<p align="center">
+  <a href="evidence/revised/simulation-gazebo-screen.mp4">
+    <img src="evidence/revised/simulation-gazebo-screen-preview.gif" alt="Animated preview of the real Gazebo mission screen recording; select to open the full MP4" width="100%" />
+  </a>
+</p>
 
-This Gazebo GUI screen recording shows the autonomous mission from initial approach through pickup, obstacle avoidance, delivery, and return home, with overview, oblique, and close-up camera views. [Open or download the H.264 Gazebo screen recording](evidence/revised/simulation-gazebo-screen.mp4).
+This animated preview shows the actual Gazebo GUI recording of the autonomous mission from approach through pickup, obstacle avoidance, delivery, and return home, with multiple camera angles. Select the preview or [open/download the full H.264 Gazebo screen recording](evidence/revised/simulation-gazebo-screen.mp4).
 
 More mission logs, build output, and screenshots are in [`evidence/revised/`](evidence/revised/). The [project guide](docs/Project_Guide.pdf) has the illustrated walkthrough.
 
