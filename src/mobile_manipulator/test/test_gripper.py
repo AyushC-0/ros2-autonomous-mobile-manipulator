@@ -10,7 +10,7 @@ import yaml
 
 from mobile_manipulator.manipulation import (
     CLOSED, CUBE_SIZE, JAW_OPEN_Y, JAW_STROKE, JAW_THICKNESS, LIP_DROP, OPEN,
-    TCP_OFFSET, jaw_gap)
+    RELEASE_LATERAL, RELEASE_REACH, TCP_OFFSET, arm_angles, jaw_gap, release_point)
 
 ROOT = Path(__file__).resolve().parents[1]
 CLAW = ('wrist_link', 'left_finger', 'right_finger', 'left_lip', 'right_lip')
@@ -179,3 +179,20 @@ def test_claw_visuals_stay_inside_the_camera_self_filter(robot):
             assert np.all(placed.min(axis=0) >= low-padding+0.005), name
             assert np.all(placed.max(axis=0) <= high+padding-0.005), name
 
+
+@pytest.mark.parametrize('dx,dy,yaw', [(-0.09, 0., 0.), (0., 0.09, 0.05), (0.09, -0.09, -0.05),
+                                      (-0.06, -0.06, 0.1), (0., 0., 0.)])
+def test_release_point_is_reachable_near_the_platform(dx, dy, yaw):
+    platform = (4.0, 1.5)
+    x, y = 3.24+dx, 1.5+dy
+    rx, ry = release_point((x, y, yaw), platform)
+    assert RELEASE_REACH[0] <= rx <= RELEASE_REACH[1]
+    assert abs(ry) <= RELEASE_LATERAL
+    for height in (0.566, 0.70, 0.71):
+        assert all(abs(q) < 2.6 for q in arm_angles(rx, ry, height))
+
+
+def test_release_point_aims_at_the_platform_when_in_reach():
+    assert release_point((3.35, 1.52, 0.), (4.0, 1.5)) == pytest.approx((0.65, -0.02))
+    # A quarter turn: the platform centre lies 0.66 m ahead along +y.
+    assert release_point((4.0, 0.84, np.pi/2), (4.0, 1.5)) == pytest.approx((0.66, 0.))

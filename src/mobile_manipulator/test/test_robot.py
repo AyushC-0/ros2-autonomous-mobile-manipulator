@@ -11,6 +11,7 @@ import numpy as np
 import pytest
 import yaml
 
+from mobile_manipulator.manipulation import OPEN, release_point
 from mobile_manipulator.mission_controller import Mission, arm_angles
 from mobile_manipulator.object_detector import block_center
 
@@ -60,6 +61,23 @@ def test_docking_stops_and_reacquires_after_stale_detection():
     assert node.locate.call_count == 3
     assert any(call.args[0].linear.x > 0 for call in node.stop.publish.call_args_list)
     assert node.stop.publish.call_args.args[0].linear.x == 0.0
+
+
+def test_release_uses_the_measured_pose():
+    node = Mock()
+    node.platform = [4.0, 1.5]
+    # Nav2 stopped 6 cm short of the 3.24 m goal and 2 cm left of the aisle.
+    node.pose.return_value = (3.18, 1.52, 0.0)
+    Mission.release(node)
+    table, *_, clear = node.table.call_args_list
+    assert table.args[:2] == pytest.approx((0.82, -0.02))
+    assert table.args[2:] == (True, pytest.approx(0.0))
+    assert clear.args == ()
+    moves = [call.args[0] for call in node.move.call_args_list]
+    assert moves[0] == pytest.approx(arm_angles(0.70, -0.02, 0.70))
+    assert moves[1] == pytest.approx(arm_angles(0.70, -0.02, 0.566))
+    assert moves[2] == OPEN
+    assert moves[-1] == pytest.approx(arm_angles(0.43, 0., 0.88))
 
 
 def test_red_cube():
@@ -145,5 +163,12 @@ def test_map_matches_world_obstacles():
     dx = max(abs(mission['delivery'][0]-cx)-sx/2, 0)
     dy = max(abs(mission['delivery'][1]-cy)-sy/2, 0)
     assert (dx**2+dy**2)**0.5 > inflation
-    assert abs(mission['delivery'][0]+0.64-cx)+0.04 <= sx/2
-    assert abs(mission['delivery'][1]-cy)+0.04 <= sy/2
+    assert mission['platform'] == pytest.approx([cx, cy])
+    # Wherever Nav2 stops inside its tolerance, the measured release keeps
+    # the whole cube on the platform.
+    for ex in (-goal_tolerance, 0., goal_tolerance):
+        for ey in (-goal_tolerance, 0., goal_tolerance):
+            x, y = mission['delivery'][0]+ex, mission['delivery'][1]+ey
+            rx, ry = release_point((x, y, mission['delivery'][2]), mission['platform'])
+            assert abs(x+rx-cx)+0.04 <= sx/2
+            assert abs(y+ry-cy)+0.04 <= sy/2

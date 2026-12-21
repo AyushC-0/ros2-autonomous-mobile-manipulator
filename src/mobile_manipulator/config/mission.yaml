@@ -4,4 +4,6 @@ mission_controller:
     search: [0.88, 0.0, 0.0]
     hurdle_route: [0.8, 0.35, 0.8, 1.62]
     delivery: [3.24, 1.5, 0.0]
+    # Centre of the green delivery platform in the map. The arm aims the cube here.
+    platform: [4.0, 1.5]
     approach_distance: 0.72

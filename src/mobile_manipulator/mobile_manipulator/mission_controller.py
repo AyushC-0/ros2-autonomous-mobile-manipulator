@@ -18,7 +18,7 @@ from sensor_msgs.msg import Imu
 from shape_msgs.msg import SolidPrimitive
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformListener, TransformException
-from .manipulation import CLOSED, OPEN, arm_angles
+from .manipulation import CLOSED, OPEN, arm_angles, release_point, to_base
 from .turn_control import TurnGuard, angle_error
 
 
@@ -47,6 +47,7 @@ class Mission(Node):
         self.hurdle_route = self.declare_parameter(
             'hurdle_route', [0.8, 0.35, 0.8, 1.62]).value
         self.delivery = self.declare_parameter('delivery', [3.24, 1.5, 0.]).value
+        self.platform = self.declare_parameter('platform', [4.0, 1.5]).value
         self.distance = self.declare_parameter('approach_distance', 0.72).value
         self.tf = Buffer()
         self.listener = TransformListener(self.tf, self)
@@ -195,7 +196,7 @@ class Mission(Node):
         self.align(heading_offset+yaw)
         self.navigate(x, y, yaw)
 
-    def table(self, x=None, y=None, delivery=False):
+    def table(self, x=None, y=None, delivery=False, yaw=0.0):
         obj = CollisionObject(id='platform')
         obj.header.frame_id = 'base_link'
         if x is None:
@@ -204,7 +205,8 @@ class Mission(Node):
             w, h = (0.52, 0.5) if delivery else (0.38, 0.46)
             obj.primitives = [SolidPrimitive(type=SolidPrimitive.BOX, dimensions=[w, w, h])]
             pose = Pose()
-            pose.orientation.w = 1.0
+            pose.orientation.z = sin(yaw/2)
+            pose.orientation.w = cos(yaw/2)
             pose.position.x, pose.position.y, pose.position.z = x, y, h/2
             obj.primitive_poses = [pose]
         req = ApplyPlanningScene.Request()
@@ -278,6 +280,21 @@ class Mission(Node):
         finally:
             self.stop.publish(Twist())
             self.wait(0.5)
+
+    def release(self):
+        """Lower the cube onto the platform centre, measured from the robot's pose."""
+        self.stage('Release')
+        # Nav2 stops anywhere inside its goal tolerance, so use the pose it reached.
+        pose = self.pose()
+        self.table(*to_base(pose, self.platform), True, -pose[2])
+        rx, ry = release_point(pose, self.platform)
+        self.get_logger().info(f'Release point {rx:.3f}, {ry:.3f} in base_link')
+        self.move(arm_angles(rx, ry, 0.70))
+        self.move(arm_angles(rx, ry, 0.566))
+        self.move(OPEN)
+        self.move(arm_angles(rx, ry, 0.71))
+        self.move(arm_angles(0.43, 0., 0.88))
+        self.table()
 
     def run(self):
         self.stage('Initialize')
@@ -360,17 +377,11 @@ class Mission(Node):
         self.align(heading_offset+self.delivery[2])
         if cube_position()[2] < 0.62:
             raise RuntimeError('Object lost during transport')
-        self.stage('Release')
-        self.table(4.0-self.delivery[0], 1.5-self.delivery[1], True)
-        self.move(arm_angles(0.64, 0., 0.70))
-        self.move(arm_angles(0.64, 0., 0.566))
-        self.move(OPEN)
-        self.move(arm_angles(0.64, 0., 0.71))
-        self.move(arm_angles(0.43, 0., 0.88))
-        self.table()
+        self.release()
         x, y, z = cube_position()
         self.stage(f'Delivery verification {x}, {y}, {z}')
-        if abs(x-4) > 0.22 or abs(y-1.5) > 0.22 or abs(z-0.54) > 0.015:
+        px, py = self.platform
+        if abs(x-px) > 0.22 or abs(y-py) > 0.22 or abs(z-0.54) > 0.015:
             raise RuntimeError('Object outside delivery area')
         self.stage('Return home')
         self.leave_platform()
