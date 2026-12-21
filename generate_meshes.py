@@ -148,28 +148,93 @@ def arm_segment(prefix, length, w, h, boss_r, boss_h):
 
 
 # ----------------------------------------------------------------------------
-# Wrist block (gripper base bar, wide in Y)
+# Cradle claw (description/gripper.xacro). Each part stays inside its link's
+# collision box, or within a few millimetres of it, so MoveIt's padded camera
+# self-filter keeps removing the claw from the obstacle cloud. No part is red:
+# the detector segments the red cube.
 # ----------------------------------------------------------------------------
-def wrist():
-    m = rbox(0.04, 0.20, 0.045, r=0.008)
-    save("wrist.stl", m)
+def rotated_cut(size, axis, centre):
+    """Box rotated 45 degrees about one axis, used to chamfer an edge."""
+    m = box(*size)
+    m.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 4, axis))
+    m.apply_translation(centre)
+    return m
 
 
-# ----------------------------------------------------------------------------
-# Gripper finger: symmetric pad recesses on both Y faces
-# ----------------------------------------------------------------------------
-def finger():
-    body = rbox(0.16, 0.016, 0.095, r=0.006)
-    cuts = []
+def gripper_housing():
+    """Actuator housing with rod end plates and a lead-screw cover.
+
+    Origin at the wrist link's collision centre (0.02 m ahead of the wrist
+    axis). The jaw carriages ride in front of the housing face.
+    """
+    body = rbox(0.022, 0.20, 0.045, r=0.006)
+    body.apply_translation([-0.009, 0, 0])
+    parts = [body]
     for sy in (-1, 1):
-        p = box(0.11, 0.006, 0.06)
-        p.apply_translation([0.02, sy * 0.008, 0])
-        cuts.append(p)
-    save("finger.stl", difference([body] + cuts))
+        plate = rbox(0.04, 0.007, 0.045, r=0.0025)
+        plate.apply_translation([0, sy * 0.103, 0])
+        parts.append(plate)
+    cover = rbox(0.008, 0.028, 0.016, r=0.002)
+    cover.apply_translation([0.006, 0, 0])
+    parts.append(cover)
+    save("gripper_housing.stl", union(parts))
 
 
-def lip():
-    save("lip.stl", rbox(0.14, 0.034, 0.011, r=0.004))
+def gripper_rails():
+    """Two guide rods and the central lead screw spanning the end plates."""
+    parts = []
+    for z in (-0.014, 0.014):
+        rod = cyl(0.004, 0.206, sections=24, axis="Y")
+        rod.apply_translation([0.0125, 0, z])
+        parts.append(rod)
+    screw = cyl(0.0025, 0.2, sections=16, axis="Y")
+    screw.apply_translation([0.0125, 0, 0])
+    parts.append(screw)
+    save("gripper_rails.stl", union(parts))
+
+
+def jaw():
+    """Aluminium jaw: carriage block, chamfered tip and grip pad recesses.
+
+    Origin at the jaw centre, 0.08 m along the finger link. The carriage
+    reaches back over the rods into the housing's collision box.
+    """
+    plate = rbox(0.16, 0.016, 0.095, r=0.004)
+    carriage = rbox(0.026, 0.017, 0.06, r=0.003)
+    carriage.apply_translation([-0.083, 0, 0])
+    cuts = [rotated_cut((0.028, 0.03, 0.028), [0, 1, 0], [0.08, 0, 0.0475])]
+    for sy in (-1, 1):
+        recess = box(0.09, 0.005, 0.065)
+        recess.apply_translation([0, sy * 0.008, -0.0025])
+        cuts.append(recess)
+    save("jaw.stl", difference([union([plate, carriage])] + cuts))
+
+
+def jaw_pad():
+    """Ribbed rubber pad that sits flush in the jaw recess."""
+    pad = box(0.09, 0.0025, 0.065)
+    cuts = []
+    for z in np.arange(-0.028, 0.0281, 0.008):
+        for sy in (-1, 1):
+            rib = box(0.092, 0.0016, 0.0025)
+            rib.apply_translation([0, sy * 0.00125, z])
+            cuts.append(rib)
+    save("jaw_pad.stl", difference([pad] + cuts))
+
+
+def claw_tip():
+    """Support lip with cradle stops, built for the left jaw (inboard is -Y).
+
+    The URDF turns it half a turn about Z for the right jaw.
+    """
+    plate = rbox(0.14, 0.034, 0.011, r=0.003)
+    stops = []
+    for sx in (-1, 1):
+        s = rbox(0.01, 0.018, 0.0075, r=0.0015)
+        s.apply_translation([sx * 0.065, -0.008, 0.00775])
+        stops.append(s)
+    edge = rotated_cut((0.15, 0.006, 0.006), [1, 0, 0], [0, -0.017, -0.0055])
+    save("claw_tip.stl", difference([union([plate] + stops), edge]))
 
 
 # ----------------------------------------------------------------------------
@@ -220,9 +285,11 @@ if __name__ == "__main__":
     arm_base()
     arm_segment("shoulder", 0.32, 0.055, 0.055, 0.038, 0.062)
     arm_segment("elbow", 0.30, 0.05, 0.05, 0.035, 0.058)
-    wrist()
-    finger()
-    lip()
+    gripper_housing()
+    gripper_rails()
+    jaw()
+    jaw_pad()
+    claw_tip()
     lidar()
     camera_mount()
     camera()

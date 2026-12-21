@@ -2,6 +2,12 @@
 
 The test platform was WSL2 with ROS 2 Jazzy, Gazebo Sim 8.15.0 (Harmonic) and Python 3.12.3. Each mission started from a fresh indoor world. Separate Gazebo model queries measured the final poses. The robot used RGB-D measurements for the pickup target.
 
+## Cradle-claw merge — December 21, 2026
+
+The merged packages built successfully after refreshing the generated build and install directories to remove stale mesh symlinks. URDF and SDF validation passed, including the new `gripper_tcp` frame. All 41 package tests passed.
+
+The [headless cradle-claw mission](evidence/revised/cradle-claw-check.txt) lifted the cube to 0.693 m, delivered it at (3.883, 1.515, 0.540) m and returned within 10.4 cm and 1.6° of home. The first launch stalled waiting for Gazebo world discovery. The successful retry used `GZ_IP=127.0.0.1 LIBGL_ALWAYS_SOFTWARE=1` in WSL.
+
 ## Revised obstacle course — December 18, 2026
 
 The room now includes an orange aisle obstacle at (1.48, 0.90) m. Nav2 approaches the pickup station with a 0.72 m standoff and the RGB-D controller closes the final distance to 0.635 m. Delayed detections stop motion until a fresh measurement arrives. The transport route clears the obstacle via (0.8, 0.35) and (0.8, 1.62) m. The robot aligns before the aisle and return legs, then navigates to the delivery standoff at (3.24, 1.5) m.

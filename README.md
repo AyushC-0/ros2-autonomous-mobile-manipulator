@@ -181,7 +181,7 @@ flowchart TB
 2. Approach to a camera-guided standoff, then close the final distance using fresh detections.
 3. Plan arm and gripper motions with MoveIt 2; verify that Gazebo shows the cube lifted.
 4. Back away from the pickup station, clear the platform before turning, route west of the orange hurdle, and join the north aisle.
-5. Align toward the green delivery platform; the mission reports `Heading settled` before driving forward. Release the cube and verify its final Gazebo pose.
+5. Align toward the green delivery platform. The mission reports `Heading settled` before driving forward, releases the cube at the platform centre measured from the robot's pose, and verifies its final Gazebo pose.
 6. Turn around after delivery, return to the starting pose, and verify position and heading.
 
 The cube is transported by physical contact between its weight and the gripper fingers. The delivery checks use the Gazebo model pose independently of the camera.
@@ -200,9 +200,19 @@ If the base rotates more than 210° without translating 12 cm during a navigatio
 
 </details>
 
+### Cradle claw gripper
+
+The gripper is a two-finger parallel claw defined in [gripper.xacro](src/mobile_manipulator/description/gripper.xacro). Both jaws ride on guide rods in the gripper housing and carry rubber grip pads. A support lip under each jaw slides beneath the cube as the jaws close, so the cube rests on the lips when lifted.
+
+- Stops at both ends of each lip cage the cube during transport. They stay below the cube while the jaws close.
+- The jaw stroke is limited to 55 mm, so the lips stay 18 mm apart when the jaws close empty.
+- The `gripper_tcp` frame marks the grasp centre that the arm solver targets.
+
+[manipulation.py](src/mobile_manipulator/mobile_manipulator/manipulation.py) holds the arm and gripper geometry used by the mission. [test_gripper.py](src/mobile_manipulator/test/test_gripper.py) checks it against the URDF, the cube and the pickup post. To regenerate the claw meshes, run `python3 generate_meshes.py` with `trimesh` and `manifold3d` installed.
+
 ## Verified results
 
-The latest recorded check built both ROS packages, validated the robot model, and passed all **24 package tests**. Three consecutive autonomous runs and a run with five simulation pauses completed successfully.
+The cradle-claw revision built both ROS packages, validated the robot model, and passed all **41 package tests**. A [complete Gazebo trial with the new claw](evidence/revised/cradle-claw-check.txt) also passed, delivering the cube and returning within 10.4 cm of home. The following recorded trials use the earlier gripper from the revised obstacle-course version. Three consecutive autonomous runs and a run with five simulation pauses completed successfully.
 
 | Trial | Cube delivered at (x, y, z) m | Robot distance from home |
 |:---|:---|---:|
@@ -292,6 +302,7 @@ SLAM and AMCL are alternative publishers of the `map → odom` transform. Stop t
 |:---|:---|
 | Gazebo opens but RViz is not visible | Check **Alt+Tab** for a second window. |
 | Rendering problems under WSLg | In the launch terminal, try `export LIBGL_ALWAYS_SOFTWARE=1` before launching. |
+| Gazebo cannot discover its own world services under WSL2 | For a simulation confined to WSL, try `export GZ_IP=127.0.0.1` and `export LIBGL_ALWAYS_SOFTWARE=1` in the launch terminal, then relaunch. |
 | ROS CLI stalls in another terminal | Source the same workspace and set `export FASTDDS_BUILTIN_TRANSPORTS=UDPv4`. |
 | Gazebo CLI in another terminal cannot find the world | Copy the `GZ_PARTITION=...` value printed at startup and export that value in the terminal. |
 | `Package 'mobile_manipulator' not found` | Source Jazzy and the workspace that contains this project; rebuild with `bash build.sh` if needed. |

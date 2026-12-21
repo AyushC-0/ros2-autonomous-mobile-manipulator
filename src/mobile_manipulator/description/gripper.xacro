@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<!--
+  Cradle claw: a rail-guided two-finger parallel gripper for the 80 mm cube.
+
+  The jaw faces and support lips keep the dimensions already verified in
+  Gazebo, so the cube is grasped and carried the same way. The claw adds
+    * a stop at each end of both lips, which cages the carried cube,
+    * a stroke limit that keeps the lips apart when the jaws shut empty,
+    * a gripper_tcp frame at the grasp centre, the point the arm solver aims,
+    * a housing with guide rods, jaw carriages and rubber grip pads.
+  Collision boxes cover every visible part to within a few millimetres, so
+  MoveIt's camera self-filter still removes the claw from the obstacle cloud.
+
+  mobile_manipulator/manipulation.py repeats the values marked (shared).
+  test/test_gripper.py checks that both files agree.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:property name="jaw_root" value="0.04"/>        <!-- wrist axis to the jaw carriages -->
+  <xacro:property name="jaw_open_y" value="0.09"/>      <!-- (shared) jaw centre line when open -->
+  <xacro:property name="jaw_length" value="0.16"/>
+  <xacro:property name="jaw_thickness" value="0.016"/>  <!-- (shared) -->
+  <xacro:property name="jaw_height" value="0.095"/>
+  <xacro:property name="jaw_stroke" value="0.055"/>     <!-- (shared) lips stay 18 mm apart when shut -->
+  <xacro:property name="lip_length" value="0.14"/>
+  <xacro:property name="lip_width" value="0.034"/>
+  <xacro:property name="lip_thickness" value="0.011"/>
+  <xacro:property name="lip_inset" value="0.009"/>      <!-- lip centre inboard of the jaw centre -->
+  <xacro:property name="cube_size" value="0.08"/>       <!-- (shared) -->
+  <xacro:property name="stop_gap" value="0.02"/>        <!-- clearance from each cube face -->
+  <xacro:property name="stop_length" value="0.01"/>
+  <xacro:property name="stop_height" value="0.006"/>    <!-- below the cube while the jaws close -->
+  <xacro:property name="pad_depth" value="0.0025"/>
+  <xacro:property name="pad_z" value="-0.0025"/>        <!-- the carried cube sits low on the lips -->
+
+  <xacro:property name="tcp_x" value="${jaw_root + jaw_length/2}"/>
+  <xacro:property name="lip_drop" value="${jaw_height/2 + lip_thickness/2}"/>
+  <xacro:property name="stop_x" value="${cube_size/2 + stop_gap + stop_length/2}"/>
+  <!-- A stop spans the part of the lip inboard of the jaw face. -->
+  <xacro:property name="stop_width" value="${lip_width/2 + lip_inset - jaw_thickness/2}"/>
+  <xacro:property name="stop_y" value="${stop_width/2 - (lip_inset - jaw_thickness/2)}"/>
+
+  <xacro:macro name="cradle_stop" params="sign end">
+    <collision>
+      <origin xyz="${end*stop_x} ${-sign*stop_y} ${lip_thickness/2 + stop_height/2}"/>
+      <geometry><box size="${stop_length} ${stop_width} ${stop_height}"/></geometry>
+    </collision>
+  </xacro:macro>
+
+  <xacro:macro name="cradle_jaw" params="link side sign">
+    <joint name="${side}_finger_joint" type="prismatic">
+      <parent link="${link}"/>
+      <child link="${side}_finger"/>
+      <origin xyz="${jaw_root} ${sign*jaw_open_y} 0"/>
+      <axis xyz="0 ${-sign} 0"/>
+      <limit lower="0" upper="${jaw_stroke}" velocity="0.08" effort="35"/>
+    </joint>
+    <link name="${side}_finger">
+      <xacro:mvis mesh="jaw" color="0.62 0.64 0.67" mat="${side}_jaw_paint" origin="${jaw_length/2} 0 0"/>
+      <xacro:mvis mesh="jaw_pad" color="0.06 0.06 0.07" mat="${side}_jaw_pad_rubber"
+                  origin="${jaw_length/2} ${-sign*(jaw_thickness/2 - pad_depth/2)} ${pad_z}"/>
+      <xacro:boxci x="${jaw_length}" y="${jaw_thickness}" z="${jaw_height}" mass="0.12" offset="${jaw_length/2} 0 0"/>
+    </link>
+    <xacro:mount parent="${side}_finger" child="${side}_lip" xyz="${jaw_length/2} ${-sign*lip_inset} ${-lip_drop}"/>
+    <link name="${side}_lip">
+      <!-- One mesh serves both sides. A half turn puts the stops inboard on the right. -->
+      <xacro:mvis mesh="claw_tip" color="0.13 0.13 0.15" mat="${side}_claw_tip_paint" rpy="0 0 ${(1-sign)/2*pi}"/>
+      <xacro:boxci x="${lip_length}" y="${lip_width}" z="${lip_thickness}" mass="0.03"/>
+      <xacro:cradle_stop sign="${sign}" end="1"/>
+      <xacro:cradle_stop sign="${sign}" end="-1"/>
+    </link>
+    <gazebo reference="${side}_finger"><mu1>1.5</mu1><mu2>1.5</mu2></gazebo>
+  </xacro:macro>
+
+  <!-- The link is the gripper housing carried by the wrist pitch joint. -->
+  <xacro:macro name="cradle_claw" params="link">
+    <link name="${link}">
+      <xacro:mvis mesh="gripper_housing" color="0.20 0.21 0.24" mat="gripper_housing_paint" origin="${jaw_root/2} 0 0"/>
+      <xacro:mvis mesh="gripper_rails" color="0.80 0.82 0.85" mat="gripper_rails_chrome" origin="${jaw_root/2} 0 0"/>
+      <xacro:boxci x="${jaw_root}" y="0.2" z="0.045" mass="0.32" offset="${jaw_root/2} 0 0"/>
+    </link>
+    <link name="gripper_tcp"/>
+    <xacro:mount parent="${link}" child="gripper_tcp" xyz="${tcp_x} 0 0"/>
+    <xacro:cradle_jaw link="${link}" side="left" sign="1"/>
+    <xacro:cradle_jaw link="${link}" side="right" sign="-1"/>
+  </xacro:macro>
+</robot>
