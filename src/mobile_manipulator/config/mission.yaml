@@ -7,3 +7,6 @@ mission_controller:
     # Centre of the green delivery platform in the map. The arm aims the cube here.
     platform: [4.0, 1.5]
     approach_distance: 0.72
+    # Reverse away from the delivery platform before turning for the return.
+    backup_distance: -0.32
+    backup_speed: 0.12

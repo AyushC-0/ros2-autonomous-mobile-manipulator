@@ -2,6 +2,7 @@
 
 from math import cos, sin
 from pathlib import Path
+import re
 from types import SimpleNamespace
 from unittest.mock import Mock
 import xml.etree.ElementTree as ET
@@ -11,6 +12,7 @@ import numpy as np
 import pytest
 import yaml
 
+from mobile_manipulator import object_detector, scan_filter
 from mobile_manipulator.manipulation import OPEN, release_point
 from mobile_manipulator.mission_controller import Mission, arm_angles
 from mobile_manipulator.object_detector import block_center
@@ -93,6 +95,26 @@ def test_red_cube():
     assert block_center(image, depth, k, tf) == pytest.approx((1.04, 0., 0.))
     depth[:] = np.nan
     assert block_center(image, depth, k, tf) is None
+
+
+def test_sensor_geometry_matches_description():
+    root = Path(__file__).resolve().parents[1]
+    desc = (root / 'description/mobile_manipulator.urdf.xacro').read_text()
+
+    def mount(child):
+        tag = re.search(r'<xacro:mount\b[^>]*child="%s"[^>]*/>' % child, desc)
+        assert tag, f'Missing mount for {child}'
+        xyz = [float(v) for v in re.search(r'xyz="([^"]+)"', tag.group(0)).group(1).split()]
+        rpy = re.search(r'rpy="([^"]+)"', tag.group(0))
+        return xyz, ([float(v) for v in rpy.group(1).split()] if rpy else None)
+
+    chassis_z = mount('chassis')[0][2]
+    camera_z = mount('camera_link')[0][2]
+    pitch = mount('camera_link')[1][1]
+    assert chassis_z + mount('camera_mount')[0][2] + camera_z == pytest.approx(
+        object_detector.CAMERA_HEIGHT)
+    assert pitch == pytest.approx(object_detector._PITCH_RAD)
+    assert mount('lidar_link')[0][0] == pytest.approx(scan_filter.LIDAR_X)
 
 
 def test_world():

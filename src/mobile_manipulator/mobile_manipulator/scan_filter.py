@@ -7,6 +7,11 @@ from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
 
+# Matches lidar_link xyz in description/mobile_manipulator.urdf.xacro.
+LIDAR_X = 0.245
+BODY_HALF_LENGTH = 0.30
+BODY_HALF_WIDTH = 0.205
+
 
 class ScanFilter(Node):
     def __init__(self):
@@ -30,12 +35,12 @@ class ScanFilter(Node):
             finite = np.isfinite(ranges)
             x = np.zeros(n, dtype=np.float32)
             y = np.zeros(n, dtype=np.float32)
-            x[finite] = 0.245 + ranges[finite] * self._cos[finite]
+            x[finite] = LIDAR_X + ranges[finite] * self._cos[finite]
             y[finite] = ranges[finite] * self._sin[finite]
-            hit_body = finite & (np.abs(x) < 0.30) & (np.abs(y) < 0.205)
+            hit_body = finite & (np.abs(x) < BODY_HALF_LENGTH) & (np.abs(y) < BODY_HALF_WIDTH)
             if np.any(hit_body):
                 ranges[hit_body] = np.nan
-                msg.ranges = ranges.tolist() if isinstance(msg.ranges, list) else ranges
+                msg.ranges = ranges
         self.publisher.publish(msg)
 
 

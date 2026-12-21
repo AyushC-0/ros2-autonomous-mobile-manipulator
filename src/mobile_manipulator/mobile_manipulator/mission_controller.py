@@ -4,6 +4,7 @@ from math import atan2, cos, hypot, sin
 import subprocess
 import time
 
+from action_msgs.msg import GoalStatus
 from geometry_msgs.msg import PoseStamped, Pose, Twist
 from lifecycle_msgs.srv import GetState
 from moveit_msgs.action import MoveGroup
@@ -49,6 +50,8 @@ class Mission(Node):
         self.delivery = self.declare_parameter('delivery', [3.24, 1.5, 0.]).value
         self.platform = self.declare_parameter('platform', [4.0, 1.5]).value
         self.distance = self.declare_parameter('approach_distance', 0.72).value
+        self.backup_distance = self.declare_parameter('backup_distance', -0.32).value
+        self.backup_speed = self.declare_parameter('backup_speed', 0.12).value
         self.tf = Buffer()
         self.listener = TransformListener(self.tf, self)
         self.navigation = ActionClient(self, NavigateToPose, 'navigate_to_pose')
@@ -161,7 +164,7 @@ class Mission(Node):
             if rclpy.ok():
                 self.result(handle.cancel_goal_async(), 10)
             raise
-        if reply.status != 4:
+        if reply.status != GoalStatus.STATUS_SUCCEEDED:
             raise RuntimeError(f'Action failed: {reply.result.error_code}')
 
     def navigate(self, x, y, yaw):
@@ -182,11 +185,24 @@ class Mission(Node):
 
     def leave_platform(self):
         self.stage('Clear the platform before turning')
-        goal = BackUp.Goal()
-        goal.target.x = -0.32
-        goal.speed = 0.12
-        goal.time_allowance.sec = 12
-        self.execute(self.reverse, goal)
+        # BackUp stops with COLLISION_AHEAD when LiDAR sees something behind
+        # the robot. Back off as far as clear, then let the heading alignment
+        # that follows handle the turn.
+        error = None
+        for distance in (self.backup_distance, self.backup_distance / 2):
+            goal = BackUp.Goal()
+            goal.target.x = float(distance)
+            goal.speed = float(self.backup_speed)
+            goal.time_allowance.sec = 12
+            try:
+                self.execute(self.reverse, goal)
+            except RuntimeError as exc:
+                error = exc
+                self.get_logger().warning(f'Backup {distance:.2f} m blocked: {exc}')
+                continue
+            self.wait(0.5)
+            return
+        self.stage(f'Backup skipped: {error}')
         self.wait(0.5)
 
     def transit(self, x, y, heading_offset):
@@ -316,8 +332,8 @@ class Mission(Node):
         from controller_manager_msgs.srv import ListControllers
         from .start_controllers import CONTROLLERS
         manager = self.create_client(ListControllers, '/controller_manager/list_controllers')
-        end = time.monotonic()+200
-        while time.monotonic() < end:
+        end = self.sim_time()+200
+        while rclpy.ok() and self.sim_time() < end:
             if not manager.wait_for_service(timeout_sec=2):
                 continue
             future = manager.call_async(ListControllers.Request())

@@ -3,6 +3,7 @@
 from math import isnan
 from types import SimpleNamespace
 from unittest.mock import Mock
+import warnings
 
 from geometry_msgs.msg import Transform
 import numpy as np
@@ -82,11 +83,13 @@ def test_obstacles_ignores_nonfinite_depth_without_mutating_input(monkeypatch):
         return object()
 
     monkeypatch.setattr('mobile_manipulator.object_detector.create_cloud_xyz32', make_cloud)
-    Detector.obstacles(node, image, depth, Mock())
+    with warnings.catch_warnings():
+        warnings.simplefilter('error')
+        Detector.obstacles(node, image, depth, Mock())
 
     assert captured['points'].shape == (1, 3)
     assert np.isfinite(captured['points']).all()
-    assert np.isnan(depth[0, 0]) and np.isposinf(depth[0, 1]) and np.isneginf(depth[4, 4])
+    assert np.isnan(depth[0, 0]) and np.isposinf(depth[0, 4]) and np.isneginf(depth[4, 4])
     assert node.pending_cloud is not None
 
 
@@ -103,6 +106,28 @@ def test_mission_session_lock_name_and_arg_validation():
         _validated_launch_args(['gui:=false;rm -rf /'])
     with pytest.raises(ValueError):
         _validated_launch_args(['--insecure-flag'])
+
+
+def test_backup_falls_back_to_shorter_reverse():
+    node = SimpleNamespace(
+        backup_distance=-0.32, backup_speed=0.12, stage=Mock(), wait=Mock(),
+        reverse=object(), execute=Mock(side_effect=[RuntimeError('Action failed: 714'), None]),
+        get_logger=Mock(),
+    )
+    Mission.leave_platform(node)
+    assert [call.args[1].target.x for call in node.execute.call_args_list] == [-0.32, -0.16]
+    node.wait.assert_called_once_with(0.5)
+
+
+def test_backup_skips_turn_when_blocked():
+    node = SimpleNamespace(
+        backup_distance=-0.32, backup_speed=0.12, stage=Mock(), wait=Mock(),
+        reverse=object(), execute=Mock(side_effect=RuntimeError('Action failed: 714')),
+        get_logger=Mock(),
+    )
+    Mission.leave_platform(node)
+    assert node.execute.call_count == 2
+    node.stage.assert_called_with('Backup skipped: Action failed: 714')
 
 
 def test_align_requires_imu():

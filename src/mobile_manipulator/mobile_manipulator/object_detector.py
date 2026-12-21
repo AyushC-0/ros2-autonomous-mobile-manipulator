@@ -13,9 +13,14 @@ from sensor_msgs.msg import CameraInfo, Image, PointCloud2
 from sensor_msgs_py.point_cloud2 import create_cloud_xyz32
 from tf2_ros import Buffer, TransformListener, TransformException
 
+# These match the sensor placement in description/mobile_manipulator.urdf.xacro;
+# test_robot.py checks the two stay in agreement.
 _PITCH_RAD = 0.32
 _SIN_PITCH = float(np.sin(_PITCH_RAD))
 _COS_PITCH = float(np.cos(_PITCH_RAD))
+CAMERA_HEIGHT = 0.74
+CAMERA_LENS_OFFSET = 0.025
+OBSTACLE_MIN_HEIGHT = 0.52
 
 
 def block_center(image, depth, k, transform):
@@ -116,8 +121,6 @@ class Detector(Node):
             )
             self._grid_key = key
         u_norm, v_norm = self._uv_norm
-        x = u_norm * z
-        y = v_norm * z
         sub_img = image[::4, ::4]
         if sub_img.dtype == np.uint8:
             r = sub_img[:, :, 2].astype(np.uint16)
@@ -127,11 +130,21 @@ class Detector(Node):
         else:
             r = sub_img[:, :, 2]
             non_red = r <= 2.5 * np.maximum(sub_img[:, :, 1], sub_img[:, :, 0])
-        # Optical axis pitches down by 0.32 rad from a 0.74 m bracket.
-        height = 0.74 - (z + 0.025) * _SIN_PITCH - y * _COS_PITCH
-        valid = (z > 0.05) & (z < 1.2) & (height > 0.52) & non_red
-        if np.any(valid):
-            points = np.column_stack((x[valid], y[valid], z[valid])).astype(np.float32)
+        # Non-finite depth fails the range test, so it never reaches the
+        # projection arithmetic below (and no copy of the depth frame is made).
+        in_range = np.isfinite(z) & (z > 0.05) & (z < 1.2) & non_red
+        if not np.any(in_range):
+            return
+        measured = z[in_range]
+        forward = u_norm[in_range] * measured
+        lateral = v_norm[in_range] * measured
+        # Optical axis pitches down by 0.32 rad from the camera bracket.
+        height = (CAMERA_HEIGHT - (measured + CAMERA_LENS_OFFSET) * _SIN_PITCH
+                  - lateral * _COS_PITCH)
+        above = height > OBSTACLE_MIN_HEIGHT
+        if np.any(above):
+            points = np.column_stack(
+                (forward[above], lateral[above], measured[above])).astype(np.float32)
             self.pending_cloud = create_cloud_xyz32(header, points)
 
     def publish_cloud(self):
