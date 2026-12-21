@@ -321,7 +321,7 @@ EVIDENCE_DIR=evidence/retest bash verify.sh 1 --reset
 
 - **Requirements:** see the [assignment mapping](REQUIREMENTS.md).
 - **Project guide:** [illustrated PDF](docs/Project_Guide.pdf) · [editable Word document](docs/Project_Guide.docx).
-- **Reference:** package layout, YAML launch conventions, bridge directions, Xacro structure, and differential-drive patterns were informed by the [course diffbot example](https://github.com/saurabhsharma-git/diffbot/tree/2ec493c038f714384d70a5cd75bf2305399eb4ac) ([repository](https://github.com/saurabhsharma-git/diffbot.git)). The robot, mounts, world, and task code are original.
+- **Reference:** package layout, YAML launch conventions, bridge directions, Xacro structure, and differential-drive patterns were informed by the [course diffbot example](https://github.com/saurabhsharma-git/diffbot/tree/2ec493c038f714384d70a5cd75bf2305399eb4ac) ([repository](https://github.com/saurabhsharma-git/diffbot.git)). Navigation parameters were adapted from the installed Jazzy `nav2_bringup` and SLAM Toolbox examples. The robot, mounts, world, and task code are original.
 - **Reuse:** the ROS package metadata declares `All rights reserved`; this repository does not include an open-source license. Do not assume permission to reuse the project.
 
 ## Collaborators & contributors
