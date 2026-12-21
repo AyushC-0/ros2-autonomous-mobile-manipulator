@@ -169,10 +169,20 @@ flowchart TB
 2. Approach to a camera-guided standoff, then close the final distance using fresh detections.
 3. Plan arm and gripper motions with MoveIt 2; verify that Gazebo shows the cube lifted.
 4. Back away from the pickup station, route west of the orange hurdle, and join the north aisle.
-5. Align with the green delivery platform, release the cube, and verify its final Gazebo pose.
+5. Align with the green delivery platform, release the cube at the platform centre measured from the robot's pose, and verify its final Gazebo pose.
 6. Return to the starting pose and verify position and heading.
 
 The cube is transported by physical contact between its weight and the gripper fingers. The delivery checks use the Gazebo model pose independently of the camera.
+
+### Cradle claw gripper
+
+The gripper is a two-finger parallel claw defined in [gripper.xacro](src/mobile_manipulator/description/gripper.xacro). Both jaws ride on guide rods in the gripper housing and carry rubber grip pads. A support lip under each jaw slides beneath the cube as the jaws close, so the cube rests on the lips when lifted.
+
+- Stops at both ends of each lip cage the cube during transport. They stay below the cube while the jaws close.
+- The jaw stroke is limited to 55 mm, so the lips stay 18 mm apart when the jaws close empty.
+- The `gripper_tcp` frame marks the grasp centre that the arm solver targets.
+
+[manipulation.py](src/mobile_manipulator/mobile_manipulator/manipulation.py) holds the arm and gripper geometry used by the mission. [test_gripper.py](src/mobile_manipulator/test/test_gripper.py) checks it against the URDF, the cube and the pickup post. To regenerate the claw meshes, run `python3 generate_meshes.py` with `trimesh` and `manifold3d` installed.
 
 ## Verified results
 
