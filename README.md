@@ -68,11 +68,11 @@
 
 <p align="center">
   <a href="evidence/revised/simulation-camera.mp4">
-    <img src="evidence/revised/simulation-camera-preview.gif" alt="Animated preview of the robot's actual RGB camera feed; select to open the full MP4 recording" width="80%" />
+    <img src="evidence/revised/simulation-camera-preview.gif" alt="Focused animated preview of the robot's actual RGB camera view; select to open the full MP4 recording" width="53%" />
   </a>
 </p>
 
-<p align="center"><em>Actual RGB camera feed from the robot, captured in the Gazebo/RViz simulation. Select the preview to open the full MP4.</em></p>
+<p align="center"><em>Focused crop of the actual robot RGB camera feed, sized to the highlighted area. Select it to open the full, uncropped MP4.</em></p>
 
 **Gazebo mission screen recording — start to finish**
 
@@ -82,7 +82,7 @@
   </a>
 </p>
 
-This animated preview shows the actual Gazebo GUI recording of the autonomous mission from approach through pickup, obstacle avoidance, delivery, and return home, with multiple camera angles. Select the preview or [open/download the full H.264 Gazebo screen recording](evidence/revised/simulation-gazebo-screen.mp4).
+This higher-resolution animated preview shows the actual Gazebo GUI recording of the autonomous mission from approach through pickup, obstacle avoidance, delivery, and return home, with multiple camera angles. GitHub displays the GIF inline; select it or [open/download the full H.264 Gazebo screen recording](evidence/revised/simulation-gazebo-screen.mp4) for the source video.
 
 More mission logs, build output, and screenshots are in [`evidence/revised/`](evidence/revised/). The [project guide](docs/Project_Guide.pdf) has the illustrated walkthrough.
 
