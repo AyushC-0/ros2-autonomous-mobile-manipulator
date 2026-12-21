@@ -2,12 +2,10 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=210&section=header&text=Autonomous%20Mobile%20Manipulator&fontSize=42&fontAlignY=35&desc=Detect.%20Grasp.%20Deliver.%20Return.&descAlignY=58&fontColor=ffffff" width="100%" alt="Autonomous Mobile Manipulator - Detect. Grasp. Deliver. Return." />
 
-<!-- readme-gen:start:badges -->
 [![ROS 2 Jazzy](https://img.shields.io/badge/ROS_2-Jazzy-22314E?style=flat-square)](https://docs.ros.org/en/jazzy/)
 [![Gazebo Harmonic](https://img.shields.io/badge/Gazebo-Harmonic-orange?style=flat-square)](https://gazebosim.org/docs/harmonic/)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![24 tests passing](https://img.shields.io/badge/tests-24%20passing-brightgreen?style=flat-square)](evidence/revised/tests.txt)
-<!-- readme-gen:end:badges -->
+[![46 tests passing](https://img.shields.io/badge/tests-46%20passing-brightgreen?style=flat-square)](evidence/revised/tests.txt)
 
 <br />
 
@@ -17,11 +15,9 @@
 
 [Quick start](#quick-start) · [See the robot](#simulation-preview) · [Architecture](#how-it-works) · [Test evidence](#verified-results)
 
-<!-- readme-gen:start:tech-stack -->
 <p align="center">
   <img src="https://skillicons.dev/icons?i=python,ubuntu,bash,git&theme=dark" alt="Python, Ubuntu, Bash, and Git" />
 </p>
-<!-- readme-gen:end:tech-stack -->
 
 </div>
 
@@ -149,7 +145,6 @@ Only `mission.launch.yaml` supervises world resets. The internal `session.launch
 
 ## How it works
 
-<!-- readme-gen:start:architecture -->
 ```mermaid
 flowchart TB
     Human(["Mission launch"])
@@ -173,7 +168,6 @@ flowchart TB
     Bridge --> RViz
     Nav --> RViz
 ```
-<!-- readme-gen:end:architecture -->
 
 ### Mission flow
 
@@ -212,7 +206,7 @@ The gripper is a two-finger parallel claw defined in [gripper.xacro](src/mobile_
 
 ## Verified results
 
-The cradle-claw revision built both ROS packages, validated the robot model, and passed all **41 package tests**. A [complete Gazebo trial with the new claw](evidence/revised/cradle-claw-check.txt) also passed, delivering the cube and returning within 10.4 cm of home. The following recorded trials use the earlier gripper from the revised obstacle-course version. Three consecutive autonomous runs and a run with five simulation pauses completed successfully.
+Both ROS packages build, the robot model validates, and all **46 package tests** pass. A [complete Gazebo trial with the new claw](evidence/revised/cradle-claw-check.txt) also passed, delivering the cube and returning within 10.4 cm of home. The following recorded trials use the earlier gripper from the revised obstacle-course version. Three consecutive autonomous runs and a run with five simulation pauses completed successfully.
 
 | Trial | Cube delivered at (x, y, z) m | Robot distance from home |
 |:---|:---|---:|
@@ -227,8 +221,6 @@ See the [full verification record](TEST_RESULTS.md), [test output](evidence/revi
 
 ```text
 Autonomous_Robot/
-├── .github/skills/readme-generator/    # Repo-local README authoring skill
-├── .readme-gen.json                    # README style and badge preferences
 ├── docs/                              # Illustrated project guide
 ├── evidence/revised/                  # Latest build, tests, screenshots, and runs
 ├── src/
