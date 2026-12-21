@@ -328,11 +328,11 @@ EVIDENCE_DIR=evidence/retest bash verify.sh 1 --reset
 
 ## Collaborators & contributors
 
-- Rudra Patel
-- Ayush Choudhury
-- Kunj Mistry
-- Aaryan Rai
-- Roominesh Parate
+- Rudra Patel - 2024SEPVUGP0037
+- Ayush Choudhury - 2024SEPVUGP0088
+- Kunj Mistry - 2024SEPVUGP0085
+- Aaryan Rai - 2024SEPVUGP0004
+- Roominesh Parate - 2024SEPVUGP0041
 
 <div align="center">
 
