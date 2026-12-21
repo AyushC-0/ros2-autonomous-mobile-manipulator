@@ -106,7 +106,7 @@ class Detector(Node):
         if self.pending_cloud is not None:
             return
         sub = depth[::4, ::4]
-        z = np.nan_to_num(sub, nan=0., posinf=0., neginf=0.)
+        z = sub
         key = (z.shape, self.k)
         if key != self._grid_key:
             v, u = np.indices(z.shape)

@@ -9,10 +9,10 @@
   <xacro:property name="mesh_dir" value="file://$(find mobile_manipulator)/meshes"/>
 
   <!--Mesh visual: one coloured <visual> using an STL built at exact link scale.-->
-  <xacro:macro name="mvis" params="mesh color mat origin:='0 0 0' rpy:='0 0 0'">
+  <xacro:macro name="mvis" params="mesh color mat origin:='0 0 0' rpy:='0 0 0' scale:='1 1 1'">
     <visual>
       <origin xyz="${origin}" rpy="${rpy}"/>
-      <geometry><mesh filename="${mesh_dir}/${mesh}.stl"/></geometry>
+      <geometry><mesh filename="${mesh_dir}/${mesh}.stl" scale="${scale}"/></geometry>
       <material name="${mat}"><color rgba="${color} 1"/></material>
     </visual>
   </xacro:macro>
@@ -129,7 +129,10 @@
   </link>
   <xacro:mount parent="camera_mount" child="camera_link" xyz="0 0 0.26" rpy="0 0.32 0.28"/>
   <link name="camera_link">
-    <xacro:mvis mesh="camera" color="0.08 0.08 0.09" mat="camera_paint"/>
+    <!-- The Pi Camera STL is in millimetres, with its lens along local +Z. -->
+    <xacro:mvis mesh="camera" color="0.08 0.08 0.09" mat="camera_paint"
+                 origin="-0.005755 -0.011931 0.0125" rpy="0 1.57079632679 0"
+                 scale="0.001 0.001 0.001"/>
     <xacro:boxci x="0.04" y="0.085" z="0.04" mass="0.1"/>
   </link>
   <link name="camera_optical_frame"/>

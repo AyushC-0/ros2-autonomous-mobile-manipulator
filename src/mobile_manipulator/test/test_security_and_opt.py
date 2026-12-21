@@ -64,6 +64,32 @@ def test_obstacles_skips_when_pending_cloud_exists():
     assert node._grid_key is None
 
 
+def test_obstacles_ignores_nonfinite_depth_without_mutating_input(monkeypatch):
+    node = SimpleNamespace(
+        pending_cloud=None,
+        publish_cloud=Mock(),
+        _grid_key=None,
+        _uv_norm=None,
+        k=(100., 0., 0., 0., 100., 0.),
+    )
+    image = np.zeros((8, 8, 3), np.uint8)
+    depth = np.zeros((8, 8), np.float32)
+    depth[0, 0], depth[0, 4], depth[4, 0], depth[4, 4] = np.nan, np.inf, 0.5, -np.inf
+    captured = {}
+
+    def make_cloud(header, points):
+        captured['points'] = points
+        return object()
+
+    monkeypatch.setattr('mobile_manipulator.object_detector.create_cloud_xyz32', make_cloud)
+    Detector.obstacles(node, image, depth, Mock())
+
+    assert captured['points'].shape == (1, 3)
+    assert np.isfinite(captured['points']).all()
+    assert np.isnan(depth[0, 0]) and np.isposinf(depth[0, 1]) and np.isneginf(depth[4, 4])
+    assert node.pending_cloud is not None
+
+
 def test_mission_session_lock_name_and_arg_validation():
     long_domain = 'x' * 500
     name = _lock_name(long_domain)
