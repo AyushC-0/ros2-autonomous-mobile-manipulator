@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=210&section=header&text=Autonomous%20Mobile%20Manipulator&fontSize=42&fontAlignY=35&desc=Detect.%20Grasp.%20Deliver.%20Return.&descAlignY=58&fontColor=ffffff" width="100%" alt="Autonomous Mobile Manipulator — Detect. Grasp. Deliver. Return." />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=210&section=header&text=Autonomous%20Mobile%20Manipulator&fontSize=42&fontAlignY=35&desc=Detect.%20Grasp.%20Deliver.%20Return.&descAlignY=58&fontColor=ffffff" width="100%" alt="Autonomous Mobile Manipulator - Detect. Grasp. Deliver. Return." />
 
 <!-- readme-gen:start:badges -->
 [![ROS 2 Jazzy](https://img.shields.io/badge/ROS_2-Jazzy-22314E?style=flat-square)](https://docs.ros.org/en/jazzy/)
@@ -45,7 +45,7 @@
 |:---|:---|
 | Nav2 plans indoor routes using AMCL, a saved occupancy map, LiDAR, and dynamic obstacle updates. The transport route deliberately clears the orange aisle hurdle. | The detector synchronizes color and depth, locates the red cube, and transforms its measured position into the robot frame for pickup. |
 | 🦾 Physical manipulation | 🔁 Recoverable simulation |
-| MoveIt 2 plans arm motion; `ros2_control` drives the arm and parallel gripper. Gazebo contact holds the cube during transport—no simulated attachment or teleportation. | Gazebo Harmonic, RViz, ROS 2, and the mission controller run together. The supervised mission supports pause, resume, and world reset. |
+| MoveIt 2 plans arm motion; `ros2_control` drives the arm and parallel gripper. Gazebo contact holds the cube during transport-no simulated attachment or teleportation. | Gazebo Harmonic, RViz, ROS 2, and the mission controller run together. The supervised mission supports pause, resume, and world reset. |
 
 ## Simulation preview
 
@@ -74,7 +74,7 @@
 
 <p align="center"><em>Focused crop of the actual robot RGB camera feed, sized to the highlighted area. Select it to open the full, uncropped MP4.</em></p>
 
-**Gazebo mission screen recording — start to finish**
+**Gazebo mission screen recording - start to finish**
 
 <p align="center">
   <a href="evidence/revised/simulation-gazebo-screen.mp4">
